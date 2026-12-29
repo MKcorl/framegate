@@ -16,10 +16,17 @@ while(args[0]?.startsWith('--')){
 }
 if(args.length < 2){console.error(usage);process.exit(1)}
 const [spec,...files]=args;
-let profile=spec;
+let profile=spec, profileRaw=JSON.stringify(spec);
 try {
-  if(spec.endsWith('.json')) profile=JSON.parse(readFileSync(spec,'utf8'));
+  if(spec.endsWith('.json')) { profileRaw=readFileSync(spec,'utf8'); profile=JSON.parse(profileRaw); }
   if(typeof profile==='object' && (!profile || Array.isArray(profile))) throw new Error('Profile must be a JSON object');
+} catch(e) { console.error('Invalid profile: '+e.message); process.exit(1); }
+// Ask the same MoonBit parser and validator before opening any media.
+// Embed the original profile text to preserve duplicate-key rejection.
+try {
+  const initial=JSON.parse(run(process.execPath,[join(root,'_build/js/debug/build/cmd/main/main.js')],{input:'{"profile":'+profileRaw+'}',encoding:'utf8'}));
+  const invalid=initial.findings.find(f=>f.code.startsWith('profile.')||f.code.startsWith('input.'));
+  if(invalid) throw new Error(invalid.detail);
 } catch(e) { console.error('Invalid profile: '+e.message); process.exit(1); }
 const loop=typeof profile==='object' ? profile.motion_min>0||profile.seam_max>0 : ['kv-loop-1080p','stock-loop-4k'].includes(profile);
 function run(bin,args,options={}){

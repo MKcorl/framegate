@@ -365,3 +365,18 @@ test "anamorphic pixels change displayed dimensions" {
   assert_false(r.passed)
   assert_true(has(r, "video.sar"))
 }
+
+///|
+test "empty or unknown video contract fields are not valid profiles" {
+  let probe = fixture(1920, 1080, "30/1", "10", false)
+  for
+    p in [
+      { ..@framegate.loop_profile(), name: " ", },
+      { ..@framegate.loop_profile(), video_codec: "", },
+      { ..@framegate.loop_profile(), pixel_format: "unknown", },
+    ] {
+    let r = @framegate.audit(probe, motion_frames(), p)
+    assert_false(r.passed)
+    assert_true(has(r, "profile.invalid"))
+  }
+}

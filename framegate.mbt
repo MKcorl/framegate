@@ -271,7 +271,12 @@ fn analyze_frames(
 ///|
 pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
   let out : Array[Finding] = []
-  if p.width <= 0 ||
+  if p.name.trim().length() == 0 ||
+    p.video_codec.trim().length() == 0 ||
+    p.video_codec == "unknown" ||
+    p.pixel_format.trim().length() == 0 ||
+    p.pixel_format == "unknown" ||
+    p.width <= 0 ||
     p.height <= 0 ||
     !p.fps.is_finite() ||
     p.fps <= 0.0 ||
@@ -293,7 +298,7 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
       p.audio_policy != "allow"
     ) {
     error(
-      out, "profile.invalid", "Invalid dimensions, range, threshold or audio policy",
+      out, "profile.invalid", "Invalid profile name, codec, pixel format, dimensions, range, threshold or audio policy",
     )
     return {
       profile: p.name,

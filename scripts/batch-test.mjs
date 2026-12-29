@@ -20,5 +20,10 @@ try {
  const nil=join(d,'null.json');writeFileSync(nil,'null');
  r=invoke([nil,missing[0]]); assert.equal(r.status,1);assert.match(r.stderr,/Profile must be a JSON object/);
  r=invoke(['--jsonl']);assert.equal(r.status,1);assert.match(r.stderr,/Usage:/);
- console.log('4/4 batch and profile error contract checks passed.');
+ const dup=join(d,'duplicate.json');writeFileSync(dup,'{"name":"a","name":"b"}');
+ r=invoke([dup,missing[0]]);assert.equal(r.status,1);assert.match(r.stderr,/Invalid profile/);
+ r=invoke(['not-a-profile',missing[0]]);assert.equal(r.status,1);assert.match(r.stderr,/Unknown profile/);
+ const empty=join(d,'empty.json');writeFileSync(empty,'{}');
+ r=invoke([empty,missing[0]]);assert.equal(r.status,1);assert.match(r.stderr,/Malformed custom profile/);
+ console.log('7/7 batch and profile error contract checks passed.');
 }finally{rmSync(d,{recursive:true,force:true});}

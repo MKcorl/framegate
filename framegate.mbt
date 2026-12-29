@@ -326,6 +326,25 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
   if p.audio_policy == "require" && audio == 0 {
     error(out, "audio.required", "No audio stream")
   }
+  // A declared audio track is insufficient when delivery requires playable audio.
+  if p.audio_policy == "require" {
+    for stream in streams {
+      if str(field(stream, "codec_type")) == "audio" {
+        let codec = str(field(stream, "codec_name"))
+        if codec == "" || codec == "unknown" {
+          error(out, "audio.codec", "Missing or unknown audio codec")
+        }
+        match positive_num(field(stream, "channels")) {
+          Some(n) if n == n.floor() => ()
+          _ => error(out, "audio.channels", "Missing or invalid channel count")
+        }
+        match positive_num(field(stream, "sample_rate")) {
+          Some(n) if n == n.floor() => ()
+          _ => error(out, "audio.sample_rate", "Missing or invalid sample rate")
+        }
+      }
+    }
+  }
   let format = field(probe, "format")
   verify_number(
     out,

@@ -18,7 +18,12 @@ fn fixture(
     },
   ]
   if audio {
-    streams.push({ "codec_type": "audio" })
+    streams.push({
+      "codec_type": "audio",
+      "codec_name": "aac",
+      "channels": 2,
+      "sample_rate": "48000",
+    })
   }
   {
     "streams": Json::array(streams),
@@ -279,4 +284,63 @@ test "nominal and average disagree" {
   let r = @framegate.audit(probe, motion_frames(), @framegate.loop_profile())
   assert_true(r.passed)
   assert_true(has(r, "video.vfr"))
+}
+
+///|
+test "required audio track must have known technical metadata" {
+  let p = @framegate.vertical_profile()
+  let video : Json = {
+    "codec_type": "video",
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "avg_frame_rate": "30/1",
+  }
+  let probe : Json = {
+    "streams": [
+      video,
+      {
+        "codec_type": "audio",
+        "codec_name": "unknown",
+        "channels": 0,
+        "sample_rate": "N/A",
+      },
+    ],
+    "format": { "duration": "20.0", "size": "1000" },
+  }
+  let r = @framegate.audit(probe, [], p)
+  assert_false(r.passed)
+  assert_true(has(r, "audio.codec"))
+  assert_true(has(r, "audio.channels"))
+  assert_true(has(r, "audio.sample_rate"))
+}
+
+///|
+test "fractional audio channels and sample rate are invalid" {
+  let p = @framegate.vertical_profile()
+  let video : Json = {
+    "codec_type": "video",
+    "codec_name": "h264",
+    "pix_fmt": "yuv420p",
+    "width": 1080,
+    "height": 1920,
+    "avg_frame_rate": "30/1",
+  }
+  let probe : Json = {
+    "streams": [
+      video,
+      {
+        "codec_type": "audio",
+        "codec_name": "aac",
+        "channels": 1.5,
+        "sample_rate": 44100.5,
+      },
+    ],
+    "format": { "duration": "20.0", "size": "1000" },
+  }
+  let r = @framegate.audit(probe, [], p)
+  assert_false(r.passed)
+  assert_true(has(r, "audio.channels"))
+  assert_true(has(r, "audio.sample_rate"))
 }

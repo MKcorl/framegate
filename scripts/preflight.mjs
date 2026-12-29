@@ -3,11 +3,17 @@ import {readFileSync} from 'node:fs';
 import {basename, resolve, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const usage='Usage: node scripts/preflight.mjs <kv-loop-1080p|vertical-ad-1080p|stock-loop-4k|profile.json> <video> [more videos...]';
-if(process.argv.length < 4){console.error(usage);process.exit(1)}
-const spec=process.argv[2];
+const usage='Usage: node scripts/preflight.mjs [--jsonl] <kv-loop-1080p|vertical-ad-1080p|stock-loop-4k|profile.json> <video> [more videos...]';
+const args=process.argv.slice(2);
+const jsonl=args[0]==='--jsonl';
+if(jsonl) args.shift();
+if(args.length < 2){console.error(usage);process.exit(1)}
+const [spec,...files]=args;
 let profile=spec;
-if(spec.endsWith('.json')) profile=JSON.parse(readFileSync(spec,'utf8'));
+try {
+  if(spec.endsWith('.json')) profile=JSON.parse(readFileSync(spec,'utf8'));
+  if(typeof profile==='object' && (!profile || Array.isArray(profile))) throw new Error('Profile must be a JSON object');
+} catch(e) { console.error('Invalid profile: '+e.message); process.exit(1); }
 const loop=typeof profile==='object' ? profile.motion_min>0||profile.seam_max>0 : ['kv-loop-1080p','stock-loop-4k'].includes(profile);
 function run(bin,args,options={}){
   const r=spawnSync(bin,args,{timeout:180000,maxBuffer:16*1024*1024,...options});
@@ -41,14 +47,16 @@ function collect(file){
   return {profile,probe:safeProbe,frames};
 }
 let fail=false;
-for(const file of process.argv.slice(3)){
+for(const file of files){
   try {
     const data=collect(resolve(file));
     const report=JSON.parse(run(process.execPath,[join(root,'_build/js/debug/build/cmd/main/main.js')],{input:JSON.stringify(data),encoding:'utf8'}));
-    console.log(JSON.stringify({file:basename(file),...report},null,2));
+    console.log(JSON.stringify({file:basename(file),...report},null,jsonl?0:2));
     if(!report.passed) fail=true;
   }catch(e){
-    console.error(JSON.stringify({file:basename(file),passed:false,findings:[{code:'collector.error',level:'error',detail:e.message}]}));fail=true;
+    const report={file:basename(file),passed:false,findings:[{code:'collector.error',level:'error',detail:e.message}]};
+    // In JSONL mode every input has exactly one record on stdout, including failures.
+    (jsonl?console.log:console.error)(JSON.stringify(report)); fail=true;
   }
 }
 process.exitCode=fail?2:0;

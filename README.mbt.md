@@ -22,9 +22,11 @@ moon build --target js
 node scripts/preflight.mjs kv-loop-1080p ./video.mp4
 node scripts/preflight.mjs examples/profile.json ./a.mp4 ./b.mp4
 node scripts/smoke.mjs
+node scripts/batch-test.mjs
+node scripts/preflight.mjs --jsonl kv-loop-1080p ./a.mp4 ./b.mp4
 ```
 
-Exit status: 0 all passed, 2 at least one rejected/collector failure, 1 invocation error. Each local file is evaluated independently; source files are read-only. The JSON report includes codes, measured peak motion, seam delta, and warnings.
+Exit status: 0 all passed, 2 at least one rejected/collector failure, 1 invocation error. With `--jsonl`, every input produces exactly one compact JSON record on stdout, including collector failures; useful for batch pipelines. Each local file is evaluated independently; source files are read-only. The JSON report includes codes, measured peak motion, seam delta, and warnings.
 
 ## Architecture
 

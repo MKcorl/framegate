@@ -1,5 +1,5 @@
 import {spawnSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {readFileSync, statSync} from 'node:fs';
 import {basename, resolve, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,8 +20,11 @@ function run(bin,args,options={}){
   if(r.error || r.status!==0) throw new Error(bin+': '+(r.error?.message||String(r.stderr).trim().slice(0,300)));
   return r.stdout;
 }
+// Limit untrusted media inspection to common self-contained containers and local file I/O.
+const inputFlags=['-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,avi,mpegts,mpeg,flv'];
 function collect(file){
-  const probe=JSON.parse(run('ffprobe',['-v','error','-count_frames','-show_streams','-show_format','-print_format','json',file]));
+  if(!statSync(file).isFile()) throw new Error('Input is not a regular file');
+  const probe=JSON.parse(run('ffprobe',['-v','error',...inputFlags,'-count_frames','-show_streams','-show_format','-print_format','json',file]));
   let frames=[];
   if(loop){
     const tracks=probe.streams.filter(s=>s.codec_type==='video');
@@ -30,7 +33,7 @@ function collect(file){
       if(Number.isSafeInteger(count)&&count>=3&&count<1e8){
         const inds=[...new Set([0,Math.floor((count-1)/4),Math.floor((count-1)/2),Math.floor(3*(count-1)/4),count-1])];
         const filt="select="+inds.map(i=>"eq(n\\,"+i+")").join("+")+",scale=32:18,format=gray";
-        const data=run('ffmpeg',['-v','error','-i',file,'-map','0:v:0','-vf',filt,'-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-']);
+        const data=run('ffmpeg',['-v','error',...inputFlags,'-i',file,'-map','0:v:0','-vf',filt,'-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-']);
         const n=32*18;
         if(data.length===n*inds.length){
           frames=inds.map((_,i)=>Array.from(data.subarray(i*n,(i+1)*n)));
@@ -54,7 +57,7 @@ for(const file of files){
     console.log(JSON.stringify({file:basename(file),...report},null,jsonl?0:2));
     if(!report.passed) fail=true;
   }catch(e){
-    const report={file:basename(file),passed:false,findings:[{code:'collector.error',level:'error',detail:e.message}]};
+    const report={file:basename(file),passed:false,findings:[{code:'collector.error',level:'error',detail:String(e.message).replaceAll(resolve(file),basename(file))}]};
     // In JSONL mode every input has exactly one record on stdout, including failures.
     (jsonl?console.log:console.error)(JSON.stringify(report)); fail=true;
   }

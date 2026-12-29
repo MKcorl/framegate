@@ -4,7 +4,7 @@ A local, deterministic preflight gate for short commercial videos and motion key
 
 ## Why
 
-Video exports can have correct nominal dimensions yet use the wrong frame rate, audio or pixel format. A ten-second MP4 may be almost static or may visibly jump when it loops. FrameGate combines a bounded FFprobe measurement with five decoded frame samples and records machine-readable findings. Nothing is uploaded.
+Video exports can have correct nominal dimensions yet use the wrong frame rate, audio or pixel format. A ten-second MP4 may be almost static or may visibly jump when it loops. FrameGate combines a bounded FFprobe measurement with five decoded frame samples and records machine-readable findings. Nothing is uploaded. The collector restricts inputs to local regular files and common self-contained containers (MP4/MOV, Matroska/WebM, AVI, MPEG/TS, FLV); playlists and concatenation scripts are rejected.
 
 - **Motion KV**: 1080p, 30 fps, 10 seconds, silent, measurable motion and a low first/last-frame difference.
 - **Vertical advertisement**: 1080 × 1920, 30 fps, 15–60 seconds, audio required, H.264/yuv420p.
@@ -23,6 +23,7 @@ node scripts/preflight.mjs kv-loop-1080p ./video.mp4
 node scripts/preflight.mjs examples/profile.json ./a.mp4 ./b.mp4
 node scripts/smoke.mjs
 node scripts/batch-test.mjs
+node scripts/local-input-test.mjs
 node scripts/preflight.mjs --jsonl kv-loop-1080p ./a.mp4 ./b.mp4
 ```
 

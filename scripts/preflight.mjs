@@ -24,7 +24,7 @@ function run(bin,args,options={}){
 const inputFlags=['-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,avi,mpegts,mpeg,flv'];
 function collect(file){
   if(!statSync(file).isFile()) throw new Error('Input is not a regular file');
-  const probe=JSON.parse(run('ffprobe',['-v','error',...inputFlags,'-count_frames','-show_streams','-show_format','-print_format','json',file]));
+  const probe=JSON.parse(run('ffprobe',['-v','error',...inputFlags,...(loop?['-count_frames']:[]),'-show_streams','-show_format','-print_format','json',file]));
   let frames=[];
   if(loop){
     const tracks=probe.streams.filter(s=>s.codec_type==='video');

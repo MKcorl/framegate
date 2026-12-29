@@ -1,0 +1,29 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: moon version --all
+      - run: moon check --target js --deny-warn
+      - run: moon fmt --check
+      - run: moon test --target js
+      - run: moon build --target js
+      - name: Install FFmpeg (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Real encoded video fixtures (Ubuntu)
+        if: runner.os == 'Linux'
+        run: node scripts/smoke.mjs

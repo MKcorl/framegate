@@ -1,0 +1,5 @@
+import {
+  "MKcorl/framegate" @lib,
+}
+
+pkgtype(kind: "executable")

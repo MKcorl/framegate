@@ -1,0 +1,56 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn audit(@json.Json, @json.Json, Profile) -> Report
+
+pub fn audit_json(String) -> String
+
+pub fn loop_profile() -> Profile
+
+pub fn stock_profile() -> Profile
+
+pub fn vertical_profile() -> Profile
+
+// Errors
+
+// Types and methods
+#derive(@json.ToJson)
+pub(all) struct Finding {
+  code : String
+  detail : String
+  level : String
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Profile {
+  name : String
+  width : Int32
+  height : Int32
+  fps : Double
+  duration_min : Double
+  duration_max : Double
+  max_bytes : Double
+  video_codec : String
+  pixel_format : String
+  audio_policy : String
+  motion_min : Double
+  seam_max : Double
+}
+
+#derive(@json.ToJson)
+pub(all) struct Report {
+  profile : String
+  passed : Bool
+  findings : Array[Finding]
+  motion_delta : Double?
+  seam_delta : Double?
+}
+
+// Type aliases
+
+// Traits

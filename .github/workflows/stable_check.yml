@@ -21,6 +21,8 @@ jobs:
       - run: moon fmt --check
       - run: moon test --target js
       - run: moon build --target js
+      - name: CLI and profile error contracts
+        run: node scripts/batch-test.mjs
       - name: Install FFmpeg (Ubuntu)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -39,3 +41,8 @@ jobs:
       - name: Cover-art versus playback tracks (Ubuntu)
         if: runner.os == 'Linux'
         run: node scripts/cover-test.mjs
+      - name: Local-only input and encoded audio checks (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          node scripts/local-input-test.mjs
+          node scripts/audio-test.mjs

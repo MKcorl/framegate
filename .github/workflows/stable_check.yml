@@ -33,3 +33,6 @@ jobs:
       - name: Encoded pixel aspect checks (Ubuntu)
         if: runner.os == 'Linux'
         run: node scripts/aspect-test.mjs
+      - name: Corrupted payload integrity check (Ubuntu)
+        if: runner.os == 'Linux'
+        run: node scripts/decode-test.mjs

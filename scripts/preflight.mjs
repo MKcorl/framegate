@@ -4,12 +4,13 @@ import {createHash} from 'node:crypto';
 import {basename, resolve, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const usage='Usage: node scripts/preflight.mjs [--jsonl] [--evidence output.jsonl] <kv-loop-1080p|vertical-ad-1080p|stock-loop-4k|profile.json> <video> [more videos...]';
+const usage='Usage: node scripts/preflight.mjs [--jsonl] [--strict-decode] [--evidence output.jsonl] <kv-loop-1080p|vertical-ad-1080p|stock-loop-4k|profile.json> <video> [more videos...]';
 const args=process.argv.slice(2);
-let jsonl=false, evidencePath;
+let jsonl=false, strictDecode=false, evidencePath;
 while(args[0]?.startsWith('--')){
   const flag=args.shift();
   if(flag==='--jsonl' && !jsonl) jsonl=true;
+  else if(flag==='--strict-decode' && !strictDecode) strictDecode=true;
   else if(flag==='--evidence' && evidencePath===undefined && args[0] && !args[0].startsWith('--')) evidencePath=args.shift();
   else {console.error(usage);process.exit(1)}
 }
@@ -31,6 +32,8 @@ const inputFlags=['-protocol_whitelist','file,pipe','-format_whitelist','mov,mat
 function collect(file){
   if(!statSync(file).isFile()) throw new Error('Input is not a regular file');
   const probe=JSON.parse(run('ffprobe',['-v','error',...inputFlags,...(loop?['-count_frames']:[]),'-show_streams','-show_format','-print_format','json',file]));
+  // Optional integrity check decodes the complete video and audio without producing media.
+  if(strictDecode) run('ffmpeg',['-v','error','-xerror',...inputFlags,'-i',file,'-map','0:v','-map','0:a?','-f','null','-']);
   let frames=[];
   if(loop){
     const tracks=probe.streams.filter(s=>s.codec_type==='video');
@@ -68,7 +71,7 @@ for(const [index,file] of files.entries()){
     const data=collect(resolve(file));
     const report=JSON.parse(run(process.execPath,[join(root,'_build/js/debug/build/cmd/main/main.js')],{input:JSON.stringify(data),encoding:'utf8'}));
     if(evidenceFd!==undefined){
-      const record={version:1,index:index+1,data,report};
+      const record={version:1,index:index+1,data,report,strictDecode};
       const digest=createHash('sha256').update(JSON.stringify(record)).digest('hex');
       try { writeFileSync(evidenceFd,JSON.stringify({...record,digest})+'\n'); }
       catch(e){ evidenceFailure=true; throw new Error('Evidence write failed: '+e.code); }

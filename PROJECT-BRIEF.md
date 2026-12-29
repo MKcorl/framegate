@@ -1,4 +1,6 @@
-# FrameGate — MoonBit 开源项目申报草案
+# FrameGate — 项目技术说明与可复现实验
+
+本文仅为工程文档，不是参赛者的个人申报书。
 ## 一句话
 面向视频交付的本地质量门禁，由 MoonBit 完成规则校验与采样帧分析。在上传客户素材、提交动效样片或剪辑交付之前，给出可复现的通过/拒绝结果。
 
@@ -13,9 +15,31 @@
 ## 技术方案与差异
 - MoonBit: JSON 契约解析、必要字段的失败关闭、尺寸/时长/编码/帧率/像素格式/音轨检测、采样帧范围和尺寸校验、归一化平均绝对亮度差、结构化错误报告、可复用 profile API。
 - Host: Node 启动 FFprobe/FFmpeg，命令参数数组传递、不执行用户输入的 shell；从源文件只读探测并解码五个关键帧，把输入限制为最小所需字段。
-- 生态查重：mooncakes 的 moonbitstack/moonmedia 提供 MP4/TS 等媒体容器解析、mbt-filetype 提供文件签名识别；FrameGate 不重复写解析器或解码器，新增面向交付合同的综合验收决策和真实帧证据。与单纯 ffprobe 元数据对比，能发现近静态与明显循环跳变。现有生态仍可能新增工具，持续在申报前查重。
+- 生态查重：mooncakes 的 moonbitstack/moonmedia 提供 MP4/TS 等媒体容器解析、mbt-filetype 提供文件签名识别；FrameGate 不重复写解析器或解码器，新增面向交付合同的综合验收决策和真实帧证据。与单纯 ffprobe 元数据对比，能发现近静态与明显循环跳变。现有生态仍可能新增工具，不能据此保证不存在类似工具。
 - 开源许可 Apache-2.0。新项目独立开发，不复制或公开既有私有工程、账号信息或客户素材，生成可复现合成素材作为测试。
 
-## 现阶段验收证据
-已在 Windows 官方 MoonBit 1.0 RC 工具链：18/18 规则单元测试、无警告编译、JS CLI 构建、3/3 实际编码视频端到端测试通过（静止与断裂循环均正确拒绝）。
-后续：跨平台 CI 验证并发布 mooncakes 包；提交公开仓库和 README/测试/复现说明，具体报名时间和验收条件以赛事群官方通知为准。
+## 0.2.0 版本验证记录（2026-12-29）
+
+- 已发布 [Mooncakes 0.2.0](https://mooncakes.io/docs/MKcorl/framegate)，公开仓库提交 `235a72f` 的 [GitHub Actions #11](https://github.com/MKcorl/framegate/actions/runs/52497547967) 在 Windows、macOS、Ubuntu 完成检查。Windows 本地单元测试 23/23 通过，合成 H.264 视频端到端测试 3/3 通过；Linux CI 也执行视频回归。
+- 在独立空 MoonBit 工程中通过 `moon add MKcorl/framegate@0.2.0` 安装正式发布包，而非引用本地源目录。检查安装版本为 0.2.0，调用公开 `audit` 接口：合成有效帧序列通过，静态序列被 `frame.motion` 拒绝（2/2）。这检验了包的可复用性，不证明外部用户已有实际采用。
+
+## 本地复现
+
+环境：MoonBit 工具链、Node.js 22 或更新版本、FFmpeg/FFprobe。进入本仓库运行：
+
+```sh
+moon check --target js --deny-warn
+moon test --target js
+moon build --target js
+node scripts/smoke.mjs
+```
+
+脚本创建三个合成并实际编码的 H.264 MP4。三者分辨率、帧率与时长相同，正常循环通过、静止视频触发 `frame.motion`、明显跳变触发 `frame.seam`。0.2.0 本地运行的峰值差和首尾差分别约为：
+
+| 合成样例 | 峰值差 | 首尾差 | 预期 |
+| --- | ---: | ---: | --- |
+| 正常循环 | 28.276% | 0.0027% | 通过 |
+| 静止 | 0.000% | 0.000% | 拒绝 |
+| 断缝 | 28.495% | 28.298% | 拒绝 |
+
+公式为两张采样灰度帧逐像素平均绝对差除以 255。五处采样仅能发现其中一部分问题，不能证明每帧均无跳变、主观视觉质量、创作权属或真实客户验收。预设门槛是示例而非任何平台的官方规范。

@@ -1,12 +1,18 @@
 import {spawnSync} from 'node:child_process';
-import {readFileSync, statSync} from 'node:fs';
+import {readFileSync, statSync, openSync, closeSync, writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {basename, resolve, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const usage='Usage: node scripts/preflight.mjs [--jsonl] <kv-loop-1080p|vertical-ad-1080p|stock-loop-4k|profile.json> <video> [more videos...]';
+const usage='Usage: node scripts/preflight.mjs [--jsonl] [--evidence output.jsonl] <kv-loop-1080p|vertical-ad-1080p|stock-loop-4k|profile.json> <video> [more videos...]';
 const args=process.argv.slice(2);
-const jsonl=args[0]==='--jsonl';
-if(jsonl) args.shift();
+let jsonl=false, evidencePath;
+while(args[0]?.startsWith('--')){
+  const flag=args.shift();
+  if(flag==='--jsonl' && !jsonl) jsonl=true;
+  else if(flag==='--evidence' && evidencePath===undefined && args[0] && !args[0].startsWith('--')) evidencePath=args.shift();
+  else {console.error(usage);process.exit(1)}
+}
 if(args.length < 2){console.error(usage);process.exit(1)}
 const [spec,...files]=args;
 let profile=spec;
@@ -50,11 +56,23 @@ function collect(file){
   }))};
   return {profile,probe:safeProbe,frames};
 }
+let evidenceFd;
+if(evidencePath!==undefined){
+  try { evidenceFd=openSync(evidencePath,'wx'); }
+  catch(e){ console.error('Cannot create evidence file: '+e.code); process.exit(1); }
+}
 let fail=false;
-for(const file of files){
+let evidenceFailure=false;
+for(const [index,file] of files.entries()){
   try {
     const data=collect(resolve(file));
     const report=JSON.parse(run(process.execPath,[join(root,'_build/js/debug/build/cmd/main/main.js')],{input:JSON.stringify(data),encoding:'utf8'}));
+    if(evidenceFd!==undefined){
+      const record={version:1,index:index+1,data,report};
+      const digest=createHash('sha256').update(JSON.stringify(record)).digest('hex');
+      try { writeFileSync(evidenceFd,JSON.stringify({...record,digest})+'\n'); }
+      catch(e){ evidenceFailure=true; throw new Error('Evidence write failed: '+e.code); }
+    }
     console.log(JSON.stringify({file:basename(file),...report},null,jsonl?0:2));
     if(!report.passed) fail=true;
   }catch(e){
@@ -63,4 +81,6 @@ for(const file of files){
     (jsonl?console.log:console.error)(JSON.stringify(report)); fail=true;
   }
 }
+if(evidenceFd!==undefined) closeSync(evidenceFd);
+if(evidenceFailure) console.error('Evidence export incomplete');
 process.exitCode=fail?2:0;

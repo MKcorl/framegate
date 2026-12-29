@@ -27,3 +27,6 @@ jobs:
       - name: Real encoded video fixtures (Ubuntu)
         if: runner.os == 'Linux'
         run: node scripts/smoke.mjs
+      - name: Evidence export and offline replay (Ubuntu)
+        if: runner.os == 'Linux'
+        run: node scripts/evidence-test.mjs

@@ -30,9 +30,10 @@ node scripts/preflight.mjs --jsonl kv-loop-1080p ./a.mp4 ./b.mp4
 node scripts/preflight.mjs --evidence evidence.jsonl kv-loop-1080p ./video.mp4
 node scripts/replay.mjs evidence.jsonl
 node scripts/evidence-test.mjs
+node scripts/aspect-test.mjs
 ```
 
-Exit status: 0 all passed, 2 at least one rejected/collector failure, 1 invocation error. With `--jsonl`, every input produces exactly one compact JSON record on stdout, including collector failures; useful for batch pipelines. Each local file is evaluated independently; source files are read-only. The JSON report includes codes, measured peak motion, seam delta, and warnings. Metadata-only profiles skip the frame-count decode pass; profiles requesting loop evidence retain decoded frame counting and sampling. A metadata-only pass is not a full decode integrity check.
+Exit status: 0 all passed, 2 at least one rejected/collector failure, 1 invocation error. With `--jsonl`, every input produces exactly one compact JSON record on stdout, including collector failures; useful for batch pipelines. Each local file is evaluated independently; source files are read-only. The JSON report includes codes, measured peak motion, seam delta, and warnings. Non-square pixel metadata is rejected, and absent pixel aspect metadata is reported as a warning. Metadata-only profiles skip the frame-count decode pass; profiles requesting loop evidence retain decoded frame counting and sampling. A metadata-only pass is not a full decode integrity check.
 
 ### Offline evidence replay
 

@@ -30,3 +30,6 @@ jobs:
       - name: Evidence export and offline replay (Ubuntu)
         if: runner.os == 'Linux'
         run: node scripts/evidence-test.mjs
+      - name: Encoded pixel aspect checks (Ubuntu)
+        if: runner.os == 'Linux'
+        run: node scripts/aspect-test.mjs

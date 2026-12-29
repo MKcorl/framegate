@@ -50,7 +50,7 @@ function collect(file){
   // Drop unneeded file names, vendor metadata and tags other than rotation.
   const safeProbe={format:{duration:probe.format?.duration,size:probe.format?.size},streams:(probe.streams||[]).map(s=>({
     codec_type:s.codec_type, codec_name:s.codec_name, width:s.width,height:s.height,
-    pix_fmt:s.pix_fmt,avg_frame_rate:s.avg_frame_rate,r_frame_rate:s.r_frame_rate,
+    pix_fmt:s.pix_fmt,sample_aspect_ratio:s.sample_aspect_ratio,avg_frame_rate:s.avg_frame_rate,r_frame_rate:s.r_frame_rate,
     channels:s.channels,sample_rate:s.sample_rate,
     tags:s.tags?.rotate?{rotate:s.tags.rotate}:undefined, side_data_list:s.side_data_list?.map(x=>({rotation:x.rotation}))
   }))};

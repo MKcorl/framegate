@@ -344,3 +344,24 @@ test "fractional audio channels and sample rate are invalid" {
   assert_true(has(r, "audio.channels"))
   assert_true(has(r, "audio.sample_rate"))
 }
+
+///|
+test "anamorphic pixels change displayed dimensions" {
+  let probe : Json = {
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "sample_aspect_ratio": "4:3",
+      },
+    ],
+    "format": { "duration": "10", "size": "1000" },
+  }
+  let r = @framegate.audit(probe, motion_frames(), @framegate.loop_profile())
+  assert_false(r.passed)
+  assert_true(has(r, "video.sar"))
+}

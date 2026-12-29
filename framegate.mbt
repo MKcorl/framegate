@@ -372,6 +372,26 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
     )
     verify_text(out, "video.codec", field(v, "codec_name"), p.video_codec)
     verify_text(out, "video.pix_fmt", field(v, "pix_fmt"), p.pixel_format)
+    let sar = str(field(v, "sample_aspect_ratio"))
+    // A coded width and height can still display at the wrong aspect ratio.
+    if sar == "" || sar == "N/A" || sar == "0:1" {
+      warning(out, "video.sar_unknown", "Pixel aspect ratio not declared")
+    } else {
+      match sar.split_once(":") {
+        Some((a, b)) => {
+          let n = @string.parse_double(a) catch { _ => 0.0 }
+          let d = @string.parse_double(b) catch { _ => 0.0 }
+          if !n.is_finite() || !d.is_finite() || n <= 0.0 || d <= 0.0 || n != d {
+            error(
+              out,
+              "video.sar",
+              "Delivery requires square pixels; measured \{sar}",
+            )
+          }
+        }
+        None => error(out, "video.sar", "Invalid pixel aspect ratio")
+      }
+    }
     match rational(field(v, "avg_frame_rate")) {
       Some(f) if (f - p.fps).abs() <= 0.001 => ()
       Some(f) =>

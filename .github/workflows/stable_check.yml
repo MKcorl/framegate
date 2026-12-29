@@ -36,3 +36,6 @@ jobs:
       - name: Corrupted payload integrity check (Ubuntu)
         if: runner.os == 'Linux'
         run: node scripts/decode-test.mjs
+      - name: Cover-art versus playback tracks (Ubuntu)
+        if: runner.os == 'Linux'
+        run: node scripts/cover-test.mjs

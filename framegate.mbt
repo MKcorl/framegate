@@ -313,7 +313,14 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
   let mut audio = 0
   for stream in streams {
     match str(field(stream, "codec_type")) {
-      "video" => video.push(stream)
+      "video" =>
+        match field(field(stream, "disposition"), "attached_pic") {
+          Number(n, ..) if n == 1.0 =>
+            warning(
+              out, "video.cover_art", "Attached artwork is not a playable video track",
+            )
+          _ => video.push(stream)
+        }
       "audio" => audio = audio + 1
       _ => ()
     }

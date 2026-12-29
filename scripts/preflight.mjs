@@ -43,13 +43,13 @@ function collect(file){
   if(strictDecode) run('ffmpeg',['-v','error','-xerror',...inputFlags,'-i',file,'-map','0:v','-map','0:a?','-f','null','-']);
   let frames=[];
   if(loop){
-    const tracks=probe.streams.filter(s=>s.codec_type==='video');
+    const tracks=probe.streams.filter(s=>s.codec_type==='video'&&s.disposition?.attached_pic!==1);
     if(tracks.length===1){
       const count=Number(tracks[0].nb_read_frames);
       if(Number.isSafeInteger(count)&&count>=3&&count<1e8){
         const inds=[...new Set([0,Math.floor((count-1)/4),Math.floor((count-1)/2),Math.floor(3*(count-1)/4),count-1])];
         const filt="select="+inds.map(i=>"eq(n\\,"+i+")").join("+")+",scale=32:18,format=gray";
-        const data=run('ffmpeg',['-v','error',...inputFlags,'-i',file,'-map','0:v:0','-vf',filt,'-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-']);
+        const data=run('ffmpeg',['-v','error',...inputFlags,'-i',file,'-map','0:'+tracks[0].index,'-vf',filt,'-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-']);
         const n=32*18;
         if(data.length===n*inds.length){
           frames=inds.map((_,i)=>Array.from(data.subarray(i*n,(i+1)*n)));
@@ -61,7 +61,7 @@ function collect(file){
   const safeProbe={format:{duration:probe.format?.duration,size:probe.format?.size},streams:(probe.streams||[]).map(s=>({
     codec_type:s.codec_type, codec_name:s.codec_name, width:s.width,height:s.height,
     pix_fmt:s.pix_fmt,sample_aspect_ratio:s.sample_aspect_ratio,avg_frame_rate:s.avg_frame_rate,r_frame_rate:s.r_frame_rate,
-    channels:s.channels,sample_rate:s.sample_rate,
+    channels:s.channels,sample_rate:s.sample_rate,disposition:{attached_pic:s.disposition?.attached_pic},
     tags:s.tags?.rotate?{rotate:s.tags.rotate}:undefined, side_data_list:s.side_data_list?.map(x=>({rotation:x.rotation}))
   }))};
   return {profile,probe:safeProbe,frames};

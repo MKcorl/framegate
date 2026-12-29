@@ -380,3 +380,25 @@ test "empty or unknown video contract fields are not valid profiles" {
     assert_true(has(r, "profile.invalid"))
   }
 }
+
+///|
+test "attached artwork is not a playable video stream" {
+  let probe : Json = {
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "disposition": { "attached_pic": 1 },
+      },
+    ],
+    "format": { "duration": "10", "size": "1000" },
+  }
+  let r = @framegate.audit(probe, motion_frames(), @framegate.loop_profile())
+  assert_false(r.passed)
+  assert_true(has(r, "video.count"))
+  assert_true(has(r, "video.cover_art"))
+}

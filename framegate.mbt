@@ -368,6 +368,17 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
   verify_number(out, "format.size", field(format, "size"), 1.0, p.max_bytes)
   if video.length() == 1 {
     let v = video[0]
+    // A long audio track can mask a short picture in format.duration.
+    // Legacy probes omit this key. New collectors send null if unmeasurable.
+    if v is Object(fields) && fields.contains("duration") {
+      verify_number(
+        out,
+        "video.duration",
+        field(v, "duration"),
+        p.duration_min,
+        p.duration_max,
+      )
+    }
     verify_number(
       out,
       "video.width",

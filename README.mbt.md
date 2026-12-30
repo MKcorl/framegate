@@ -25,6 +25,7 @@ node scripts/smoke.mjs
 node scripts/batch-test.mjs
 node scripts/local-input-test.mjs
 node scripts/audio-test.mjs
+node scripts/duration-test.mjs
 node scripts/metadata-bench.mjs
 node scripts/preflight.mjs --jsonl kv-loop-1080p ./a.mp4 ./b.mp4
 node scripts/preflight.mjs --evidence evidence.jsonl kv-loop-1080p ./video.mp4
@@ -37,6 +38,14 @@ node scripts/preflight.mjs --strict-decode vertical-ad-1080p ./video.mp4
 ```
 
 Profiles are validated by the MoonBit core before opening any media; malformed custom JSON, duplicate keys, unknown presets and empty contract fields fail fast. Exit status: 0 all passed, 2 at least one rejected/collector failure, 1 invocation error. With `--jsonl`, every input produces exactly one compact JSON record on stdout, including collector failures; useful for batch pipelines. Each local file is evaluated independently; source files are read-only. The JSON report includes codes, measured peak motion, seam delta, and warnings. Attached cover artwork does not count as playable video; an artwork-only file is rejected. Non-square pixel metadata is rejected, and absent pixel aspect metadata is reported as a warning. Metadata-only profiles skip the frame-count decode pass; profiles requesting loop evidence retain decoded frame counting and sampling. A metadata-only pass is not a full decode integrity check. Optional `--strict-decode` decodes every video and audio stream and rejects FFmpeg decoding errors; it is slower, and does not guarantee subjective quality. Evidence records whether this collector check was requested; offline replay does not repeat decoding.
+
+### Picture duration
+
+Both the container and the single playable video track must meet the profile's inclusive duration range. A 15-second audio track can make a one-second picture look like a full-length advertisement. The CLI reports `video.duration` for the picture and `format.duration` for the container.
+
+When FFprobe omits the video track duration, the collector reads that track's packet timestamps and durations in a separate pass (16 MiB output limit, 180 s timeout). It measures the span from the earliest presentation timestamp to the latest packet end. Missing timing data fails the check. This measures timeline length only. Gaps, frozen frames and audio synchronization need separate review.
+
+For direct MoonBit callers, supply `streams[i].duration` in seconds on the playable video stream, or explicit `null` if unknown. Omitting the key preserves the container-only behavior of legacy evidence. Rerun the collector on the source media to apply the new check to old reports.
 
 ### Offline evidence replay
 

@@ -402,3 +402,52 @@ test "attached artwork is not a playable video stream" {
   assert_true(has(r, "video.count"))
   assert_true(has(r, "video.cover_art"))
 }
+
+///|
+fn check_picture_duration(duration : Json) -> @framegate.Report {
+  let probe : Json = {
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "sample_aspect_ratio": "1:1",
+        "duration": duration,
+      },
+    ],
+    "format": { "duration": "10", "size": "1000" },
+  }
+  @framegate.audit(probe, motion_frames(), @framegate.loop_profile())
+}
+
+///|
+test "picture duration uses both inclusive contract limits" {
+  for value in ([9.95, "10.050000"] : Array[Json]) {
+    assert_true(check_picture_duration(value).passed)
+  }
+  for value in (["9.949", 10.051] : Array[Json]) {
+    let r = check_picture_duration(value)
+    assert_false(r.passed)
+    assert_true(has(r, "video.duration"))
+    assert_false(has(r, "format.duration"))
+  }
+}
+
+///|
+test "unmeasurable picture duration fails but legacy data still replays" {
+  for value in ([Json::null(), "N/A", 0, "-1"] : Array[Json]) {
+    let r = check_picture_duration(value)
+    assert_false(r.passed)
+    assert_true(has(r, "video.duration"))
+  }
+  let legacy = @framegate.audit(
+    fixture(1920, 1080, "30/1", "10", false),
+    motion_frames(),
+    @framegate.loop_profile(),
+  )
+  assert_true(legacy.passed)
+  assert_false(has(legacy, "video.duration"))
+}

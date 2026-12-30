@@ -36,20 +36,42 @@ function run(bin,args,options={}){
 }
 // Limit untrusted media inspection to common self-contained containers and local file I/O.
 const inputFlags=['-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,avi,mpegts,mpeg,flv'];
+// Some containers (notably Matroska) omit stream.duration. Measure the
+// presentation span in integer ticks, independent of packet decoding order.
+function pictureDuration(file, track){
+  if(track.duration != null && track.duration !== 'N/A') return track.duration;
+  const [num,den] = (track.time_base ?? '').split('/').map(Number);
+  if(![num,den].every(n=>Number.isSafeInteger(n) && n>0)) return null;
+  const {packets} = JSON.parse(run('ffprobe',[
+    '-v','error',...inputFlags,'-select_streams',String(track.index),
+    '-show_entries','packet=pts,duration','-of','json',file
+  ]));
+  if(!packets?.length) return null;
+  let start=Infinity, end=-Infinity;
+  for(const {pts,duration} of packets){
+    if(!Number.isSafeInteger(pts) || !Number.isSafeInteger(duration) ||
+       duration<=0 || !Number.isSafeInteger(pts+duration)) return null;
+    start=Math.min(start,pts);
+    end=Math.max(end,pts+duration);
+  }
+  const ticks=(end-start)*num;
+  return Number.isSafeInteger(ticks) ? ticks/den : null;
+}
 function collect(file){
   if(!statSync(file).isFile()) throw new Error('Input is not a regular file');
   const probe=JSON.parse(run('ffprobe',['-v','error',...inputFlags,...(loop?['-count_frames']:[]),'-show_streams','-show_format','-print_format','json',file]));
   // Optional integrity check decodes the complete video and audio without producing media.
   if(strictDecode) run('ffmpeg',['-v','error','-xerror',...inputFlags,'-i',file,'-map','0:v','-map','0:a?','-f','null','-']);
+  const tracks=probe.streams.filter(s=>s.codec_type==='video'&&s.disposition?.attached_pic!==1);
+  const picture=tracks.length===1 ? tracks[0] : undefined;
   let frames=[];
   if(loop){
-    const tracks=probe.streams.filter(s=>s.codec_type==='video'&&s.disposition?.attached_pic!==1);
-    if(tracks.length===1){
-      const count=Number(tracks[0].nb_read_frames);
+    if(picture){
+      const count=Number(picture.nb_read_frames);
       if(Number.isSafeInteger(count)&&count>=3&&count<1e8){
         const inds=[...new Set([0,Math.floor((count-1)/4),Math.floor((count-1)/2),Math.floor(3*(count-1)/4),count-1])];
         const filt="select="+inds.map(i=>"eq(n\\,"+i+")").join("+")+",scale=32:18,format=gray";
-        const data=run('ffmpeg',['-v','error',...inputFlags,'-i',file,'-map','0:'+tracks[0].index,'-vf',filt,'-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-']);
+        const data=run('ffmpeg',['-v','error',...inputFlags,'-i',file,'-map','0:'+picture.index,'-vf',filt,'-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-']);
         const n=32*18;
         if(data.length===n*inds.length){
           frames=inds.map((_,i)=>Array.from(data.subarray(i*n,(i+1)*n)));
@@ -60,6 +82,7 @@ function collect(file){
   // Drop unneeded file names, vendor metadata and tags other than rotation.
   const safeProbe={format:{duration:probe.format?.duration,size:probe.format?.size},streams:(probe.streams||[]).map(s=>({
     codec_type:s.codec_type, codec_name:s.codec_name, width:s.width,height:s.height,
+    duration:s===picture ? pictureDuration(file,s) : undefined,
     pix_fmt:s.pix_fmt,sample_aspect_ratio:s.sample_aspect_ratio,avg_frame_rate:s.avg_frame_rate,r_frame_rate:s.r_frame_rate,
     channels:s.channels,sample_rate:s.sample_rate,disposition:{attached_pic:s.disposition?.attached_pic},
     tags:s.tags?.rotate?{rotate:s.tags.rotate}:undefined, side_data_list:s.side_data_list?.map(x=>({rotation:x.rotation}))

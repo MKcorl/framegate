@@ -23,6 +23,12 @@
 - 已发布 [Mooncakes 0.2.0](https://mooncakes.io/docs/MKcorl/framegate)，公开仓库提交 `235a72f` 的 [GitHub Actions #11](https://github.com/MKcorl/framegate/actions/runs/52497547967) 在 Windows、macOS、Ubuntu 完成检查。Windows 本地单元测试 23/23 通过，合成 H.264 视频端到端测试 3/3 通过；Linux CI 也执行视频回归。
 - 在独立空 MoonBit 工程中通过 `moon add MKcorl/framegate@0.2.0` 安装正式发布包，而非引用本地源目录。检查安装版本为 0.2.0，调用公开 `audit` 接口：合成有效帧序列通过，静态序列被 `frame.motion` 拒绝（2/2）。这检验了包的可复用性，不证明外部用户已有实际采用。
 
+## 视频轨时长回归测试（本地开发版）
+
+竖屏广告样例中，1 秒画面配 15 秒音轨，容器时长达到 15 秒，完整解码也没有报错。0.2.0 会放行该文件。开发版分别核对容器与可播放视频轨，画面时长不合格时返回 `video.duration`。若视频轨没有声明时长，采集器按该轨最早的显示时间戳和最晚的视频包结束时间计算跨度。无法取得完整计时数据时拒绝验收。跨度合格仍可能存在中途卡顿或音画不同步。
+
+运行 `node scripts/duration-test.mjs`，用 MP4 和 MKV 各一组合格与短画面样例，核对普通模式、严格解码和离线回放。旧版证据没有保存视频轨时长，回放会保留原结论。要用新规则复查，需重新读取视频文件。
+
 ## 本地复现
 
 环境：MoonBit 工具链、Node.js 22 或更新版本、FFmpeg/FFprobe。进入本仓库运行：

@@ -24,7 +24,9 @@ try{
  // Intra-only encoding makes the 11 surviving packets independently playable.
  const intact=join(d,'intra.mp4'), boundary=join(d,'boundary.mp4');
  const gray=Buffer.alloc(160*90*30,20);
- gray.fill(200,7*160*90,8*160*90); // Visible in both 30- and 11-frame sampling grids.
+ // Two active frames satisfy the full-scan motion rule. Index 7 also lies
+ // on both sampling grids. Isolate truncation from the separate flash test.
+ gray.fill(200,6*160*90,8*160*90);
  const enc=spawnSync('ffmpeg',['-v','error','-f','rawvideo','-pix_fmt','gray',
    '-s','160x90','-r','30','-i','-','-c:v','libx264','-crf','0','-g','1',
    '-pix_fmt','yuv420p','-movflags','+faststart',intact],

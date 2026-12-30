@@ -36,8 +36,8 @@ fn main {
     }
   } else if mode() == "--scan-gray" {
     let raw = read_bytes()
-    match (@lib.scan_gray(raw, 160 * 90), @lib.temporal_stats(raw, 160, 90)) {
-      (Some(witness), Some(stats)) => {
+    match @lib.analyze_gray(raw, 160, 90) {
+      Some((witness, stats)) => {
         let result : Json = { "witness": Json(witness), "stats": Json(stats) }
         println(result.stringify())
       }

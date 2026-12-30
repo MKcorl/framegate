@@ -200,8 +200,7 @@ async fn sample(file : String, track : Json, full : Bool) -> (Json, Json) {
     limit=if full { 33554432 } else { 16777216 },
   )
   if full {
-    guard @lib.scan_gray(raw, 14400) is Some(w) &&
-      @lib.temporal_stats(raw, 160, 90) is Some(stats) else {
+    guard @lib.analyze_gray(raw, 160, 90) is Some((w, stats)) else {
       return ([], @json.null)
     }
     let scan : Json = {

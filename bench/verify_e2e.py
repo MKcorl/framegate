@@ -75,6 +75,44 @@ def recompute(times, count):
                 p50_p95_files_s=stats(count * 1e9 / n for n in times[1:]))
 
 
+def verify_memory(latency, memory, targets):
+    """Cross-check a separate Windows Job experiment with the timed inputs."""
+    for key in ("seed", "environment", "collector_sha256", *targets):
+        check(latency[key] == memory[key], "memory setup mismatch: " + key)
+    check(memory["complete"] is True and memory["metric"] ==
+          "PeakJobMemoryUsed (commit bytes including descendants, not RSS)", "memory metric")
+    rounds = memory["rounds"]
+    check(positive(rounds) and rounds >= 2, "memory rounds")
+    rng = random.Random(memory["seed"])
+    names = [k for k in latency["cases"] if k not in ("batch", "strict")]
+    check(list(memory["cases"]) == names, "memory case order")
+    for name in names:
+        case = memory["cases"][name]
+        reference = latency["cases"][name]
+        for field in ("files", "flags", "passed", "profile_sha256", "input_sha256"):
+            check(case.get(field) == reference.get(field), name + " memory inputs")
+        peaks, order = {k: [] for k in targets}, targets.copy()
+        rows = case["rows"]
+        check(len(rows) == rounds * len(targets), name + " memory row count")
+        minimum = 1 + case["files"] * (2 if case["flags"] else 1)
+        for i in range(rounds):
+            if i % len(order) == 0:
+                rng.shuffle(order)
+            else:
+                order.append(order.pop(0))
+            for pos, target in enumerate(order):
+                row = rows[i * len(order) + pos]
+                check(set(row) == {"round", "target", "exit", "processes", "peak_commit_bytes"}
+                      and row["target"] == target and type(row["round"]) is int and row["round"] == i
+                      and type(row["exit"]) is int and row["exit"] == (0 if all(case["passed"]) else 2)
+                      and positive(row["processes"]) and row["processes"] >= minimum
+                      and positive(row["peak_commit_bytes"]), name + " memory observation")
+                peaks[target].append(row["peak_commit_bytes"])
+        check({k: statistics.median(v) for k, v in peaks.items()} == case["median_commit_bytes"],
+              name + " memory median")
+    print(f"{len(names)} memory cases, {rounds * len(names) * len(targets)} jobs verified")
+
+
 def verify(data, args):
     rounds, cases = data["rounds"], data["cases"]
     check(data["complete"] is True, "incomplete run")
@@ -88,6 +126,10 @@ def verify(data, args):
     targets = ["js_debug", "js_release"]
     if not args.js_only:
         targets.append("native_release")
+    if getattr(args, "memory", None):
+        memory = json.loads(args.memory.read_bytes(), object_pairs_hook=unique)
+        json.dumps(memory, allow_nan=False)
+        verify_memory(data, memory, targets)
     check(set(data) == {"complete", "seed", "rounds", "cases", "environment",
                         "collector_sha256", *targets}, "run fields or targets")
     check(re.fullmatch("[0-9a-f]{64}", data["collector_sha256"]), "collector hash")
@@ -137,6 +179,7 @@ if __name__ == "__main__":
     parser.add_argument("--rounds", type=int)
     parser.add_argument("--kv-count", type=int)
     parser.add_argument("--stock-count", type=int)
+    parser.add_argument("--memory", type=Path, help="Matching e2e_memory.py experiment")
     parser.add_argument("--js-only", action="store_true")
     args = parser.parse_args()
     try:

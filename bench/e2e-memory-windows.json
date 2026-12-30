@@ -1,0 +1,753 @@
+{
+  "complete": true,
+  "seed": 20261230,
+  "rounds": 6,
+  "environment": {
+    "os": "Windows-11-10.0.29728-SP0",
+    "cpu": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+    "python": "3.12.9",
+    "node": "v26.8.1",
+    "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "moonc": "v1.0.0-rc3+59b6157b9 (2026-12-22)"
+  },
+  "cases": {
+    "tiny": {
+      "files": 1,
+      "flags": [],
+      "rows": [
+        {
+          "round": 0,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 49487872
+        },
+        {
+          "round": 0,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 50388992
+        },
+        {
+          "round": 0,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 4,
+          "peak_commit_bytes": 26136576
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 50171904
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 4,
+          "peak_commit_bytes": 26120192
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 49053696
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 4,
+          "peak_commit_bytes": 26148864
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 48893952
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 49676288
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 49643520
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 4,
+          "peak_commit_bytes": 26091520
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 49537024
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 4,
+          "peak_commit_bytes": 26034176
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 50360320
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 49524736
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 50143232
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 5,
+          "peak_commit_bytes": 49668096
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 4,
+          "peak_commit_bytes": 26116096
+        }
+      ],
+      "median_commit_bytes": {
+        "js_debug": 50157568.0,
+        "js_release": 49506304.0,
+        "native_release": 26118144.0
+      },
+      "profile_sha256": "afb0a793bb8e482792bc12afe1c314756b03e3ad19a890532ccf5f07dad5d2d9",
+      "input_sha256": [
+        "e1fab99c9b442c4d61c917588639adcda91b85f36d64d80781b8717f83385173"
+      ],
+      "passed": [
+        true
+      ]
+    },
+    "scan": {
+      "files": 2,
+      "flags": [
+        "--scan-motion"
+      ],
+      "rows": [
+        {
+          "round": 0,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66150400
+        },
+        {
+          "round": 0,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66359296
+        },
+        {
+          "round": 0,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 46317568
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66154496
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 45948928
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66031616
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 45858816
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66584576
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66035712
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 45989888
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 65642496
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66756608
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66043904
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66371584
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 45232128
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 66326528
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 45654016
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 65548288
+        }
+      ],
+      "median_commit_bytes": {
+        "js_debug": 66342912.0,
+        "js_release": 66037760.0,
+        "native_release": 45903872.0
+      },
+      "profile_sha256": "b2dc54b601ae3ea515c26e7cf5bcfcbf48e513a2540bec8b2b795d81808cf3d3",
+      "input_sha256": [
+        "58d11de2e1cffaf7f51c319ef7caa9554b796604ccf4d899097069f40a05e92a",
+        "85350db29ac91eba60c9a64df644ac8e2e0e07758bd44c573e916d2b934c495b"
+      ],
+      "passed": [
+        true,
+        false
+      ]
+    },
+    "cc": {
+      "files": 1,
+      "flags": [
+        "--scan-motion"
+      ],
+      "rows": [
+        {
+          "round": 0,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 130236416
+        },
+        {
+          "round": 0,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 133296128
+        },
+        {
+          "round": 0,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 121298944
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 133087232
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 122122240
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 133328896
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 120963072
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 133120000
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 129785856
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 133365760
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 121942016
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 133038080
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 121241600
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 133218304
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 131284992
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 133447680
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 133201920
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 8,
+          "peak_commit_bytes": 121491456
+        }
+      ],
+      "median_commit_bytes": {
+        "js_debug": 133152768.0,
+        "js_release": 133160960.0,
+        "native_release": 121395200.0
+      },
+      "profile_sha256": "51fe0e895b51f7fe9b7ce9510b5e0e6b1dd3bc37607b45ba313e08c67d4949d4",
+      "input_sha256": [
+        "a69f514d6adf9e2ffb5e170c7fe1325a3cb48b48826e8e2d3a81030bbff6f0fb"
+      ],
+      "passed": [
+        false
+      ]
+    },
+    "kv": {
+      "files": 2,
+      "flags": [
+        "--scan-motion"
+      ],
+      "rows": [
+        {
+          "round": 0,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 183984128
+        },
+        {
+          "round": 0,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 197742592
+        },
+        {
+          "round": 0,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 198242304
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 197857280
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 198025216
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 184582144
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 197902336
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 183656448
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 198209536
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 198111232
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 184008704
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 198307840
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 184061952
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 197931008
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 198180864
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 197697536
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "exit": 2,
+          "processes": 11,
+          "peak_commit_bytes": 197976064
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "exit": 2,
+          "processes": 10,
+          "peak_commit_bytes": 183721984
+        }
+      ],
+      "median_commit_bytes": {
+        "js_debug": 198068224.0,
+        "js_release": 197894144.0,
+        "native_release": 183996416.0
+      },
+      "passed": [
+        false,
+        true
+      ]
+    },
+    "stock": {
+      "files": 1,
+      "flags": [
+        "--scan-motion"
+      ],
+      "rows": [
+        {
+          "round": 0,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561414144
+        },
+        {
+          "round": 0,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 6,
+          "peak_commit_bytes": 548470784
+        },
+        {
+          "round": 0,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561221632
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 6,
+          "peak_commit_bytes": 550252544
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561754112
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561229824
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561098752
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561422336
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 6,
+          "peak_commit_bytes": 550285312
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 562393088
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 6,
+          "peak_commit_bytes": 549543936
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561979392
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 6,
+          "peak_commit_bytes": 548499456
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561917952
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 562094080
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561664000
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "exit": 0,
+          "processes": 7,
+          "peak_commit_bytes": 561938432
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "exit": 0,
+          "processes": 6,
+          "peak_commit_bytes": 549904384
+        }
+      ],
+      "median_commit_bytes": {
+        "js_debug": 561543168.0,
+        "js_release": 561846272.0,
+        "native_release": 549724160.0
+      },
+      "passed": [
+        true
+      ]
+    }
+  },
+  "metric": "PeakJobMemoryUsed (commit bytes including descendants, not RSS)",
+  "collector_sha256": "1cac21bc9d50851fa7e8a6a58b17f0fc26335cc1a2ee63a0229d895e08c91afc",
+  "js_debug": {
+    "sha256": "c21796d7f7954b58b01cdf373ff248c17ded07be684810b34ec30dc528915d5a",
+    "bundle_bytes": 430862
+  },
+  "js_release": {
+    "sha256": "766b133941e1ae9b19a1107806e3df37dc3ac98a16e1f632f697305a98e6f195",
+    "bundle_bytes": 416472
+  },
+  "native_release": {
+    "sha256": "6e4be764d7ba110298ec6be85e05adf9f2248e07ff1d6b3974585794a3f29043",
+    "binary_bytes": 946176
+  }
+}

@@ -26,6 +26,22 @@ Milliseconds, median / nearest-rank p95 over 21 timed rounds per target. File co
 - Every invocation checks exit status, file order, verdicts, finding details and scan fields against a common reference. Numbers allow absolute or relative tolerance of 1e-12 and equivalent numeric spelling in details. The four synthetic groups and CC0 use fixed expected verdicts. The final two groups only check agreement. All 462 invocations (990 file reports including first observations) passed these checks. The separate parity suite also compares evidence fields and replays both directions.
 - The public WebM is hash-pinned in [VALIDATION.md](../VALIDATION.md). The private inputs are excluded. Their aggregate results are local observations and cannot be independently reproduced from this repository. In a separate untimed comparison, 32 original exports matched the stable saved reports, evidence data and input order (21 passed, 11 rejected). This is compatibility evidence. It provides no ground truth for subjective quality or error rates.
 
+## Process-tree memory on Windows
+
+[Separate runner](e2e_memory.py) · [90 raw observations](e2e-memory-windows.json)
+
+Median peak committed MiB over six balanced invocations per case and target, including decoder processes. This measures Windows Job Object PeakJobMemoryUsed. It differs from resident memory and excludes the Python harness. Each CLI joins its own job before execution. The harness checks membership, waits for the tree to finish and checks the same outputs again. Console helpers can also be counted. Latency was measured separately without this instrumentation.
+
+| Workload | JS debug | JS release | Native release |
+| --- | ---: | ---: | ---: |
+| Metadata | 47.83 | 47.21 | 24.91 |
+| Scan pair | 63.27 | 62.98 | 43.78 |
+| CC0 | 126.98 | 126.99 | 115.77 |
+| Local 1080p pair | 188.89 | 188.73 | 175.47 |
+| Local 4K | 535.53 | 535.82 | 524.26 |
+
+The 4K reduction against JS release was only 2.16%. These measurements cannot attribute the job peak to a specific child or predict memory use outside Windows. To repeat, run 64-bit Windows CPython 3.12 with `python -B bench/e2e_memory.py memory.json --native dist/framegate.exe --baseline ../framegate-stable --rounds 6` and the same optional clips as the latency run.
+
 ## Reproduction
 
 From this branch, build the [native CLI](../NATIVE.md) and stage the stable source separately. Use Python 3.10+, Node 22.3+ and FFmpeg with libx264. Use `dist/framegate.exe` on Windows. Use fresh output names.
@@ -36,7 +52,7 @@ git worktree add --detach ../framegate-stable dcf84ef
 python scripts/build-native.py
 python bench/e2e.py timings.json --native dist/framegate --baseline ../framegate-stable --rounds 21
 python bench/verify_e2e.py timings.json --rounds 21
-python bench/verify_e2e.py bench/e2e-windows.json --only tiny batch scan strict cc kv stock --rounds 21 --kv-count 2 --stock-count 1
+python bench/verify_e2e.py bench/e2e-windows.json --only tiny batch scan strict cc kv stock --rounds 21 --kv-count 2 --stock-count 1 --memory bench/e2e-memory-windows.json
 ```
 
 The default run uses four public synthetic groups. Add `--cc original.webm` for the pinned file, `--kv a.mp4 b.mp4` or `--stock clip.mp4` for your own inputs. If the baseline option is omitted the runner uses both JS builds from the current checkout. Only full reruns check output equivalence. Offline verification checks completeness, seeded order, exits, selected hashes and recomputed summaries. Compiler output and generated fixture hashes may change with tool versions.

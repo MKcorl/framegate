@@ -84,6 +84,12 @@ jobs:
         run: brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
       - name: Creator workflow with local fixtures and evidence replay
         run: node framegate.mjs --demo
+      - name: Require real file and directory symlinks in native discovery
+        shell: bash
+        run: |
+          exe=dist/framegate
+          if [ "$RUNNER_OS" = "Windows" ]; then exe=dist/framegate.exe; fi
+          python -X utf8 scripts/native-links.py "$exe"
       - name: Native creator workflow, hostile inputs and JS cross-replay
         shell: bash
         run: |

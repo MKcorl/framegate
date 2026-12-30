@@ -511,6 +511,19 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
 }
 
 ///|
+/// Decode either a built-in contract name or the complete custom object.
+/// Semantic constraints are checked by audit, also for typed callers.
+pub fn parse_profile(value : Json) -> Profile? {
+  match value {
+    String("kv-loop-1080p") => Some(loop_profile())
+    String("vertical-ad-1080p") => Some(vertical_profile())
+    String("stock-loop-4k") => Some(stock_profile())
+    Object(_) as p => Some(@json.from_json(p)) catch { _ => None }
+    _ => None
+  }
+}
+
+///|
 pub fn audit_json(text : String) -> String {
   if text.length() > 2_000_000 {
     return "{\"passed\":false,\"findings\":[{\"code\":\"input.too_large\",\"level\":\"error\",\"detail\":\"Input exceeds 2M code units\"}]}"
@@ -519,17 +532,12 @@ pub fn audit_json(text : String) -> String {
     _ =>
       return "{\"passed\":false,\"findings\":[{\"code\":\"input.invalid\",\"level\":\"error\",\"detail\":\"Invalid JSON\"}]}"
   }
-  let profile = match field(inp, "profile") {
-    String("kv-loop-1080p") => loop_profile()
-    String("vertical-ad-1080p") => vertical_profile()
-    String("stock-loop-4k") => stock_profile()
-    Object(_) as p =>
-      (@json.from_json(p) : Profile) catch {
-        _ =>
-          return "{\"passed\":false,\"findings\":[{\"code\":\"profile.invalid\",\"level\":\"error\",\"detail\":\"Malformed custom profile\"}]}"
-      }
-    _ =>
-      return "{\"passed\":false,\"findings\":[{\"code\":\"profile.unknown\",\"level\":\"error\",\"detail\":\"Unknown profile\"}]}"
+  let value = field(inp, "profile")
+  guard parse_profile(value) is Some(profile) else {
+    if value is Object(_) {
+      return "{\"passed\":false,\"findings\":[{\"code\":\"profile.invalid\",\"level\":\"error\",\"detail\":\"Malformed custom profile\"}]}"
+    }
+    return "{\"passed\":false,\"findings\":[{\"code\":\"profile.unknown\",\"level\":\"error\",\"detail\":\"Unknown profile\"}]}"
   }
   let r = audit(field(inp, "probe"), field(inp, "frames"), profile)
   Json(r).stringify(indent=2)

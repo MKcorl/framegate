@@ -12,6 +12,8 @@ pub fn audit_json(String) -> String
 
 pub fn loop_profile() -> Profile
 
+pub fn parse_profile(@json.Json) -> Profile?
+
 pub fn scan_gray(Bytes, Int32) -> MotionWitness?
 
 pub fn stock_profile() -> Profile

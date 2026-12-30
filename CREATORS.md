@@ -1,6 +1,6 @@
 # FrameGate 使用指南
 
-本分支另有 [MoonBit 原生版](NATIVE.md)。编译后运行 `framegate --demo` 即可体验。原生版保留 FFmpeg 和 ffprobe 依赖，下文是 0.3.0 的 Node 入口。
+本分支另有 [MoonBit 原生版](NATIVE.md)。编译后运行 `framegate --demo` 即可体验。原生版保留 FFmpeg 和 ffprobe 依赖。下文是本分支的 Node 入口。0.4.0 候选使用 v2 证据，请先升级读取器并[保留历史记录](MIGRATION.md)。
 
 先把待检查的文件复制到一个工作目录，或直接选择原文件所在目录。程序只读视频，报告写入启动时的工作目录。目录模式只读取第一层的常见视频扩展名。子目录、链接和其他后缀不自动加入。单独指定文件时仍会尝试检查。
 

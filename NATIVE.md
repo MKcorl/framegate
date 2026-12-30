@@ -4,7 +4,7 @@
 
 [跨平台实拍批次与符号链接验证](FIELD.md) 使用四段可溯源的 CC0 实拍原片，和五条从原片制作的 1080p 交付对照。Windows 验证必须创建真实文件、目录符号链接。
 
-`feature/native-cli` 是独立候选分支。原有 [Node 版](CREATORS.md) 和 Mooncakes 上的 0.3.0 仍可使用。
+`fix/versioned-seam` 是基于 `78d5828` 的 0.4.0 候选源码。新版 Native 和 [Node 版](CREATORS.md) 均写 v2，读取 v1 和 v2。请先阅读[历史证据迁移](MIGRATION.md)。Mooncakes 上的 0.3.0 仍使用旧公式。也可试用[免上传的本地网页](web/README.md)。
 
 ## 先跑一次
 

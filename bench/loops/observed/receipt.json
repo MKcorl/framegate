@@ -1,0 +1,52 @@
+{
+  "sources": 29,
+  "frames": 2690,
+  "rules": 2,
+  "proof_sha256": {
+    "native": "784c43102d59f4b057ab8db7d261711c41a35e0b7575baec653ce43849063f5f",
+    "node": "3a7ad88a2cc91082a7c0a8de89cf1ce90ef9fa19be1e7523d856921ce640768e"
+  },
+  "replayed": {
+    "native/native": 29,
+    "native/node": 29,
+    "node/native": 29,
+    "node/node": 29
+  },
+  "complete_pass": 0,
+  "scale": {
+    "motion": {
+      "positive": 24,
+      "negative": 5,
+      "false_accept": 0,
+      "false_reject": 0
+    },
+    "closed": {
+      "positive": 4,
+      "negative": 25,
+      "false_accept": 3,
+      "false_reject": 0
+    },
+    "sustained": {
+      "positive": 24,
+      "negative": 5,
+      "false_accept": 0,
+      "false_reject": 0
+    },
+    "combined": {
+      "positive": 4,
+      "negative": 25,
+      "false_accept": 1,
+      "false_reject": 0
+    },
+    "guarded": {
+      "positive": 4,
+      "negative": 25,
+      "false_accept": 1,
+      "false_reject": 0
+    }
+  },
+  "results_sha256": "ba4789abfb6d4743f7e1d498fca443fd59d972db35ab377dcef564079fac09ea",
+  "exact_scores": 87,
+  "drift": {},
+  "changed_labels": []
+}

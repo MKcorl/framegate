@@ -2,9 +2,17 @@
 
 [中文使用指南](CREATORS.md) · [Validation and limits](VALIDATION.md) · [Backend benchmarks](bench/README.md) · [Mooncakes](https://mooncakes.io/docs/MKcorl/framegate)
 
-## Native CLI preview
+## FrameGate 0.4.0 source candidate
 
-This branch keeps the published 0.3.0 library and Node workflow available. Its new [MoonBit CLI](NATIVE.md) runs without Node or Python after compilation. FFmpeg and ffprobe must be on PATH. Use a current MoonBit toolchain with core/async, Python 3.10+ for the build helper and a C compiler (Windows requires an x64 MSVC developer prompt with Windows SDK).
+FrameGate checks batches of short video deliveries against a profile. This source candidate corrects false rejections at the inclusive seam, motion and runner-up limits. It writes v2 evidence and replays existing v1 records with their original rules. Upgrade readers first and retain the original media and reports. See the [migration guide](MIGRATION.md) and [reproducible historical fixtures](scripts/seam-fixtures/README.md). The published Mooncakes version remains 0.3.0.
+
+For an offline visual preview, run `python scripts/build-browser.py` and open `dist/framegate-demo.html`. The [single-file demo](web/README.md) uses the same MoonBit rules on 30 browser samples without uploading media. It omits metadata and full-stream checks. The [29-record field study](bench/loops/README.md) documents both passing visual examples and an observed resolution-dependent false acceptance.
+
+## Native CLI
+
+The [paired field study](bench/paired/README.md) separates implementation comparisons from the effect of loop fusion. It includes 17 additional camera recordings, independent reference measurements, two blinded AI reviews, known temporal edits and all timing rows. See the [reproduction guide](bench/paired/REPRODUCE.md).
+
+The [MoonBit CLI](NATIVE.md) runs without Node or Python after compilation. FFmpeg and ffprobe must be on PATH. Use a current MoonBit toolchain with core/async, Python 3.10+ for the build helper and a C compiler (Windows requires an x64 MSVC developer prompt with Windows SDK).
 
 ```sh
 python scripts/build-native.py
@@ -29,7 +37,11 @@ The first command builds the core, encodes three clips, checks one pass and two 
 
 ## Use the library
 
-Run `moon add MKcorl/framegate@0.3.0`. In moon.pkg import `"MKcorl/framegate" @fg` inside the import block. This black-box test uses the public core without Node or FFmpeg.
+The preview source also exports `analyze_gray(raw, width, height)`. It returns the same witness and temporal statistics as the two separate calls in one traversal. It is not part of the published 0.3.0 package. See [differential tests](fused_test.mbt) for tie handling, invalid buffers and supported tile geometry.
+
+To test the candidate library before publication, run `python -I -B -X utf8 scripts/check-consumer.py` from this checkout. It tests an extracted package in an independent workspace. See the [consumer tests](scripts/consumer/api_test.mbt.in) for `audit_motion`, `analyze_gray` and version-aware replay.
+
+To use the previous public package, run `moon add MKcorl/framegate@0.3.0`. In moon.pkg import `"MKcorl/framegate" @fg` inside the import block. This black-box test uses the public core without Node or FFmpeg.
 
 ```moonbit nocheck
 ///|

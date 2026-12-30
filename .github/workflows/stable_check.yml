@@ -8,7 +8,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Match the x64 release build across all three systems. Preserve
+        # Apple Silicon coverage on pull requests as well.
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - ${{ github.event_name == 'pull_request' && 'macos-latest' || 'macos-15-intel' }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +31,8 @@ jobs:
       - run: moon test . --target wasm
       - run: moon test . --target wasm-gc
       - run: moon build --target js
+      - name: Recompute published CLI trials and Windows memory medians
+        run: python bench/verify_e2e.py bench/e2e-windows.json --only tiny batch scan strict cc kv stock --rounds 21 --kv-count 2 --stock-count 1 --memory bench/e2e-memory-windows.json
       - name: Native checks and release build
         if: runner.os != 'Windows'
         run: |

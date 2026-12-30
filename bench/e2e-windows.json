@@ -19,397 +19,397 @@
         {
           "round": 0,
           "target": "js_release",
-          "ns": 253778200,
+          "ns": 286441200,
           "exit": 0
         },
         {
           "round": 0,
           "target": "js_debug",
-          "ns": 279403600,
+          "ns": 258163300,
           "exit": 0
         },
         {
           "round": 0,
           "target": "native_release",
-          "ns": 71855100,
+          "ns": 68532100,
           "exit": 0
         },
         {
           "round": 1,
           "target": "js_debug",
-          "ns": 218601000,
+          "ns": 225283000,
           "exit": 0
         },
         {
           "round": 1,
           "target": "js_release",
-          "ns": 201186400,
+          "ns": 234161400,
           "exit": 0
         },
         {
           "round": 1,
           "target": "native_release",
-          "ns": 66135000,
+          "ns": 65048100,
           "exit": 0
         },
         {
           "round": 2,
           "target": "js_release",
-          "ns": 218793500,
+          "ns": 214215900,
           "exit": 0
         },
         {
           "round": 2,
           "target": "native_release",
-          "ns": 72099200,
+          "ns": 70502000,
           "exit": 0
         },
         {
           "round": 2,
           "target": "js_debug",
-          "ns": 220959200,
+          "ns": 209830500,
           "exit": 0
         },
         {
           "round": 3,
           "target": "native_release",
-          "ns": 66476200,
+          "ns": 63774600,
           "exit": 0
         },
         {
           "round": 3,
           "target": "js_debug",
-          "ns": 231707200,
+          "ns": 202140400,
           "exit": 0
         },
         {
           "round": 3,
           "target": "js_release",
-          "ns": 196928900,
+          "ns": 204701000,
           "exit": 0
         },
         {
           "round": 4,
           "target": "js_debug",
-          "ns": 209224700,
+          "ns": 231674500,
           "exit": 0
         },
         {
           "round": 4,
           "target": "native_release",
-          "ns": 73742200,
+          "ns": 68433500,
           "exit": 0
         },
         {
           "round": 4,
           "target": "js_release",
-          "ns": 201966600,
+          "ns": 214537500,
           "exit": 0
         },
         {
           "round": 5,
           "target": "native_release",
-          "ns": 67745500,
+          "ns": 72201900,
           "exit": 0
         },
         {
           "round": 5,
           "target": "js_release",
-          "ns": 239902800,
+          "ns": 219901400,
           "exit": 0
         },
         {
           "round": 5,
           "target": "js_debug",
-          "ns": 200643000,
+          "ns": 203808700,
           "exit": 0
         },
         {
           "round": 6,
           "target": "js_release",
-          "ns": 215604300,
+          "ns": 217943200,
           "exit": 0
         },
         {
           "round": 6,
           "target": "js_debug",
-          "ns": 206445000,
+          "ns": 231119400,
           "exit": 0
         },
         {
           "round": 6,
           "target": "native_release",
-          "ns": 66259000,
+          "ns": 69479700,
           "exit": 0
         },
         {
           "round": 7,
           "target": "js_release",
-          "ns": 231143700,
+          "ns": 212430800,
           "exit": 0
         },
         {
           "round": 7,
           "target": "js_debug",
-          "ns": 238030600,
+          "ns": 220665900,
           "exit": 0
         },
         {
           "round": 7,
           "target": "native_release",
-          "ns": 72108500,
+          "ns": 62836400,
           "exit": 0
         },
         {
           "round": 8,
           "target": "js_debug",
-          "ns": 211386300,
+          "ns": 207227300,
           "exit": 0
         },
         {
           "round": 8,
           "target": "native_release",
-          "ns": 74734100,
+          "ns": 67124700,
           "exit": 0
         },
         {
           "round": 8,
           "target": "js_release",
-          "ns": 220765500,
+          "ns": 220130400,
           "exit": 0
         },
         {
           "round": 9,
           "target": "native_release",
-          "ns": 68401200,
+          "ns": 66321700,
           "exit": 0
         },
         {
           "round": 9,
           "target": "js_release",
-          "ns": 209651400,
+          "ns": 201598800,
           "exit": 0
         },
         {
           "round": 9,
           "target": "js_debug",
-          "ns": 207241000,
+          "ns": 205676000,
           "exit": 0
         },
         {
           "round": 10,
           "target": "js_release",
-          "ns": 203439700,
+          "ns": 219293000,
           "exit": 0
         },
         {
           "round": 10,
           "target": "native_release",
-          "ns": 71478600,
+          "ns": 68018100,
           "exit": 0
         },
         {
           "round": 10,
           "target": "js_debug",
-          "ns": 203052600,
+          "ns": 225263100,
           "exit": 0
         },
         {
           "round": 11,
           "target": "native_release",
-          "ns": 71672800,
+          "ns": 65779700,
           "exit": 0
         },
         {
           "round": 11,
           "target": "js_debug",
-          "ns": 205609200,
+          "ns": 215589500,
           "exit": 0
         },
         {
           "round": 11,
           "target": "js_release",
-          "ns": 209541100,
+          "ns": 214101800,
           "exit": 0
         },
         {
           "round": 12,
           "target": "js_debug",
-          "ns": 205504600,
+          "ns": 223198500,
           "exit": 0
         },
         {
           "round": 12,
           "target": "js_release",
-          "ns": 210550800,
+          "ns": 212946300,
           "exit": 0
         },
         {
           "round": 12,
           "target": "native_release",
-          "ns": 66590900,
+          "ns": 72179100,
           "exit": 0
         },
         {
           "round": 13,
           "target": "js_release",
-          "ns": 213198100,
+          "ns": 201237800,
           "exit": 0
         },
         {
           "round": 13,
           "target": "js_debug",
-          "ns": 222345400,
+          "ns": 206817500,
           "exit": 0
         },
         {
           "round": 13,
           "target": "native_release",
-          "ns": 67009600,
+          "ns": 63980200,
           "exit": 0
         },
         {
           "round": 14,
           "target": "js_debug",
-          "ns": 213234500,
+          "ns": 223165400,
           "exit": 0
         },
         {
           "round": 14,
           "target": "native_release",
-          "ns": 72709200,
+          "ns": 74389300,
           "exit": 0
         },
         {
           "round": 14,
           "target": "js_release",
-          "ns": 224171100,
+          "ns": 206352600,
           "exit": 0
         },
         {
           "round": 15,
           "target": "native_release",
-          "ns": 64645900,
+          "ns": 64977200,
           "exit": 0
         },
         {
           "round": 15,
           "target": "js_release",
-          "ns": 220935800,
+          "ns": 205144500,
           "exit": 0
         },
         {
           "round": 15,
           "target": "js_debug",
-          "ns": 223062900,
+          "ns": 198777900,
           "exit": 0
         },
         {
           "round": 16,
           "target": "js_debug",
-          "ns": 201979500,
+          "ns": 210972000,
           "exit": 0
         },
         {
           "round": 16,
           "target": "js_release",
-          "ns": 208901300,
+          "ns": 220338100,
           "exit": 0
         },
         {
           "round": 16,
           "target": "native_release",
-          "ns": 72969100,
+          "ns": 65606100,
           "exit": 0
         },
         {
           "round": 17,
           "target": "js_release",
-          "ns": 228115400,
+          "ns": 213996800,
           "exit": 0
         },
         {
           "round": 17,
           "target": "native_release",
-          "ns": 66699300,
+          "ns": 66981000,
           "exit": 0
         },
         {
           "round": 17,
           "target": "js_debug",
-          "ns": 251161200,
+          "ns": 209617900,
           "exit": 0
         },
         {
           "round": 18,
           "target": "native_release",
-          "ns": 64642300,
+          "ns": 64349300,
           "exit": 0
         },
         {
           "round": 18,
           "target": "js_debug",
-          "ns": 201046300,
+          "ns": 206871600,
           "exit": 0
         },
         {
           "round": 18,
           "target": "js_release",
-          "ns": 212773900,
+          "ns": 218723000,
           "exit": 0
         },
         {
           "round": 19,
           "target": "native_release",
-          "ns": 68375200,
+          "ns": 71109800,
           "exit": 0
         },
         {
           "round": 19,
           "target": "js_debug",
-          "ns": 222803900,
+          "ns": 204105900,
           "exit": 0
         },
         {
           "round": 19,
           "target": "js_release",
-          "ns": 226016000,
+          "ns": 202341000,
           "exit": 0
         },
         {
           "round": 20,
           "target": "js_debug",
-          "ns": 221002600,
+          "ns": 201582300,
           "exit": 0
         },
         {
           "round": 20,
           "target": "js_release",
-          "ns": 216755100,
+          "ns": 224155500,
           "exit": 0
         },
         {
           "round": 20,
           "target": "native_release",
-          "ns": 67924500,
+          "ns": 65228100,
           "exit": 0
         },
         {
           "round": 21,
           "target": "js_release",
-          "ns": 213516700,
+          "ns": 213996300,
           "exit": 0
         },
         {
           "round": 21,
           "target": "native_release",
-          "ns": 66303800,
+          "ns": 65794800,
           "exit": 0
         },
         {
           "round": 21,
           "target": "js_debug",
-          "ns": 215475100,
+          "ns": 211631200,
           "exit": 0
         }
       ],
@@ -422,36 +422,36 @@
       ],
       "summary": {
         "js_debug": {
-          "first_ms": 279.4036,
+          "first_ms": 258.1633,
           "p50_p95_ms": [
-            213.234,
-            238.031
+            209.831,
+            231.119
           ],
           "p50_p95_files_s": [
-            4.69,
-            4.974
+            4.766,
+            4.961
           ]
         },
         "js_release": {
-          "first_ms": 253.7782,
+          "first_ms": 286.4412,
           "p50_p95_ms": [
-            213.517,
-            231.144
+            214.102,
+            224.155
           ],
           "p50_p95_files_s": [
-            4.683,
-            4.971
+            4.671,
+            4.96
           ]
         },
         "native_release": {
-          "first_ms": 71.8551,
+          "first_ms": 68.5321,
           "p50_p95_ms": [
-            67.924,
-            73.742
+            66.322,
+            72.202
           ],
           "p50_p95_files_s": [
-            14.722,
-            15.469
+            15.078,
+            15.68
           ]
         }
       }
@@ -463,397 +463,397 @@
         {
           "round": 0,
           "target": "js_debug",
-          "ns": 728699200,
+          "ns": 701462800,
           "exit": 2
         },
         {
           "round": 0,
           "target": "native_release",
-          "ns": 308706500,
+          "ns": 317041000,
           "exit": 2
         },
         {
           "round": 0,
           "target": "js_release",
-          "ns": 699556500,
+          "ns": 726072900,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_debug",
-          "ns": 729734800,
+          "ns": 729305900,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_release",
-          "ns": 737130700,
+          "ns": 676232300,
           "exit": 2
         },
         {
           "round": 1,
           "target": "native_release",
-          "ns": 319903300,
+          "ns": 338240800,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_release",
-          "ns": 691330200,
+          "ns": 664628500,
           "exit": 2
         },
         {
           "round": 2,
           "target": "native_release",
-          "ns": 356877800,
+          "ns": 325553200,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_debug",
-          "ns": 690321600,
+          "ns": 682023900,
           "exit": 2
         },
         {
           "round": 3,
           "target": "native_release",
-          "ns": 331070300,
+          "ns": 323232400,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_debug",
-          "ns": 706595900,
+          "ns": 712182300,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_release",
-          "ns": 729551900,
+          "ns": 740636200,
           "exit": 2
         },
         {
           "round": 4,
           "target": "native_release",
-          "ns": 328123700,
+          "ns": 310988300,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_debug",
-          "ns": 736293100,
+          "ns": 736156000,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_release",
-          "ns": 734768200,
+          "ns": 711631800,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_debug",
-          "ns": 711318000,
+          "ns": 704417100,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_release",
-          "ns": 668717800,
+          "ns": 665744300,
           "exit": 2
         },
         {
           "round": 5,
           "target": "native_release",
-          "ns": 319109800,
+          "ns": 316300400,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_release",
-          "ns": 729517100,
+          "ns": 732922700,
           "exit": 2
         },
         {
           "round": 6,
           "target": "native_release",
-          "ns": 331720000,
+          "ns": 320746500,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_debug",
-          "ns": 743835600,
+          "ns": 720324600,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_release",
-          "ns": 718243700,
+          "ns": 708917300,
           "exit": 2
         },
         {
           "round": 7,
           "target": "native_release",
-          "ns": 312790100,
+          "ns": 373276900,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_debug",
-          "ns": 749210800,
+          "ns": 705303700,
           "exit": 2
         },
         {
           "round": 8,
           "target": "native_release",
-          "ns": 327882800,
+          "ns": 314614800,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_debug",
-          "ns": 678095700,
+          "ns": 713444600,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_release",
-          "ns": 743945200,
+          "ns": 690545400,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_debug",
-          "ns": 765841100,
+          "ns": 680184800,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_release",
-          "ns": 720961800,
+          "ns": 690078000,
           "exit": 2
         },
         {
           "round": 9,
           "target": "native_release",
-          "ns": 325283400,
+          "ns": 321337900,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_debug",
-          "ns": 669031300,
+          "ns": 712039000,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_release",
-          "ns": 706536600,
+          "ns": 736205400,
           "exit": 2
         },
         {
           "round": 10,
           "target": "native_release",
-          "ns": 314167600,
+          "ns": 311314000,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_release",
-          "ns": 696742200,
+          "ns": 729851600,
           "exit": 2
         },
         {
           "round": 11,
           "target": "native_release",
-          "ns": 324742200,
+          "ns": 305547400,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_debug",
-          "ns": 693980900,
+          "ns": 711493200,
           "exit": 2
         },
         {
           "round": 12,
           "target": "native_release",
-          "ns": 308934300,
+          "ns": 319886300,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_debug",
-          "ns": 688884400,
+          "ns": 683336300,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_release",
-          "ns": 729465300,
+          "ns": 695337900,
           "exit": 2
         },
         {
           "round": 13,
           "target": "native_release",
-          "ns": 320724700,
+          "ns": 326532300,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_release",
-          "ns": 723360400,
+          "ns": 692206600,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_debug",
-          "ns": 708981000,
+          "ns": 714513900,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_release",
-          "ns": 721571000,
+          "ns": 707768400,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_debug",
-          "ns": 701701900,
+          "ns": 707483500,
           "exit": 2
         },
         {
           "round": 14,
           "target": "native_release",
-          "ns": 307364000,
+          "ns": 333280800,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_debug",
-          "ns": 709878800,
+          "ns": 721437700,
           "exit": 2
         },
         {
           "round": 15,
           "target": "native_release",
-          "ns": 322462100,
+          "ns": 311357600,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_release",
-          "ns": 690358600,
+          "ns": 717174100,
           "exit": 2
         },
         {
           "round": 16,
           "target": "native_release",
-          "ns": 314259000,
+          "ns": 322944800,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_release",
-          "ns": 695266300,
+          "ns": 705423200,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_debug",
-          "ns": 698871200,
+          "ns": 699551700,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_release",
-          "ns": 701145100,
+          "ns": 721887100,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_debug",
-          "ns": 771483300,
+          "ns": 707628600,
           "exit": 2
         },
         {
           "round": 17,
           "target": "native_release",
-          "ns": 323622600,
+          "ns": 319523700,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_debug",
-          "ns": 687900800,
+          "ns": 699576000,
           "exit": 2
         },
         {
           "round": 18,
           "target": "native_release",
-          "ns": 323964200,
+          "ns": 309953300,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_release",
-          "ns": 773066200,
+          "ns": 699395600,
           "exit": 2
         },
         {
           "round": 19,
           "target": "native_release",
-          "ns": 339504300,
+          "ns": 313067200,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_release",
-          "ns": 706602300,
+          "ns": 699277400,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_debug",
-          "ns": 687305000,
+          "ns": 712977700,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_release",
-          "ns": 738589700,
+          "ns": 686866000,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_debug",
-          "ns": 776096700,
+          "ns": 752582600,
           "exit": 2
         },
         {
           "round": 20,
           "target": "native_release",
-          "ns": 357708800,
+          "ns": 302468500,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_debug",
-          "ns": 717362100,
+          "ns": 706565000,
           "exit": 2
         },
         {
           "round": 21,
           "target": "native_release",
-          "ns": 315860900,
+          "ns": 306614000,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_release",
-          "ns": 688163600,
+          "ns": 695197600,
           "exit": 2
         }
       ],
@@ -876,36 +876,36 @@
       ],
       "summary": {
         "js_debug": {
-          "first_ms": 728.6992,
+          "first_ms": 701.4628,
           "p50_p95_ms": [
-            708.981,
-            771.483
+            711.493,
+            736.156
           ],
           "p50_p95_files_s": [
-            8.463,
-            8.848
+            8.433,
+            8.797
           ]
         },
         "js_release": {
-          "first_ms": 699.5565,
+          "first_ms": 726.0729,
           "p50_p95_ms": [
-            720.962,
-            743.945
+            699.396,
+            736.205
           ],
           "p50_p95_files_s": [
-            8.322,
-            8.719
+            8.579,
+            9.012
           ]
         },
         "native_release": {
-          "first_ms": 308.7065,
+          "first_ms": 317.041,
           "p50_p95_ms": [
-            323.623,
-            356.878
+            319.524,
+            338.241
           ],
           "p50_p95_files_s": [
-            18.54,
-            19.422
+            18.778,
+            19.637
           ]
         }
       }
@@ -919,397 +919,397 @@
         {
           "round": 0,
           "target": "js_debug",
-          "ns": 654558600,
+          "ns": 623417100,
           "exit": 2
         },
         {
           "round": 0,
           "target": "native_release",
-          "ns": 273400300,
+          "ns": 257876400,
           "exit": 2
         },
         {
           "round": 0,
           "target": "js_release",
-          "ns": 610526700,
+          "ns": 612430600,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_debug",
-          "ns": 618962100,
+          "ns": 602327500,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_release",
-          "ns": 605829500,
+          "ns": 605292200,
           "exit": 2
         },
         {
           "round": 1,
           "target": "native_release",
-          "ns": 263385300,
+          "ns": 252181100,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_release",
-          "ns": 644254000,
+          "ns": 621888300,
           "exit": 2
         },
         {
           "round": 2,
           "target": "native_release",
-          "ns": 260722200,
+          "ns": 252600900,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_debug",
-          "ns": 626156700,
+          "ns": 615110200,
           "exit": 2
         },
         {
           "round": 3,
           "target": "native_release",
-          "ns": 254468500,
+          "ns": 266060500,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_debug",
-          "ns": 636117900,
+          "ns": 607562100,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_release",
-          "ns": 618088100,
+          "ns": 648746700,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_release",
-          "ns": 636770700,
+          "ns": 624572300,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_debug",
-          "ns": 631182000,
+          "ns": 612005300,
           "exit": 2
         },
         {
           "round": 4,
           "target": "native_release",
-          "ns": 251459900,
+          "ns": 255257800,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_debug",
-          "ns": 601295300,
+          "ns": 610401000,
           "exit": 2
         },
         {
           "round": 5,
           "target": "native_release",
-          "ns": 251464500,
+          "ns": 264901200,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_release",
-          "ns": 604169500,
+          "ns": 651438000,
           "exit": 2
         },
         {
           "round": 6,
           "target": "native_release",
-          "ns": 251453500,
+          "ns": 251046000,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_release",
-          "ns": 619061200,
+          "ns": 625074300,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_debug",
-          "ns": 637445100,
+          "ns": 605571600,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_debug",
-          "ns": 610691000,
+          "ns": 614660400,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_release",
-          "ns": 590040500,
+          "ns": 620274800,
           "exit": 2
         },
         {
           "round": 7,
           "target": "native_release",
-          "ns": 248692400,
+          "ns": 250357000,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_release",
-          "ns": 622281800,
+          "ns": 621590200,
           "exit": 2
         },
         {
           "round": 8,
           "target": "native_release",
-          "ns": 255809600,
+          "ns": 265577100,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_debug",
-          "ns": 631136500,
+          "ns": 620877800,
           "exit": 2
         },
         {
           "round": 9,
           "target": "native_release",
-          "ns": 246053800,
+          "ns": 266331300,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_debug",
-          "ns": 610084600,
+          "ns": 618038200,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_release",
-          "ns": 613965100,
+          "ns": 644689200,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_debug",
-          "ns": 628189200,
+          "ns": 609717300,
           "exit": 2
         },
         {
           "round": 10,
           "target": "native_release",
-          "ns": 259760400,
+          "ns": 266614000,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_release",
-          "ns": 611134800,
+          "ns": 611136900,
           "exit": 2
         },
         {
           "round": 11,
           "target": "native_release",
-          "ns": 256041200,
+          "ns": 261873800,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_release",
-          "ns": 613497000,
+          "ns": 599256700,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_debug",
-          "ns": 622580200,
+          "ns": 626750100,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_release",
-          "ns": 637684000,
+          "ns": 616580100,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_debug",
-          "ns": 628906100,
+          "ns": 617250500,
           "exit": 2
         },
         {
           "round": 12,
           "target": "native_release",
-          "ns": 262024000,
+          "ns": 248593700,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_debug",
-          "ns": 649946100,
+          "ns": 613784500,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_release",
-          "ns": 616373600,
+          "ns": 626779300,
           "exit": 2
         },
         {
           "round": 13,
           "target": "native_release",
-          "ns": 261360500,
+          "ns": 254843900,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_release",
-          "ns": 654258700,
+          "ns": 601019900,
           "exit": 2
         },
         {
           "round": 14,
           "target": "native_release",
-          "ns": 263171800,
+          "ns": 256834800,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_debug",
-          "ns": 637663000,
+          "ns": 634456400,
           "exit": 2
         },
         {
           "round": 15,
           "target": "native_release",
-          "ns": 261450400,
+          "ns": 275379000,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_debug",
-          "ns": 623509300,
+          "ns": 625681600,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_release",
-          "ns": 607709300,
+          "ns": 641931500,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_debug",
-          "ns": 622700400,
+          "ns": 609931500,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_release",
-          "ns": 630366200,
+          "ns": 610912500,
           "exit": 2
         },
         {
           "round": 16,
           "target": "native_release",
-          "ns": 261656000,
+          "ns": 252202800,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_release",
-          "ns": 619833300,
+          "ns": 609282200,
           "exit": 2
         },
         {
           "round": 17,
           "target": "native_release",
-          "ns": 266379900,
+          "ns": 257764400,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_debug",
-          "ns": 624466900,
+          "ns": 619290400,
           "exit": 2
         },
         {
           "round": 18,
           "target": "native_release",
-          "ns": 272845200,
+          "ns": 258149400,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_debug",
-          "ns": 681791500,
+          "ns": 625972300,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_release",
-          "ns": 600720800,
+          "ns": 618313600,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_release",
-          "ns": 598837700,
+          "ns": 640677400,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_debug",
-          "ns": 632809200,
+          "ns": 630984400,
           "exit": 2
         },
         {
           "round": 19,
           "target": "native_release",
-          "ns": 253882800,
+          "ns": 263501500,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_debug",
-          "ns": 628162800,
+          "ns": 618962600,
           "exit": 2
         },
         {
           "round": 20,
           "target": "native_release",
-          "ns": 276528000,
+          "ns": 257613000,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_release",
-          "ns": 656062200,
+          "ns": 618305400,
           "exit": 2
         },
         {
           "round": 21,
           "target": "native_release",
-          "ns": 278960300,
+          "ns": 255437000,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_release",
-          "ns": 667235800,
+          "ns": 608721100,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_debug",
-          "ns": 660956100,
+          "ns": 632658500,
           "exit": 2
         }
       ],
@@ -1324,36 +1324,36 @@
       ],
       "summary": {
         "js_debug": {
-          "first_ms": 654.5586,
+          "first_ms": 623.4171,
           "p50_p95_ms": [
-            628.189,
-            660.956
+            617.25,
+            632.659
           ],
           "p50_p95_files_s": [
-            3.184,
-            3.278
+            3.24,
+            3.303
           ]
         },
         "js_release": {
-          "first_ms": 610.5267,
+          "first_ms": 612.4306,
           "p50_p95_ms": [
-            618.088,
-            656.062
+            620.275,
+            648.747
           ],
           "p50_p95_files_s": [
-            3.236,
-            3.34
+            3.224,
+            3.328
           ]
         },
         "native_release": {
-          "first_ms": 273.4003,
+          "first_ms": 257.8764,
           "p50_p95_ms": [
-            260.722,
-            276.528
+            257.613,
+            266.614
           ],
           "p50_p95_files_s": [
-            7.671,
-            8.042
+            7.764,
+            7.989
           ]
         }
       }
@@ -1367,397 +1367,397 @@
         {
           "round": 0,
           "target": "native_release",
-          "ns": 404216700,
+          "ns": 367511700,
           "exit": 2
         },
         {
           "round": 0,
           "target": "js_release",
-          "ns": 557906400,
+          "ns": 516068800,
           "exit": 2
         },
         {
           "round": 0,
           "target": "js_debug",
-          "ns": 548044700,
+          "ns": 532428100,
           "exit": 2
         },
         {
           "round": 1,
           "target": "native_release",
-          "ns": 376206500,
+          "ns": 364970600,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_release",
-          "ns": 561504400,
+          "ns": 522994100,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_debug",
-          "ns": 529392600,
+          "ns": 532768300,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_release",
-          "ns": 558995700,
+          "ns": 563652200,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_debug",
-          "ns": 519470500,
+          "ns": 523694600,
           "exit": 2
         },
         {
           "round": 2,
           "target": "native_release",
-          "ns": 374835500,
+          "ns": 373371900,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_debug",
-          "ns": 513612700,
+          "ns": 515615800,
           "exit": 2
         },
         {
           "round": 3,
           "target": "native_release",
-          "ns": 402324100,
+          "ns": 363836900,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_release",
-          "ns": 536701200,
+          "ns": 521634300,
           "exit": 2
         },
         {
           "round": 4,
           "target": "native_release",
-          "ns": 377351400,
+          "ns": 367377100,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_release",
-          "ns": 522719600,
+          "ns": 514307900,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_debug",
-          "ns": 532082700,
+          "ns": 526573900,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_release",
-          "ns": 514792700,
+          "ns": 526383500,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_debug",
-          "ns": 535988300,
+          "ns": 544749100,
           "exit": 2
         },
         {
           "round": 5,
           "target": "native_release",
-          "ns": 352936000,
+          "ns": 362043500,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_debug",
-          "ns": 538748600,
+          "ns": 518770500,
           "exit": 2
         },
         {
           "round": 6,
           "target": "native_release",
-          "ns": 373177500,
+          "ns": 360868300,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_release",
-          "ns": 553741800,
+          "ns": 528270600,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_release",
-          "ns": 538715800,
+          "ns": 528620400,
           "exit": 2
         },
         {
           "round": 7,
           "target": "native_release",
-          "ns": 372016400,
+          "ns": 376078200,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_debug",
-          "ns": 549472300,
+          "ns": 565728300,
           "exit": 2
         },
         {
           "round": 8,
           "target": "native_release",
-          "ns": 371814200,
+          "ns": 378293700,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_debug",
-          "ns": 523921500,
+          "ns": 533242400,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_release",
-          "ns": 533666100,
+          "ns": 510084100,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_debug",
-          "ns": 552301100,
+          "ns": 531761900,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_release",
-          "ns": 520946300,
+          "ns": 530773800,
           "exit": 2
         },
         {
           "round": 9,
           "target": "native_release",
-          "ns": 368086100,
+          "ns": 378238500,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_release",
-          "ns": 515555700,
+          "ns": 536902300,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_debug",
-          "ns": 538169900,
+          "ns": 543658800,
           "exit": 2
         },
         {
           "round": 10,
           "target": "native_release",
-          "ns": 362259300,
+          "ns": 361893800,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_debug",
-          "ns": 567702500,
+          "ns": 532648500,
           "exit": 2
         },
         {
           "round": 11,
           "target": "native_release",
-          "ns": 387976800,
+          "ns": 363477000,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_release",
-          "ns": 616527300,
+          "ns": 515380100,
           "exit": 2
         },
         {
           "round": 12,
           "target": "native_release",
-          "ns": 425472200,
+          "ns": 368957900,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_release",
-          "ns": 634800200,
+          "ns": 515840700,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_debug",
-          "ns": 526127900,
+          "ns": 549681900,
           "exit": 2
         },
         {
           "round": 13,
           "target": "native_release",
-          "ns": 380148900,
+          "ns": 364934500,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_release",
-          "ns": 514090700,
+          "ns": 529818300,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_debug",
-          "ns": 543882900,
+          "ns": 537453400,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_release",
-          "ns": 501919700,
+          "ns": 534702600,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_debug",
-          "ns": 527043200,
+          "ns": 534355900,
           "exit": 2
         },
         {
           "round": 14,
           "target": "native_release",
-          "ns": 360333200,
+          "ns": 370081800,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_debug",
-          "ns": 539997600,
+          "ns": 540302100,
           "exit": 2
         },
         {
           "round": 15,
           "target": "native_release",
-          "ns": 366693800,
+          "ns": 365259500,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_release",
-          "ns": 546863500,
+          "ns": 544531000,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_debug",
-          "ns": 526418100,
+          "ns": 531256100,
           "exit": 2
         },
         {
           "round": 16,
           "target": "native_release",
-          "ns": 373969100,
+          "ns": 363800400,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_release",
-          "ns": 543299500,
+          "ns": 535438200,
           "exit": 2
         },
         {
           "round": 17,
           "target": "native_release",
-          "ns": 369366400,
+          "ns": 363014200,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_release",
-          "ns": 551955400,
+          "ns": 541521800,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_debug",
-          "ns": 562326500,
+          "ns": 525186700,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_release",
-          "ns": 564420200,
+          "ns": 540788200,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_debug",
-          "ns": 515743300,
+          "ns": 525759900,
           "exit": 2
         },
         {
           "round": 18,
           "target": "native_release",
-          "ns": 376875000,
+          "ns": 362298700,
           "exit": 2
         },
         {
           "round": 19,
           "target": "native_release",
-          "ns": 365171500,
+          "ns": 372707500,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_release",
-          "ns": 562016300,
+          "ns": 543801400,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_debug",
-          "ns": 525733900,
+          "ns": 531565900,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_release",
-          "ns": 549079500,
+          "ns": 529367800,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_debug",
-          "ns": 530194400,
+          "ns": 528055200,
           "exit": 2
         },
         {
           "round": 20,
           "target": "native_release",
-          "ns": 392747400,
+          "ns": 363815600,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_debug",
-          "ns": 513305600,
+          "ns": 541035100,
           "exit": 2
         },
         {
           "round": 21,
           "target": "native_release",
-          "ns": 373226200,
+          "ns": 363669000,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_release",
-          "ns": 524710100,
+          "ns": 526992700,
           "exit": 2
         }
       ],
@@ -1772,36 +1772,36 @@
       ],
       "summary": {
         "js_debug": {
-          "first_ms": 548.0447,
+          "first_ms": 532.4281,
           "p50_p95_ms": [
-            530.194,
-            562.327
+            532.649,
+            549.682
           ],
           "p50_p95_files_s": [
-            3.772,
-            3.894
+            3.755,
+            3.855
           ]
         },
         "js_release": {
-          "first_ms": 557.9064,
+          "first_ms": 516.0688,
           "p50_p95_ms": [
-            543.299,
-            616.527
+            529.368,
+            544.531
           ],
           "p50_p95_files_s": [
-            3.681,
-            3.89
+            3.778,
+            3.889
           ]
         },
         "native_release": {
-          "first_ms": 404.2167,
+          "first_ms": 367.5117,
           "p50_p95_ms": [
-            373.226,
-            402.324
+            364.935,
+            378.238
           ],
           "p50_p95_files_s": [
-            5.359,
-            5.55
+            5.48,
+            5.526
           ]
         }
       }
@@ -1815,397 +1815,397 @@
         {
           "round": 0,
           "target": "js_release",
-          "ns": 657130000,
+          "ns": 630571400,
           "exit": 2
         },
         {
           "round": 0,
           "target": "js_debug",
-          "ns": 661886100,
+          "ns": 677181700,
           "exit": 2
         },
         {
           "round": 0,
           "target": "native_release",
-          "ns": 396488900,
+          "ns": 392470700,
           "exit": 2
         },
         {
           "round": 1,
           "target": "native_release",
-          "ns": 388574200,
+          "ns": 383635000,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_debug",
-          "ns": 666174400,
+          "ns": 640280200,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_release",
-          "ns": 646082700,
+          "ns": 647178800,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_debug",
-          "ns": 671737900,
+          "ns": 679315200,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_release",
-          "ns": 629100800,
+          "ns": 677072300,
           "exit": 2
         },
         {
           "round": 2,
           "target": "native_release",
-          "ns": 386082500,
+          "ns": 400925200,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_release",
-          "ns": 648627400,
+          "ns": 636945400,
           "exit": 2
         },
         {
           "round": 3,
           "target": "native_release",
-          "ns": 388762800,
+          "ns": 387398400,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_debug",
-          "ns": 676968000,
+          "ns": 649655600,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_debug",
-          "ns": 653041600,
+          "ns": 639412500,
           "exit": 2
         },
         {
           "round": 4,
           "target": "native_release",
-          "ns": 409429200,
+          "ns": 384645800,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_release",
-          "ns": 666053400,
+          "ns": 647580000,
           "exit": 2
         },
         {
           "round": 5,
           "target": "native_release",
-          "ns": 384674300,
+          "ns": 389819900,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_release",
-          "ns": 642525300,
+          "ns": 658037000,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_debug",
-          "ns": 664812400,
+          "ns": 666648400,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_release",
-          "ns": 642746500,
+          "ns": 630631800,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_debug",
-          "ns": 645951300,
+          "ns": 637212500,
           "exit": 2
         },
         {
           "round": 6,
           "target": "native_release",
-          "ns": 409862100,
+          "ns": 397721700,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_debug",
-          "ns": 663290500,
+          "ns": 648628500,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_release",
-          "ns": 633972900,
+          "ns": 652293000,
           "exit": 2
         },
         {
           "round": 7,
           "target": "native_release",
-          "ns": 401699100,
+          "ns": 389791200,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_release",
-          "ns": 663262600,
+          "ns": 644811900,
           "exit": 2
         },
         {
           "round": 8,
           "target": "native_release",
-          "ns": 399448200,
+          "ns": 381244700,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_debug",
-          "ns": 669641800,
+          "ns": 651908100,
           "exit": 2
         },
         {
           "round": 9,
           "target": "native_release",
-          "ns": 397435700,
+          "ns": 382635100,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_debug",
-          "ns": 648208300,
+          "ns": 693648500,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_release",
-          "ns": 642637800,
+          "ns": 633596800,
           "exit": 2
         },
         {
           "round": 10,
           "target": "native_release",
-          "ns": 390471900,
+          "ns": 397510700,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_debug",
-          "ns": 647545600,
+          "ns": 637160100,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_release",
-          "ns": 668038300,
+          "ns": 637132900,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_debug",
-          "ns": 650355900,
+          "ns": 652725500,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_release",
-          "ns": 644690500,
+          "ns": 635567200,
           "exit": 2
         },
         {
           "round": 11,
           "target": "native_release",
-          "ns": 414041900,
+          "ns": 380677600,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_release",
-          "ns": 641001200,
+          "ns": 626591500,
           "exit": 2
         },
         {
           "round": 12,
           "target": "native_release",
-          "ns": 396199300,
+          "ns": 392184200,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_debug",
-          "ns": 659837700,
+          "ns": 677866700,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_release",
-          "ns": 651476900,
+          "ns": 630940000,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_debug",
-          "ns": 638656000,
+          "ns": 665467200,
           "exit": 2
         },
         {
           "round": 13,
           "target": "native_release",
-          "ns": 393894700,
+          "ns": 390384500,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_debug",
-          "ns": 656588300,
+          "ns": 705623300,
           "exit": 2
         },
         {
           "round": 14,
           "target": "native_release",
-          "ns": 396272900,
+          "ns": 403284700,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_release",
-          "ns": 637055700,
+          "ns": 640234200,
           "exit": 2
         },
         {
           "round": 15,
           "target": "native_release",
-          "ns": 399066300,
+          "ns": 408187400,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_release",
-          "ns": 649719400,
+          "ns": 631777200,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_debug",
-          "ns": 657934100,
+          "ns": 644216100,
           "exit": 2
         },
         {
           "round": 16,
           "target": "native_release",
-          "ns": 396958600,
+          "ns": 381016300,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_debug",
-          "ns": 669136100,
+          "ns": 663412400,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_release",
-          "ns": 678596500,
+          "ns": 635696400,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_debug",
-          "ns": 647396400,
+          "ns": 669400000,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_release",
-          "ns": 644551900,
+          "ns": 639258900,
           "exit": 2
         },
         {
           "round": 17,
           "target": "native_release",
-          "ns": 401162100,
+          "ns": 386867100,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_release",
-          "ns": 662942100,
+          "ns": 637656700,
           "exit": 2
         },
         {
           "round": 18,
           "target": "native_release",
-          "ns": 405265900,
+          "ns": 390489600,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_debug",
-          "ns": 661978300,
+          "ns": 663513700,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_release",
-          "ns": 665815800,
+          "ns": 641813500,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_debug",
-          "ns": 637430500,
+          "ns": 666924700,
           "exit": 2
         },
         {
           "round": 19,
           "target": "native_release",
-          "ns": 394308400,
+          "ns": 386030000,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_debug",
-          "ns": 682184400,
+          "ns": 650327200,
           "exit": 2
         },
         {
           "round": 20,
           "target": "native_release",
-          "ns": 407896700,
+          "ns": 386337700,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_release",
-          "ns": 645737500,
+          "ns": 637790000,
           "exit": 2
         },
         {
           "round": 21,
           "target": "native_release",
-          "ns": 393224600,
+          "ns": 383318100,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_release",
-          "ns": 650334700,
+          "ns": 639371000,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_debug",
-          "ns": 656128800,
+          "ns": 654397200,
           "exit": 2
         }
       ],
@@ -2218,36 +2218,36 @@
       ],
       "summary": {
         "js_debug": {
-          "first_ms": 661.8861,
+          "first_ms": 677.1817,
           "p50_p95_ms": [
-            657.934,
-            676.968
+            654.397,
+            693.649
           ],
           "p50_p95_files_s": [
-            1.52,
-            1.566
+            1.528,
+            1.569
           ]
         },
         "js_release": {
-          "first_ms": 657.13,
+          "first_ms": 630.5714,
           "p50_p95_ms": [
-            646.083,
-            668.038
+            637.79,
+            658.037
           ],
           "p50_p95_files_s": [
-            1.548,
-            1.577
+            1.568,
+            1.586
           ]
         },
         "native_release": {
-          "first_ms": 396.4889,
+          "first_ms": 392.4707,
           "p50_p95_ms": [
-            396.959,
-            409.862
+            387.398,
+            403.285
           ],
           "p50_p95_files_s": [
-            2.519,
-            2.59
+            2.581,
+            2.625
           ]
         }
       }
@@ -2261,397 +2261,397 @@
         {
           "round": 0,
           "target": "js_debug",
-          "ns": 1145477600,
+          "ns": 1116697700,
           "exit": 2
         },
         {
           "round": 0,
           "target": "native_release",
-          "ns": 701052100,
+          "ns": 685238100,
           "exit": 2
         },
         {
           "round": 0,
           "target": "js_release",
-          "ns": 1124897100,
+          "ns": 1138671300,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_debug",
-          "ns": 1164469900,
+          "ns": 1138215600,
           "exit": 2
         },
         {
           "round": 1,
           "target": "native_release",
-          "ns": 696046100,
+          "ns": 681524000,
           "exit": 2
         },
         {
           "round": 1,
           "target": "js_release",
-          "ns": 1153279900,
+          "ns": 1098658400,
           "exit": 2
         },
         {
           "round": 2,
           "target": "native_release",
-          "ns": 694709000,
+          "ns": 680329500,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_release",
-          "ns": 1137045700,
+          "ns": 1090677000,
           "exit": 2
         },
         {
           "round": 2,
           "target": "js_debug",
-          "ns": 1139505800,
+          "ns": 1138121300,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_release",
-          "ns": 1123281700,
+          "ns": 1107998800,
           "exit": 2
         },
         {
           "round": 3,
           "target": "js_debug",
-          "ns": 1166165600,
+          "ns": 1130492700,
           "exit": 2
         },
         {
           "round": 3,
           "target": "native_release",
-          "ns": 701223100,
+          "ns": 694871400,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_debug",
-          "ns": 1132552600,
+          "ns": 1183895500,
           "exit": 2
         },
         {
           "round": 4,
           "target": "js_release",
-          "ns": 1145437100,
+          "ns": 1109485200,
           "exit": 2
         },
         {
           "round": 4,
           "target": "native_release",
-          "ns": 696214800,
+          "ns": 668159400,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_release",
-          "ns": 1131343500,
+          "ns": 1114732600,
           "exit": 2
         },
         {
           "round": 5,
           "target": "native_release",
-          "ns": 690106300,
+          "ns": 678531200,
           "exit": 2
         },
         {
           "round": 5,
           "target": "js_debug",
-          "ns": 1165115000,
+          "ns": 1137539700,
           "exit": 2
         },
         {
           "round": 6,
           "target": "native_release",
-          "ns": 702711700,
+          "ns": 680745300,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_debug",
-          "ns": 1165985900,
+          "ns": 1130468600,
           "exit": 2
         },
         {
           "round": 6,
           "target": "js_release",
-          "ns": 1132014600,
+          "ns": 1106143400,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_release",
-          "ns": 1144581000,
+          "ns": 1100772400,
           "exit": 2
         },
         {
           "round": 7,
           "target": "native_release",
-          "ns": 696038800,
+          "ns": 684238900,
           "exit": 2
         },
         {
           "round": 7,
           "target": "js_debug",
-          "ns": 1147789700,
+          "ns": 1130254300,
           "exit": 2
         },
         {
           "round": 8,
           "target": "native_release",
-          "ns": 762116800,
+          "ns": 685942200,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_debug",
-          "ns": 1258153200,
+          "ns": 1140290100,
           "exit": 2
         },
         {
           "round": 8,
           "target": "js_release",
-          "ns": 1167704400,
+          "ns": 1124023600,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_debug",
-          "ns": 1161708200,
+          "ns": 1156316700,
           "exit": 2
         },
         {
           "round": 9,
           "target": "js_release",
-          "ns": 1143954800,
+          "ns": 1145215200,
           "exit": 2
         },
         {
           "round": 9,
           "target": "native_release",
-          "ns": 737483000,
+          "ns": 684161200,
           "exit": 2
         },
         {
           "round": 10,
           "target": "native_release",
-          "ns": 763072600,
+          "ns": 701270200,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_release",
-          "ns": 1128089800,
+          "ns": 1112704900,
           "exit": 2
         },
         {
           "round": 10,
           "target": "js_debug",
-          "ns": 1243704500,
+          "ns": 1119082000,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_release",
-          "ns": 1187194400,
+          "ns": 1106472500,
           "exit": 2
         },
         {
           "round": 11,
           "target": "js_debug",
-          "ns": 1155079400,
+          "ns": 1154529300,
           "exit": 2
         },
         {
           "round": 11,
           "target": "native_release",
-          "ns": 722850100,
+          "ns": 695526100,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_debug",
-          "ns": 1177873400,
+          "ns": 1150495800,
           "exit": 2
         },
         {
           "round": 12,
           "target": "native_release",
-          "ns": 721646900,
+          "ns": 695441200,
           "exit": 2
         },
         {
           "round": 12,
           "target": "js_release",
-          "ns": 1135078500,
+          "ns": 1149187000,
           "exit": 2
         },
         {
           "round": 13,
           "target": "native_release",
-          "ns": 704871000,
+          "ns": 698190900,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_release",
-          "ns": 1149839900,
+          "ns": 1115215200,
           "exit": 2
         },
         {
           "round": 13,
           "target": "js_debug",
-          "ns": 1174798800,
+          "ns": 1163767100,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_release",
-          "ns": 1156847100,
+          "ns": 1137164200,
           "exit": 2
         },
         {
           "round": 14,
           "target": "js_debug",
-          "ns": 1209067300,
+          "ns": 1145966900,
           "exit": 2
         },
         {
           "round": 14,
           "target": "native_release",
-          "ns": 724129200,
+          "ns": 699644700,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_debug",
-          "ns": 1179681500,
+          "ns": 1139932700,
           "exit": 2
         },
         {
           "round": 15,
           "target": "native_release",
-          "ns": 719788000,
+          "ns": 689130600,
           "exit": 2
         },
         {
           "round": 15,
           "target": "js_release",
-          "ns": 1168842600,
+          "ns": 1115354900,
           "exit": 2
         },
         {
           "round": 16,
           "target": "native_release",
-          "ns": 770322500,
+          "ns": 691338700,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_release",
-          "ns": 1162514600,
+          "ns": 1138493100,
           "exit": 2
         },
         {
           "round": 16,
           "target": "js_debug",
-          "ns": 1212965600,
+          "ns": 1151696200,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_release",
-          "ns": 1203443600,
+          "ns": 1103836400,
           "exit": 2
         },
         {
           "round": 17,
           "target": "js_debug",
-          "ns": 1179415900,
+          "ns": 1134802800,
           "exit": 2
         },
         {
           "round": 17,
           "target": "native_release",
-          "ns": 731306300,
+          "ns": 686557400,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_debug",
-          "ns": 1174306200,
+          "ns": 1159349400,
           "exit": 2
         },
         {
           "round": 18,
           "target": "native_release",
-          "ns": 705393300,
+          "ns": 692235000,
           "exit": 2
         },
         {
           "round": 18,
           "target": "js_release",
-          "ns": 1166717800,
+          "ns": 1111823100,
           "exit": 2
         },
         {
           "round": 19,
           "target": "native_release",
-          "ns": 703903700,
+          "ns": 691537500,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_release",
-          "ns": 1147702100,
+          "ns": 1115674600,
           "exit": 2
         },
         {
           "round": 19,
           "target": "js_debug",
-          "ns": 1252040500,
+          "ns": 1132013000,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_release",
-          "ns": 1175697500,
+          "ns": 1118522700,
           "exit": 2
         },
         {
           "round": 20,
           "target": "js_debug",
-          "ns": 1187509100,
+          "ns": 1145937100,
           "exit": 2
         },
         {
           "round": 20,
           "target": "native_release",
-          "ns": 720807000,
+          "ns": 701039500,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_debug",
-          "ns": 1164922900,
+          "ns": 1177350100,
           "exit": 2
         },
         {
           "round": 21,
           "target": "native_release",
-          "ns": 710116900,
+          "ns": 693102800,
           "exit": 2
         },
         {
           "round": 21,
           "target": "js_release",
-          "ns": 1153912600,
+          "ns": 1111292900,
           "exit": 2
         }
       ],
@@ -2661,36 +2661,36 @@
       ],
       "summary": {
         "js_debug": {
-          "first_ms": 1145.4776,
+          "first_ms": 1116.6977,
           "p50_p95_ms": [
-            1174.306,
-            1252.041
+            1140.29,
+            1177.35
           ],
           "p50_p95_files_s": [
-            1.703,
-            1.755
+            1.754,
+            1.77
           ]
         },
         "js_release": {
-          "first_ms": 1124.8971,
+          "first_ms": 1138.6713,
           "p50_p95_ms": [
-            1149.84,
-            1187.194
+            1112.705,
+            1145.215
           ],
           "p50_p95_files_s": [
-            1.739,
-            1.773
+            1.797,
+            1.82
           ]
         },
         "native_release": {
-          "first_ms": 701.0521,
+          "first_ms": 685.2381,
           "p50_p95_ms": [
-            710.117,
-            763.073
+            691.339,
+            701.039
           ],
           "p50_p95_files_s": [
-            2.816,
-            2.879
+            2.893,
+            2.948
           ]
         }
       }
@@ -2704,397 +2704,397 @@
         {
           "round": 0,
           "target": "native_release",
-          "ns": 956282200,
+          "ns": 911661000,
           "exit": 0
         },
         {
           "round": 0,
           "target": "js_release",
-          "ns": 1232195700,
+          "ns": 1209479800,
           "exit": 0
         },
         {
           "round": 0,
           "target": "js_debug",
-          "ns": 1241783300,
+          "ns": 1178489500,
           "exit": 0
         },
         {
           "round": 1,
           "target": "js_debug",
-          "ns": 1256509700,
+          "ns": 1211914900,
           "exit": 0
         },
         {
           "round": 1,
           "target": "native_release",
-          "ns": 989814700,
+          "ns": 995059600,
           "exit": 0
         },
         {
           "round": 1,
           "target": "js_release",
-          "ns": 1232208300,
+          "ns": 1212141300,
           "exit": 0
         },
         {
           "round": 2,
           "target": "native_release",
-          "ns": 1012048300,
+          "ns": 936523300,
           "exit": 0
         },
         {
           "round": 2,
           "target": "js_release",
-          "ns": 1268098800,
+          "ns": 1195148400,
           "exit": 0
         },
         {
           "round": 2,
           "target": "js_debug",
-          "ns": 1320168500,
+          "ns": 1229746600,
           "exit": 0
         },
         {
           "round": 3,
           "target": "js_release",
-          "ns": 1380080600,
+          "ns": 1188786100,
           "exit": 0
         },
         {
           "round": 3,
           "target": "js_debug",
-          "ns": 1339019200,
+          "ns": 1213236300,
           "exit": 0
         },
         {
           "round": 3,
           "target": "native_release",
-          "ns": 1027824600,
+          "ns": 930251700,
           "exit": 0
         },
         {
           "round": 4,
           "target": "native_release",
-          "ns": 1067403500,
+          "ns": 936223000,
           "exit": 0
         },
         {
           "round": 4,
           "target": "js_release",
-          "ns": 1343936600,
+          "ns": 1230417600,
           "exit": 0
         },
         {
           "round": 4,
           "target": "js_debug",
-          "ns": 1343601200,
+          "ns": 1231738900,
           "exit": 0
         },
         {
           "round": 5,
           "target": "js_release",
-          "ns": 1313291700,
+          "ns": 1216947200,
           "exit": 0
         },
         {
           "round": 5,
           "target": "js_debug",
-          "ns": 1314195800,
+          "ns": 1219523600,
           "exit": 0
         },
         {
           "round": 5,
           "target": "native_release",
-          "ns": 1012186700,
+          "ns": 935460300,
           "exit": 0
         },
         {
           "round": 6,
           "target": "js_debug",
-          "ns": 1308662600,
+          "ns": 1198943200,
           "exit": 0
         },
         {
           "round": 6,
           "target": "native_release",
-          "ns": 1049433900,
+          "ns": 963872000,
           "exit": 0
         },
         {
           "round": 6,
           "target": "js_release",
-          "ns": 1450015900,
+          "ns": 1222223900,
           "exit": 0
         },
         {
           "round": 7,
           "target": "js_release",
-          "ns": 1359243900,
+          "ns": 1265142700,
           "exit": 0
         },
         {
           "round": 7,
           "target": "js_debug",
-          "ns": 1271229500,
+          "ns": 1261023300,
           "exit": 0
         },
         {
           "round": 7,
           "target": "native_release",
-          "ns": 1023741100,
+          "ns": 952937900,
           "exit": 0
         },
         {
           "round": 8,
           "target": "js_debug",
-          "ns": 1297603100,
+          "ns": 1248243100,
           "exit": 0
         },
         {
           "round": 8,
           "target": "native_release",
-          "ns": 958521400,
+          "ns": 961417700,
           "exit": 0
         },
         {
           "round": 8,
           "target": "js_release",
-          "ns": 1234230200,
+          "ns": 1238304100,
           "exit": 0
         },
         {
           "round": 9,
           "target": "native_release",
-          "ns": 976412500,
+          "ns": 951578400,
           "exit": 0
         },
         {
           "round": 9,
           "target": "js_release",
-          "ns": 1315622100,
+          "ns": 1216638800,
           "exit": 0
         },
         {
           "round": 9,
           "target": "js_debug",
-          "ns": 1284359800,
+          "ns": 1224303400,
           "exit": 0
         },
         {
           "round": 10,
           "target": "js_release",
-          "ns": 1276207500,
+          "ns": 1244953700,
           "exit": 0
         },
         {
           "round": 10,
           "target": "native_release",
-          "ns": 961401100,
+          "ns": 944209500,
           "exit": 0
         },
         {
           "round": 10,
           "target": "js_debug",
-          "ns": 1259186400,
+          "ns": 1220903700,
           "exit": 0
         },
         {
           "round": 11,
           "target": "native_release",
-          "ns": 966922300,
+          "ns": 1040545500,
           "exit": 0
         },
         {
           "round": 11,
           "target": "js_debug",
-          "ns": 1309707100,
+          "ns": 1299154400,
           "exit": 0
         },
         {
           "round": 11,
           "target": "js_release",
-          "ns": 1267215900,
+          "ns": 1271263100,
           "exit": 0
         },
         {
           "round": 12,
           "target": "js_debug",
-          "ns": 1226422500,
+          "ns": 1293419200,
           "exit": 0
         },
         {
           "round": 12,
           "target": "js_release",
-          "ns": 1237451500,
+          "ns": 1251363700,
           "exit": 0
         },
         {
           "round": 12,
           "target": "native_release",
-          "ns": 945502500,
+          "ns": 976197800,
           "exit": 0
         },
         {
           "round": 13,
           "target": "native_release",
-          "ns": 956102700,
+          "ns": 960666700,
           "exit": 0
         },
         {
           "round": 13,
           "target": "js_release",
-          "ns": 1265920200,
+          "ns": 1253455700,
           "exit": 0
         },
         {
           "round": 13,
           "target": "js_debug",
-          "ns": 1258565900,
+          "ns": 1271896100,
           "exit": 0
         },
         {
           "round": 14,
           "target": "js_release",
-          "ns": 1232054200,
+          "ns": 1294658200,
           "exit": 0
         },
         {
           "round": 14,
           "target": "js_debug",
-          "ns": 1243940000,
+          "ns": 1356482400,
           "exit": 0
         },
         {
           "round": 14,
           "target": "native_release",
-          "ns": 950330000,
+          "ns": 1027398600,
           "exit": 0
         },
         {
           "round": 15,
           "target": "js_debug",
-          "ns": 1214442700,
+          "ns": 1295938200,
           "exit": 0
         },
         {
           "round": 15,
           "target": "native_release",
-          "ns": 946407200,
+          "ns": 966383700,
           "exit": 0
         },
         {
           "round": 15,
           "target": "js_release",
-          "ns": 1187838700,
+          "ns": 1257190600,
           "exit": 0
         },
         {
           "round": 16,
           "target": "native_release",
-          "ns": 935003500,
+          "ns": 974943500,
           "exit": 0
         },
         {
           "round": 16,
           "target": "js_debug",
-          "ns": 1192102700,
+          "ns": 1309378600,
           "exit": 0
         },
         {
           "round": 16,
           "target": "js_release",
-          "ns": 1219921700,
+          "ns": 1357485000,
           "exit": 0
         },
         {
           "round": 17,
           "target": "js_debug",
-          "ns": 1194953400,
+          "ns": 1359038400,
           "exit": 0
         },
         {
           "round": 17,
           "target": "js_release",
-          "ns": 1197248400,
+          "ns": 1252591600,
           "exit": 0
         },
         {
           "round": 17,
           "target": "native_release",
-          "ns": 908127700,
+          "ns": 1002177700,
           "exit": 0
         },
         {
           "round": 18,
           "target": "js_release",
-          "ns": 1185709300,
+          "ns": 1354846100,
           "exit": 0
         },
         {
           "round": 18,
           "target": "native_release",
-          "ns": 955365300,
+          "ns": 1085197000,
           "exit": 0
         },
         {
           "round": 18,
           "target": "js_debug",
-          "ns": 1192432500,
+          "ns": 1329749500,
           "exit": 0
         },
         {
           "round": 19,
           "target": "native_release",
-          "ns": 924155900,
+          "ns": 1019151000,
           "exit": 0
         },
         {
           "round": 19,
           "target": "js_debug",
-          "ns": 1186384500,
+          "ns": 1266282000,
           "exit": 0
         },
         {
           "round": 19,
           "target": "js_release",
-          "ns": 1170388700,
+          "ns": 1351982600,
           "exit": 0
         },
         {
           "round": 20,
           "target": "js_debug",
-          "ns": 1181296600,
+          "ns": 1315340600,
           "exit": 0
         },
         {
           "round": 20,
           "target": "js_release",
-          "ns": 1174921500,
+          "ns": 1242566200,
           "exit": 0
         },
         {
           "round": 20,
           "target": "native_release",
-          "ns": 916909100,
+          "ns": 968347100,
           "exit": 0
         },
         {
           "round": 21,
           "target": "js_release",
-          "ns": 1223843400,
+          "ns": 1258501000,
           "exit": 0
         },
         {
           "round": 21,
           "target": "native_release",
-          "ns": 927751400,
+          "ns": 979901900,
           "exit": 0
         },
         {
           "round": 21,
           "target": "js_debug",
-          "ns": 1183046000,
+          "ns": 1273531200,
           "exit": 0
         }
       ],
@@ -3103,36 +3103,36 @@
       ],
       "summary": {
         "js_debug": {
-          "first_ms": 1241.7833,
+          "first_ms": 1178.4895,
           "p50_p95_ms": [
-            1258.566,
-            1339.019
+            1266.282,
+            1356.482
           ],
           "p50_p95_files_s": [
-            0.795,
-            0.845
+            0.79,
+            0.825
           ]
         },
         "js_release": {
-          "first_ms": 1232.1957,
+          "first_ms": 1209.4798,
           "p50_p95_ms": [
-            1237.451,
-            1380.081
+            1251.364,
+            1354.846
           ],
           "p50_p95_files_s": [
-            0.808,
-            0.851
+            0.799,
+            0.837
           ]
         },
         "native_release": {
-          "first_ms": 956.2822,
+          "first_ms": 911.661,
           "p50_p95_ms": [
-            958.521,
-            1049.434
+            966.384,
+            1040.545
           ],
           "p50_p95_files_s": [
-            1.043,
-            1.091
+            1.035,
+            1.069
           ]
         }
       }
@@ -3148,7 +3148,7 @@
     "bundle_bytes": 416472
   },
   "native_release": {
-    "sha256": "6e4be764d7ba110298ec6be85e05adf9f2248e07ff1d6b3974585794a3f29043",
-    "binary_bytes": 946176
+    "sha256": "4b4ca4b4849410634d448e6e1238f316b2ac78305a98ce3bd76970f273905842",
+    "binary_bytes": 987648
   }
 }

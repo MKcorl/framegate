@@ -1,5 +1,7 @@
 # FrameGate 原生命令行
 
+[跨平台实拍批次与符号链接验证](FIELD.md) 使用四段可溯源的 CC0 实拍原片，和五条从原片制作的 1080p 交付对照。Windows 验证必须创建真实文件、目录符号链接。
+
 `feature/native-cli` 是独立候选分支。原有 [Node 版](CREATORS.md) 和 Mooncakes 上的 0.3.0 仍可使用。
 
 ## 先跑一次

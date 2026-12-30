@@ -1,0 +1,45 @@
+{
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "original_profile": {
+    "name": "field-4x3", "width": 640, "height": 480, "fps": 30,
+    "duration_min": 6, "duration_max": 8, "max_bytes": 2000000,
+    "video_codec": "vp8", "pixel_format": "yuv420p", "audio_policy": "require",
+    "motion_min": 0.03, "seam_max": 0
+  },
+  "originals": {
+    "fish.webm": {
+      "source": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Grey_fish.webm",
+      "author": "Ace of Spades", "bytes": 987726,
+      "sha256": "71a399136aa9c49d4a376502dedeb0749e169a7515b97e649c0ab586e6166f8c",
+      "frames": 892,
+      "errors": ["format.duration", "video.duration", "video.fps", "video.height"]
+    },
+    "insect.webm": {
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Horse_flies_mouvements.webm",
+      "author": "Lhoussine AIT TAYFST", "bytes": 652916,
+      "sha256": "c1621c07976cdbee4316dd5b233a8718cba57b25806b76b0a50482a06e0895ec",
+      "frames": 214,
+      "errors": ["video.width", "video.height", "video.codec"]
+    },
+    "leaves.webm": {
+      "source": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Dead_Leaves_On_Ground.webm",
+      "author": "Jfcby", "bytes": 677620,
+      "sha256": "f1bc0eadf2e8fedf50d9ef155570fa4fde73a039102ddd8a76df995e6a77fa1d",
+      "frames": 67,
+      "errors": ["format.duration", "video.duration", "video.width", "video.height", "video.fps"]
+    },
+    "mill.webm": {
+      "source": "https://upload.wikimedia.org/wikipedia/commons/6/65/Verne-Sch%C3%A4fermeiers_M%C3%BChle_-_Getriebe.webm",
+      "author": "Ath", "bytes": 264654,
+      "sha256": "d9d36281605485fe6073824e76eba304d7d71b4e817b2c0eaef14e4af3d53779",
+      "frames": 199, "errors": []
+    }
+  },
+  "deliveries": {
+    "cut.mp4": {"input": "leaves.webm", "edit": "cut", "frames": 300, "errors": ["frame.seam"]},
+    "freeze.mp4": {"input": "fish.webm", "edit": "freeze", "frames": 300, "errors": ["frame.motion"]},
+    "loop-a.mp4": {"input": "mill.webm", "edit": "loop", "frames": 300, "errors": []},
+    "loop-b.mp4": {"input": "insect.webm", "edit": "loop", "frames": 300, "errors": []},
+    "masked.mp4": {"input": "mill.webm", "edit": "masked", "frames": 150, "errors": ["audio.forbidden", "video.duration"]}
+  }
+}

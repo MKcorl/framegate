@@ -108,3 +108,15 @@ jobs:
           call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
           set "MOON_CC=cl.exe"
           moon test cmd/native --target native
+      - name: Inspect CC0 originals and controlled 1080p deliveries
+        if: runner.os != 'Windows'
+        run: |
+          python -B -X utf8 scripts/real_batch.py dist/framegate "$RUNNER_TEMP/field-results" --cache "$RUNNER_TEMP/cc0" --fetch
+      - name: Archive public results and cross-replay evidence
+        if: runner.os != 'Windows'
+        uses: actions/upload-artifact@v7
+        with:
+          name: field-${{ matrix.os }}-${{ github.sha }}
+          path: ${{ runner.temp }}/field-results/
+          if-no-files-found: error
+          retention-days: 14

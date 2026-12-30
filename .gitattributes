@@ -8,3 +8,6 @@ bench/runner.mbt.in -text
 bench/moon.pkg.in -text
 bench/run.py -text
 *.cmd text eol=crlf
+examples/field-batch.json text eol=lf
+scripts/real_*.py text eol=lf
+scripts/native-links.py text eol=lf

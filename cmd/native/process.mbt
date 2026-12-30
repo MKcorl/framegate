@@ -41,13 +41,14 @@ async fn run(
   bin : String,
   args : Array[String],
   limit~ : Int32 = 16777216,
+  timeout_ms~ : Int32 = 180000,
 ) -> Bytes {
   guard !args.any(arg => arg.contains_char('\u0000')) else {
     raise Failure("NUL in argument")
   }
   let output = Buffer()
   try
-    @async.with_timeout(180000, error=Failure("\{bin} timed out")) <| () => {
+    @async.with_timeout(timeout_ms, error=Failure("\{bin} timed out")) <| () => {
       let tool = find_tool(bin)
       @async.with_task_group() <| group => {
         let child = @process.spawn(

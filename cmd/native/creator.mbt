@@ -20,7 +20,12 @@ async fn write_manifest(dir : String, files : Array[String]) -> Unit {
     let row : Json = { "index": Json(i + 1), "file": Json(file) }
     rows.push(row.stringify())
   }
-  write_new(dir, "inputs.local.jsonl", rows.join("\n") + "\n")
+  @fs.write_text(
+    dir + ".inputs.local.jsonl",
+    rows.join("\n") + "\n",
+    create_mode=CreateNew,
+    permission=0o600,
+  )
 }
 
 ///|

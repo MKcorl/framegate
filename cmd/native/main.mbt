@@ -2,7 +2,7 @@
 let help =
   #|FrameGate native
   #|  framegate --demo
-  #|  framegate [--out NEW_DIR] [--strict-decode] [--evidence NEW.jsonl] [--quick] PROFILE FILE_OR_DIR ...
+  #|  framegate [--out NEW_DIR [--manifest]] [--strict-decode] [--evidence NEW.jsonl] [--quick] PROFILE FILE_OR_DIR ...
   #|  framegate --jsonl [--scan-motion] [--strict-decode] [--evidence NEW.jsonl] PROFILE FILE_OR_DIR ...
   #|  framegate --replay EVIDENCE.jsonl
   #|Profiles: kv-loop-1080p, stock-loop-4k, vertical-ad-1080p, or a custom .json
@@ -13,7 +13,7 @@ let help =
 async fn expand(inputs : ArrayView[String]) -> Array[String] {
   let files = []
   for item in inputs {
-    guard item != "" else { fail("Empty input path") }
+    guard item != "" else { raise Failure("Empty input path") }
     let path = @path.Path(item).resolve()
     let dir = path.to_string()
     let folder = try @fs.kind(dir) == Directory catch {
@@ -45,7 +45,7 @@ async fn expand(inputs : ArrayView[String]) -> Array[String] {
       }
     }
     if files.length() == before {
-      fail("No supported videos in directory")
+      raise Failure("No supported videos in directory")
     }
   }
   files
@@ -53,30 +53,35 @@ async fn expand(inputs : ArrayView[String]) -> Array[String] {
 
 ///|
 async fn contract(spec : String) -> (Json, @lib.Profile) {
-  let value = if spec.has_suffix(".json") {
+  let value = if spec.to_lower().has_suffix(".json") {
     guard @fs.kind(spec) == Regular && @fs.file_size(spec) <= 6000000L else {
-      fail("Invalid profile file")
+      raise Failure("Invalid profile file")
     }
     let raw = @fs.read_text(spec)
-    guard raw.length() <= 1999988 else { fail("Profile too large") }
+    guard raw.length() <= 1999988 else { raise Failure("Profile too large") }
     @json.parse(raw, reject_duplicate_keys=true) catch {
-      _ => fail("Invalid profile JSON")
+      _ => raise Failure("Invalid profile JSON")
     }
   } else {
     Json(spec)
   }
   guard @lib.parse_profile(value) is Some(profile) else {
-    fail("Unknown or malformed profile")
+    raise Failure("Unknown or malformed profile")
   }
   for f in @lib.audit(@json.null, @json.null, profile).findings {
     if f.code.has_prefix("profile.") {
-      fail(f.detail)
+      raise Failure(f.detail)
     }
   }
   (value, profile)
 }
 
 ///|
+priv suberror ExportFailure
+
+///|
+/// Stage evidence next to the requested path. Publish only after every
+/// write and close succeeds. A media rejection still has replayable data.
 async fn batch(
   files : Array[String],
   spec : Json,
@@ -86,21 +91,98 @@ async fn batch(
   jsonl : Bool,
   evidence : String?,
   output? : String,
+  manifest~ : Bool = false,
 ) -> Int32 {
-  if output is Some(dir) {
-    @fs.mkdir(dir, allow_existing=false, permission=0o700) catch {
-      _ => fail("Cannot create output directory. Choose a new path.")
-    }
-    write_manifest(dir, files)
-  }
-  let fd = match evidence {
-    Some(path) =>
-      Some(@fs.create(path, allow_existing=false, permission=0o600)) catch {
-        _ => fail("Cannot create evidence file. Choose a new path.")
-      }
+  let dest = match evidence {
+    Some(p) => Some(@path.Path(p).resolve().to_string())
     None => None
   }
-  defer (if fd is Some(f) { f.close() })
+  let folder = match output {
+    Some(p) => Some(@path.Path(p).resolve().to_string())
+    None => None
+  }
+  if dest is Some(path) {
+    guard !@fs.exists(path) else {
+      raise Failure("Evidence already exists. Choose a new path.")
+    }
+    if folder is Some(dir) {
+      if manifest && path.to_lower() == (dir + ".inputs.local.jsonl").to_lower() {
+        raise Failure("Evidence conflicts with the private manifest")
+      }
+      for reserved in ["report.txt", "results.jsonl"] {
+        if path.to_lower() == child_path(dir, reserved).to_lower() {
+          raise Failure("Evidence conflicts with a report name")
+        }
+      }
+    }
+  }
+  if folder is Some(dir) {
+    @fs.mkdir(dir, allow_existing=false, permission=0o700) catch {
+      _ => raise Failure("Cannot create output directory. Choose a new path.")
+    }
+  }
+  // This cleanup can remove only an empty directory we just created.
+  let mut ready = false
+  defer (if !ready && folder is Some(dir) {
+    @fs.remove(dir, recursive=false) catch {
+      _ => ()
+    }
+  })
+  let stage = match dest {
+    Some(path) => {
+      let tmp = path + ".partial-\{@env.now()}"
+      let fd = @fs.create(tmp, allow_existing=false, permission=0o600) catch {
+        _ =>
+          raise Failure(
+            "Cannot stage evidence. Check the destination directory.",
+          )
+      }
+      Some((tmp, fd))
+    }
+    None => None
+  }
+  let mut published = false
+  defer (if !published && stage is Some((tmp, _)) {
+    @fs.remove(tmp, recursive=false) catch {
+      _ => ()
+    }
+  })
+  let code = {
+    let fd = stage.map(t => t.1)
+    defer (if fd is Some(f) { f.close() })
+    if manifest && folder is Some(dir) {
+      write_manifest(dir, files)
+    }
+    ready = true
+    let status = inspect_batch(
+      files, spec, profile, full, strict, jsonl, fd, folder,
+    )
+    if fd is Some(f) {
+      f.sync()
+    }
+    status
+  }
+  if stage is Some((tmp, _)) && dest is Some(path) {
+    @fs.rename(tmp, path, replace=false) catch {
+      _ =>
+        raise Failure("Cannot publish evidence. Check for a conflicting file.")
+    }
+    published = true
+  }
+  code
+}
+
+///|
+async fn inspect_batch(
+  files : Array[String],
+  spec : Json,
+  profile : @lib.Profile,
+  full : Bool,
+  strict : Bool,
+  jsonl : Bool,
+  fd : @fs.File?,
+  output : String?,
+) -> Int32 {
   let motion = profile.motion_min > 0.0 || profile.seam_max > 0.0
   let lines : Array[String] = []
   let mut status = 0
@@ -110,25 +192,27 @@ async fn batch(
       let capture = collect(file, motion, full, strict)
       let result = @lib.audit(capture.probe, capture.frames, profile)
       let report = Json(result)
-      let data : Map[String, Json] = {
-        "profile": spec,
-        "probe": capture.probe,
-        "frames": capture.frames,
-      }
       let output = keep(report, [
         "profile", "passed", "findings", "motion_delta", "seam_delta",
       ])
       output["file"] = Json(name)
       if capture.scan != @json.null {
-        data["scan"] = capture.scan
         output["scan"] = capture.scan
       }
-      if Json::object(data).stringify().length() > 2000000 {
-        fail("Evidence exceeds the core input limit")
-      }
       if fd is Some(f) {
+        let data : Map[String, Json] = {
+          "profile": spec,
+          "probe": capture.probe,
+          "frames": capture.frames,
+        }
+        if capture.scan != @json.null {
+          data["scan"] = capture.scan
+        }
+        if Json::object(data).stringify().length() > 2000000 {
+          raise Failure("Evidence exceeds the core input limit")
+        }
         save(f, i + 1, Json::object(data), report, strict) catch {
-          _ => fail("Evidence export incomplete")
+          _ => raise ExportFailure
         }
       }
       if !result.passed {
@@ -136,6 +220,7 @@ async fn batch(
       }
       Json::object(output)
     } catch {
+      ExportFailure => raise Failure("Evidence write failed. Export cancelled.")
       e => {
         status = 2
         let message = match e {
@@ -163,7 +248,7 @@ async fn batch(
   }
   if !jsonl {
     guard @lib.summarize_jsonl(lines.join("\n")) is Some(summary) else {
-      fail("Cannot summarize batch, use --jsonl")
+      raise Failure("Cannot summarize batch, use --jsonl")
     }
     let mode = if full { "scan" } else { "sample" }
     let report = "Motion mode: \{mode}    Strict decode: \{strict}\n" +
@@ -206,6 +291,7 @@ async fn execute(args : ArrayView[String]) -> Int32 {
   let mut strict = false
   let mut evidence = None
   let mut output = None
+  let mut manifest = false
   let mut i = 0
   while i < args.length() && args[i].has_prefix("--") {
     match args[i] {
@@ -216,6 +302,7 @@ async fn execute(args : ArrayView[String]) -> Int32 {
         i += 1
         output = Some(args[i])
       }
+      "--manifest" if !manifest => manifest = true
       "--jsonl" if !jsonl => jsonl = true
       "--quick" if !quick => quick = true
       "--scan-motion" if !scan => scan = true
@@ -227,14 +314,15 @@ async fn execute(args : ArrayView[String]) -> Int32 {
         i += 1
         evidence = Some(args[i])
       }
-      _ => fail(help)
+      _ => raise Failure(help)
     }
     i += 1
   }
   guard args.length() >= i + 2 &&
     !(quick && (jsonl || scan)) &&
+    !(manifest && output is None) &&
     !(jsonl && output is Some(_)) else {
-    fail(help)
+    raise Failure(help)
   }
   let (spec, profile) = contract(args[i])
   let files = expand(args[i + 1:])
@@ -247,6 +335,7 @@ async fn execute(args : ArrayView[String]) -> Int32 {
     jsonl,
     evidence,
     output?,
+    manifest~,
   )
 }
 

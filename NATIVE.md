@@ -23,7 +23,8 @@
 .\framegate.exe --jsonl --scan-motion .\profile.json .\one.mp4 .\two.mp4
 ```
 
-- 默认在终端显示中文摘要。加 `--out` 生成 report.txt、results.jsonl 和本地索引 inputs.local.jsonl。索引含绝对路径，请留在本机。报告含文件名。输出目录与证据文件均须新建。
+- 默认在终端显示中文摘要。加 `--out review` 生成 report.txt 和 results.jsonl。报告含文件名。需要区分多个目录的同名文件时再加 `--manifest`，会在报告目录旁单独写入 review.inputs.local.jsonl。该文件含绝对路径，请留在本机。输出目录与证据文件均须新建。
+- 原生版用临时文件暂存证据，写完才发布到指定路径。导出发生写入故障时终止批次，退出码为 1。采集失败或证据超过每条 2,000,000 个 UTF-16 码元的回放输入限制时，该条报告为未完成，其他条目继续。直接检查不受回放长度限制。进程意外中止后请检查残留的 .partial 文件。
 - 文本模式对有动效要求的合同逐帧检查，可加 `--quick` 使用五点抽样。自动化的 `--jsonl` 与原 preflight.mjs 相同，默认五点抽样，加 `--scan-motion` 开启逐帧检查。两者的默认值不同。全片视觉扫描只覆盖选定视频轨，`--strict-decode` 另做完整音视频解码。
 - 退出码 0 表示全通过或回放成功，1 表示参数或准备失败，2 表示有拒绝、采集未完成或回放失败。自动化必须检查最终退出码。遇到单文件错误继续，JSONL 的每个输入都有一行。采集失败没有可回放证据，对照结果和索引检查序号缺口。
 - `--evidence` 单独指定新文件。证据包含自定义合同、灰度样本和测量数据，请按素材隐私要求保存。回放可离线执行，校验 SHA-256、递增序号并重新运行规则。它不能验证素材来源、恢复完整时间线、证明严格解码曾发生或发现全部删行和恶意重算。保留原文件和可信的批次清单。
@@ -40,6 +41,7 @@ moon test . --target native
 python scripts/build-native.py
 ./dist/framegate --demo
 python scripts/native-creator.py ./dist/framegate
+moon test cmd/native --target native
 ```
 
 Windows 在命令中使用 `dist\framegate.exe`。安装 Node.js 22.3+ 后，还能运行原版和原生版的逐项对照。

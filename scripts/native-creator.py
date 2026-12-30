@@ -36,6 +36,7 @@ def check(exe, root):
     demo, = root.glob('FrameGate-demo-*')
     result = demo / 'output'
     proof = result / 'evidence.jsonl'
+    assert not list(demo.rglob('*inputs.local.jsonl'))
     assert [r['passed'] for r in read(result/'results.jsonl')] == [True, False, False]
     assert len(run('--replay', proof, offline=True).splitlines()) == 3
     run('kv-loop-1080p', demo / 'loop.mp4', code=2, offline=True)
@@ -46,15 +47,45 @@ def check(exe, root):
     other = root / 'more'
     other.mkdir()
     shutil.copyfile(demo / 'still.mp4', other / 'z.mp4')
+    empty = root / 'empty'
+    empty.mkdir()
+    run('kv-loop-1080p', empty, code=1)
+    try:
+        (src / 'link.mp4').symlink_to(other / 'z.mp4')
+    except OSError:
+        if os.name != 'nt':
+            raise
+        print('Symlink check skipped (Windows account lacks permission).')
+    # A rejected setup must leave the existing file intact and no report tree.
+    existing = proof.read_bytes()
+    dest = root / 'new'
+    run('--out', dest, '--manifest', '--evidence', proof, demo/'demo.json', src, code=1)
+    assert not dest.exists() and proof.read_bytes() == existing
+    run('--out', dest, '--evidence', empty/'missing'/'proof', demo/'demo.json', src, code=1)
+    assert not dest.exists()
+    run('--out', dest, '--evidence', dest/'report.txt', demo/'demo.json', src, code=1)
+    assert not dest.exists()
+    run('--manifest', demo/'demo.json', src, code=1)
+    # A legal contract can be too large for a v1 replay record. It still
+    # works in direct typed mode without exporting the sampled pixels.
+    large = root / 'large.JSON'
+    large.write_text(json.dumps(dict(json.loads((demo/'demo.json').read_bytes()),
+                                     comment='q'*1989990)))
+    args = ['--jsonl', '--scan-motion', large, demo/'loop.mp4']
+    assert json.loads(run(*args))['passed']
+    failed = run('--evidence', root/'large-proof', *args, code=2)
+    assert json.loads(failed)['findings'][0]['code'] == 'collector.error'
     # Exercise real directory expansion. Shorter names sort later here.
     output = root / '中文 report'
-    params = ['--out', output, '--evidence', output/'proof.jsonl', demo/'demo.json', src, other]
+    params = ['--out', output, '--manifest', '--evidence', output/'proof.jsonl', demo/'demo.json', src, other]
     text = run(*params, code=2)
     assert text == (output/'report.txt').read_bytes()
     rows = read(output/'results.jsonl')
     assert [r['file'] for r in rows] == ['a & 100%.mp4', 'z.mp4', 'z.mp4']
     assert [r['passed'] for r in rows] == [True, True, False]
-    manifest = read(output/'inputs.local.jsonl')
+    assert not (output/'inputs.local.jsonl').exists()
+    assert not list(root.rglob('*.partial-*'))
+    manifest = read(Path(str(output)+'.inputs.local.jsonl'))
     assert [r['index'] for r in manifest] == [1, 2, 3]
     assert Path(manifest[1]['file']).samefile(src/'z.mp4')
     assert Path(manifest[2]['file']).samefile(other/'z.mp4')
@@ -96,7 +127,7 @@ def check(exe, root):
                     b' '*12000001, stale, b'{"version":1,'+one[1:]]:
         probe.write_bytes(invalid)
         run('--replay', probe, code=2, offline=True)
-    print('Demo, directory order, collisions, frame limits, flash, offline replay and negative controls passed.')
+    print('Demo, setup cleanup, private manifest, large contract, directory order, frame limits, offline replay and negative controls passed.')
 
 
 if __name__ == '__main__':

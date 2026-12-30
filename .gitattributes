@@ -15,3 +15,4 @@ bench/paired/** text eol=lf
 scripts/holdout_*.py text eol=lf
 examples/holdout.json text eol=lf
 pkg.generated.mbti text eol=lf
+scripts/build-native.py text eol=lf

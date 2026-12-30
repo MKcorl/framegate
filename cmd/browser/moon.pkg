@@ -1,0 +1,7 @@
+import {
+  "MKcorl/framegate" @lib,
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"

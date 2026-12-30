@@ -140,9 +140,11 @@ let evidenceFailure=false;
 for(const [index,file] of files.entries()){
   try {
     const data=collect(resolve(file));
-    const report=JSON.parse(run(process.execPath,[join(root,'_build/js/debug/build/cmd/main/main.js')],{input:JSON.stringify(data),encoding:'utf8'}));
+    const decision=JSON.parse(run(process.execPath,[join(root,'_build/js/debug/build/cmd/main/main.js'),'--versioned-audit'],{input:JSON.stringify(data),encoding:'utf8'}));
+    if(decision.version!==2 || typeof decision.result!=='string') throw Error('Rebuild the matching MoonBit JS core');
+    const report=JSON.parse(decision.result);
     if(evidenceFd!==undefined){
-      const record={version:1,index:index+1,data,report,strictDecode};
+      const record={version:decision.version,index:index+1,data,report,strictDecode};
       const digest=createHash('sha256').update(JSON.stringify(record)).digest('hex');
       try { writeFileSync(evidenceFd,JSON.stringify({...record,digest})+'\n'); }
       catch(e){ evidenceFailure=true; throw new Error('Evidence write failed: '+e.code); }

@@ -1,5 +1,5 @@
 ///|
-/// A v1 digest covers the compact record in insertion order, excluding
+/// A v1 or v2 digest covers the compact record in insertion order, excluding
 /// "digest". It detects corruption, not deliberate re-signing or lost lines.
 fn checksum(record : Json) -> String {
   @hex.encode(@sha256.sum256(@utf8.encode(record.stringify())))
@@ -14,7 +14,7 @@ async fn save(
   strict : Bool,
 ) -> Unit {
   let fields : Map[String, Json] = {
-    "version": 1,
+    "version": Json(@lib.evidence_version()),
     "index": Json(index),
     "data": data,
     "report": report,
@@ -29,7 +29,8 @@ async fn verify(raw : Bytes, previous : Double) -> Double {
   let line = @utf8.decode(raw)
   guard line.length() <= 4000000 &&
     @json.parse(line, reject_duplicate_keys=true) is Object(fields) &&
-    fields.get("version") == Some(Json(1)) &&
+    fields.length() == 6 &&
+    fields.get("version") is Some(version) &&
     fields.get("index") is Some(Number(index, ..)) &&
     safe_integer(index) &&
     index > previous &&
@@ -42,8 +43,9 @@ async fn verify(raw : Bytes, previous : Double) -> Double {
   guard checksum(Json::object(fields)) == digest else {
     fail("Evidence checksum mismatch")
   }
-  let result = @json.parse(@lib.audit_json(data.stringify()))
-  guard report == result else { fail("Recorded decision differs from replay") }
+  guard @lib.replay_report(version, data) is Some(result) && report == result else {
+    fail("Invalid version, evidence or recorded decision")
+  }
   let out : Json = {
     "index": Json(index),
     "verified": true,

@@ -66,7 +66,7 @@ def check(exe, root):
     run('--out', dest, '--evidence', dest/'report.txt', demo/'demo.json', src, code=1)
     assert not dest.exists()
     run('--manifest', demo/'demo.json', src, code=1)
-    # A legal contract can be too large for a v1 replay record. It still
+    # A legal contract can be too large for an evidence record. It still
     # works in direct typed mode without exporting the sampled pixels.
     large = root / 'large.JSON'
     large.write_text(json.dumps(dict(json.loads((demo/'demo.json').read_bytes()),

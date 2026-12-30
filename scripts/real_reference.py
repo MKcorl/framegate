@@ -135,16 +135,16 @@ def _same(expected, actual, key):
 
 
 def check(ref, row, record) -> None:
-    """Check one full-scan result and v1 record. Batch code binds order, profile,
+    """Check one full-scan result and v2 record. Batch code binds order, profile,
     expected labels and strict mode. Use the actual replay readers for digests.
     """
     try:
         if (set(record) != {'version', 'index', 'data', 'report', 'strictDecode', 'digest'}
-                or type(record['version']) is not int or record['version'] != 1
+                or type(record['version']) is not int or record['version'] != 2
                 or type(record['index']) is not int or record['index'] < 1
                 or type(record['strictDecode']) is not bool
                 or not re.fullmatch('[0-9a-f]{64}', record['digest'])):
-            raise ValueError('Invalid v1 envelope')
+            raise ValueError('Invalid v2 envelope')
         data = record['data']
         spec = data['profile']
         name = spec['name'] if isinstance(spec, dict) else spec

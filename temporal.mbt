@@ -160,6 +160,7 @@ fn[T : FrameObserver] measure_gray(
     active_steps,
     step_p90: sums[(9 * steps - 1) / 10].to_double() / denominator,
     peak_tile: largest.to_double() / (denominator / 40.0),
-    second_delta: second.to_double() / pixels.to_double() / 255.0,
+    // Keep runner-up and peak on the same normalization at inclusive limits.
+    second_delta: second.to_double() / denominator,
   })
 }

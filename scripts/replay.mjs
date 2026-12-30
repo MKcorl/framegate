@@ -12,7 +12,7 @@ try{
   for await(const line of createInterface({input:createReadStream(files[0]),crlfDelay:Infinity})){
     if(line.length>4_000_000) throw new Error('Oversized evidence record');
     const {digest,...record}=JSON.parse(line);
-    if(record.version!==1 || !Number.isSafeInteger(record.index) || record.index<=previous) throw new Error('Invalid schema or ordering');
+    if(![1,2].includes(record.version) || !Number.isSafeInteger(record.index) || record.index<=previous) throw new Error('Invalid schema or ordering');
     previous=record.index;
     const hash=createHash('sha256').update(JSON.stringify(record)).digest('hex');
     if(hash!==digest) throw new Error('Evidence checksum mismatch');

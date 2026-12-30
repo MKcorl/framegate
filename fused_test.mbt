@@ -74,7 +74,7 @@ test "exact activity threshold is inactive but still breaks a hold" {
   assert_eq(stats.steps, 10)
   assert_eq(stats.active_steps, 1)
   assert_eq(stats.step_p90, 0.001)
-  assert_eq(stats.second_delta, 103.0 / 200.0 / 255.0)
+  assert_eq(stats.second_delta, 103.0 / 51000.0)
   assert_eq(stats.peak_tile, 103.0 / 1275.0)
 }
 

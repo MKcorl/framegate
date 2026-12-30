@@ -14,6 +14,7 @@ try{
  const first=invoke('preflight',['--jsonl','--evidence',e,p,v,join(d,'missing.mp4')]);assert.equal(first.status,2,first.stderr);
  const contents=readFileSync(e,'utf8');assert.ok(!contents.includes('private filename')&&!contents.includes('missing.mp4'));
  const evidence=JSON.parse(contents);assert.equal(evidence.index,1);assert.equal(evidence.report.passed,true);
+ assert.equal(evidence.version,2);
  const replay=invoke('replay',[e]);assert.equal(replay.status,0,replay.stderr);assert.deepEqual(JSON.parse(replay.stdout),{index:1,verified:true,passed:true});
  const repeat=invoke('preflight',['--evidence',e,p,v]);assert.equal(repeat.status,1);assert.equal(readFileSync(e,'utf8'),contents);
  evidence.data.probe.format.size='1';writeFileSync(e,JSON.stringify(evidence)+'\n');

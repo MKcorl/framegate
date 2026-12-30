@@ -12,22 +12,33 @@ extern "js" fn read_bytes() -> Bytes =
 
 ///|
 /// Parse the original line before JSON.parse can collapse duplicate keys.
-/// The Node reader checks the v1 digest, ordering and recorded decision.
+/// The Node reader checks the digest, ordering and recorded decision.
 fn replay_report(line : String) -> String {
   let value = @json.parse(line[:], reject_duplicate_keys=true) catch {
     _ => return "null"
   }
   guard value is Object(fields) &&
+    fields.length() == 6 &&
+    fields.get("version") is Some(version) &&
     fields.get("strictDecode") is Some(True | False) &&
     fields.get("data") is Some(data) else {
     return "null"
   }
-  @lib.audit_json(data.stringify())
+  match @lib.replay_report(version, data) {
+    Some(result) => result.stringify()
+    None => "null"
+  }
 }
 
 ///|
 fn main {
-  if mode() == "--replay-report" {
+  if mode() == "--versioned-audit" {
+    let envelope : Json = {
+      "version": Json(@lib.evidence_version()),
+      "result": Json(@lib.audit_json(read_stdin())),
+    }
+    println(envelope.stringify())
+  } else if mode() == "--replay-report" {
     println(replay_report(read_stdin()))
   } else if mode() == "--summary" {
     match @lib.summarize_jsonl(read_stdin()) {

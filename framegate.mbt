@@ -205,7 +205,19 @@ fn gray_frame(j : Json) -> Array[Double]? {
 }
 
 ///|
-fn distance(a : Array[Double], b : Array[Double]) -> Double? {
+priv enum RuleSet {
+  LegacyV1
+  CurrentV2
+}
+
+///|
+/// Writers bind the stored report and its input to this rule version.
+pub fn evidence_version() -> Int32 {
+  2
+}
+
+///|
+fn distance(rules : RuleSet, a : Array[Double], b : Array[Double]) -> Double? {
   if a.length() != b.length() || a.length() == 0 {
     return None
   }
@@ -213,11 +225,18 @@ fn distance(a : Array[Double], b : Array[Double]) -> Double? {
   for i in 0..<a.length() {
     s = s + (a[i] - b[i]).abs()
   }
-  Some(s / a.length().to_double() / 255.0)
+  // For byte evidence, both operands of the final division are exact.
+  // Preserve the original two roundings solely to reproduce v1 reports.
+  let n = a.length().to_double()
+  match rules {
+    LegacyV1 => Some(s / n / 255.0)
+    CurrentV2 => Some(s / (n * 255.0))
+  }
 }
 
 ///|
 fn analyze_frames(
+  rules : RuleSet,
   frames : Json,
   p : Profile,
   out : Array[Finding],
@@ -247,7 +266,7 @@ fn analyze_frames(
   let first = valid[0]
   let mut peak = 0.0
   for f in valid {
-    match distance(first, f) {
+    match distance(rules, first, f) {
       Some(d) => if d > peak { peak = d }
       None => {
         error(out, "frame.evidence", "Frame dimensions differ")
@@ -255,7 +274,7 @@ fn analyze_frames(
       }
     }
   }
-  let seam = distance(first, valid[valid.length() - 1]).unwrap_or(1.0)
+  let seam = distance(rules, first, valid[valid.length() - 1]).unwrap_or(1.0)
   if p.motion_min > 0.0 && peak < p.motion_min {
     error(out, "frame.motion", "Sampled motion too weak: \{peak}")
   }
@@ -281,6 +300,69 @@ fn upright(angle : Json) -> Bool {
 
 ///|
 pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
+  audit_version(CurrentV2, probe, frames, p)
+}
+
+///|
+fn valid_limits(p : Profile) -> Bool {
+  p.motion_min.is_finite() &&
+  p.seam_max.is_finite() &&
+  p.motion_min >= 0.0 &&
+  p.motion_min <= 1.0 &&
+  p.seam_max >= 0.0 &&
+  p.seam_max <= 1.0
+}
+
+///|
+/// Evaluate only the visual portion of a profile using an analyze_gray
+/// witness and its runner-up. No container, track or decode checks are made.
+/// This partial check requires at least one enabled visual rule.
+pub fn audit_motion(
+  frames : Json,
+  second_delta : Double,
+  p : Profile,
+) -> Report {
+  let out : Array[Finding] = []
+  if !valid_limits(p) ||
+    p.name.trim().length() == 0 ||
+    (p.motion_min == 0.0 && p.seam_max == 0.0) {
+    error(
+      out, "profile.invalid", "Expected a named profile with valid, enabled visual limits",
+    )
+    return {
+      profile: p.name,
+      passed: false,
+      findings: out,
+      motion_delta: None,
+      seam_delta: None,
+    }
+  }
+  if !second_delta.is_finite() || second_delta < 0.0 || second_delta > 1.0 {
+    error(out, "frame.evidence", "Invalid second-largest frame delta")
+    return {
+      profile: p.name,
+      passed: false,
+      findings: out,
+      motion_delta: None,
+      seam_delta: None,
+    }
+  }
+  finish_frames(
+    CurrentV2,
+    { "second_delta": Json(second_delta) },
+    frames,
+    p,
+    out,
+  )
+}
+
+///|
+fn audit_version(
+  rules : RuleSet,
+  probe : Json,
+  frames : Json,
+  p : Profile,
+) -> Report {
   let out : Array[Finding] = []
   if p.name.trim().length() == 0 ||
     p.video_codec.trim().length() == 0 ||
@@ -297,12 +379,7 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
     p.duration_min > p.duration_max ||
     !p.max_bytes.is_finite() ||
     p.max_bytes <= 0.0 ||
-    !p.motion_min.is_finite() ||
-    !p.seam_max.is_finite() ||
-    p.motion_min < 0.0 ||
-    p.motion_min > 1.0 ||
-    p.seam_max < 0.0 ||
-    p.seam_max > 1.0 ||
+    !valid_limits(p) ||
     (
       p.audio_policy != "forbid" &&
       p.audio_policy != "require" &&
@@ -477,16 +554,29 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
       error(out, "video.rotation", "Invalid rotation or nonzero display angle")
     }
   }
-  let (motion, seam) = analyze_frames(frames, p, out)
+  finish_frames(rules, probe, frames, p, out)
+}
+
+///|
+fn finish_frames(
+  rules : RuleSet,
+  probe : Json,
+  frames : Json,
+  p : Profile,
+  out : Array[Finding],
+) -> Report {
+  let (motion, seam) = analyze_frames(rules, frames, p, out)
   // One flash can supply the entire peak. Legacy evidence has no runner-up.
   if probe is Object(fields) &&
     fields.contains("second_delta") &&
-    p.motion_min > 0.0 &&
-    motion is Some(peak) &&
-    peak >= p.motion_min {
+    motion is Some(peak) {
+    let check_isolated = p.motion_min > 0.0 && peak >= p.motion_min
     match field(probe, "second_delta") {
-      Number(d, ..) if d >= p.motion_min && d <= peak => ()
-      Number(d, ..) if d >= 0.0 && d < p.motion_min =>
+      _ if rules is LegacyV1 && !check_isolated => ()
+      Number(d, ..) if d >= 0.0 &&
+        d <= peak &&
+        (!check_isolated || d >= p.motion_min) => ()
+      Number(d, ..) if check_isolated && d >= 0.0 && d < p.motion_min =>
         error(
           out,
           "frame.isolated",
@@ -525,6 +615,32 @@ pub fn parse_profile(value : Json) -> Profile? {
 
 ///|
 pub fn audit_json(text : String) -> String {
+  audit_version_json(CurrentV2, text)
+}
+
+///|
+/// Recompute an archived decision with its original rules. No version fallback.
+/// Readers must separately check ordering, digest and the entire stored report.
+pub fn replay_report(version : Json, data : Json) -> Json? {
+  let rules = match version {
+    Number(v, ..) if v == 1.0 => LegacyV1
+    Number(v, ..) if v == 2.0 => CurrentV2
+    _ => return None
+  }
+  guard data is Object(fields) &&
+    fields.contains("profile") &&
+    fields.get("probe") is Some(Object(_)) &&
+    fields.get("frames") is Some(Array(_)) else {
+    return None
+  }
+  let decision = audit_version_json(rules, data.stringify())
+  Some(@json.parse(decision[:])) catch {
+    _ => None
+  }
+}
+
+///|
+fn audit_version_json(rules : RuleSet, text : String) -> String {
   if text.length() > 2_000_000 {
     return "{\"passed\":false,\"findings\":[{\"code\":\"input.too_large\",\"level\":\"error\",\"detail\":\"Input exceeds 2M code units\"}]}"
   }
@@ -539,6 +655,11 @@ pub fn audit_json(text : String) -> String {
     }
     return "{\"passed\":false,\"findings\":[{\"code\":\"profile.unknown\",\"level\":\"error\",\"detail\":\"Unknown profile\"}]}"
   }
-  let r = audit(field(inp, "probe"), field(inp, "frames"), profile)
+  let r = audit_version(
+    rules,
+    field(inp, "probe"),
+    field(inp, "frames"),
+    profile,
+  )
   Json(r).stringify(indent=2)
 }

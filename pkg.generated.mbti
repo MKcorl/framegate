@@ -12,9 +12,15 @@ pub fn audit(@json.Json, @json.Json, Profile) -> Report
 
 pub fn audit_json(String) -> String
 
+pub fn audit_motion(@json.Json, Double, Profile) -> Report
+
+pub fn evidence_version() -> Int32
+
 pub fn loop_profile() -> Profile
 
 pub fn parse_profile(@json.Json) -> Profile?
+
+pub fn replay_report(@json.Json, @json.Json) -> @json.Json?
 
 pub fn scan_gray(Bytes, Int32) -> MotionWitness?
 

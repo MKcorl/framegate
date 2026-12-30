@@ -1,0 +1,965 @@
+{
+  "by_rule": {
+    "format.duration": 28,
+    "format.size": 2,
+    "frame.motion": 5,
+    "frame.seam": 22,
+    "video.codec": 8,
+    "video.duration": 28,
+    "video.fps": 15,
+    "video.height": 5,
+    "video.width": 5
+  },
+  "cases": {
+    "c121176867.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 124828,
+        "scale": 3672000,
+        "seam": 76205,
+        "second": 124760,
+        "sustained": false
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.motion",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 60,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 513577,
+        "scale": 14688000,
+        "seam": 316592,
+        "second": 513134,
+        "sustained": false
+      }
+    },
+    "c122305394.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 158151,
+        "scale": 3672000,
+        "seam": 145582,
+        "second": 156229,
+        "sustained": false
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.motion",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 60,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 645524,
+        "scale": 14688000,
+        "seam": 595009,
+        "second": 638071,
+        "sustained": false
+      }
+    },
+    "c122305395.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 198199,
+        "scale": 3672000,
+        "seam": 99539,
+        "second": 197869,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 60,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 805650,
+        "scale": 14688000,
+        "seam": 408423,
+        "second": 804777,
+        "sustained": true
+      }
+    },
+    "c122305397.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 278128,
+        "scale": 3672000,
+        "seam": 271390,
+        "second": 278078,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 60,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1124245,
+        "scale": 14688000,
+        "seam": 1096018,
+        "second": 1123895,
+        "sustained": true
+      }
+    },
+    "c122305402.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 176710,
+        "scale": 3672000,
+        "seam": 174709,
+        "second": 176227,
+        "sustained": false
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.motion",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 60,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 718111,
+        "scale": 14688000,
+        "seam": 709599,
+        "second": 716402,
+        "sustained": false
+      }
+    },
+    "c122305403.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 211915,
+        "scale": 3672000,
+        "seam": 104429,
+        "second": 209312,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 60,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 860068,
+        "scale": 14688000,
+        "seam": 430428,
+        "second": 850527,
+        "sustained": true
+      }
+    },
+    "c124405261.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 209201,
+        "scale": 3672000,
+        "seam": 203457,
+        "second": 209185,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 60,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 845810,
+        "scale": 14688000,
+        "seam": 823388,
+        "second": 845508,
+        "sustained": true
+      }
+    },
+    "c132884868.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 324416,
+        "scale": 3672000,
+        "seam": 300943,
+        "second": 324154,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 41,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1320780,
+        "scale": 14688000,
+        "seam": 1226529,
+        "second": 1319940,
+        "sustained": true
+      }
+    },
+    "c132884888.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 516613,
+        "scale": 3672000,
+        "seam": 268618,
+        "second": 515612,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 41,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 2084017,
+        "scale": 14688000,
+        "seam": 1095379,
+        "second": 2080501,
+        "sustained": true
+      }
+    },
+    "c132886811.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 382109,
+        "scale": 3672000,
+        "seam": 290046,
+        "second": 377856,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 41,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1550275,
+        "scale": 14688000,
+        "seam": 1179866,
+        "second": 1533203,
+        "sustained": true
+      }
+    },
+    "c132886820.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 352351,
+        "scale": 3672000,
+        "seam": 121398,
+        "second": 327569,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 40,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1428358,
+        "scale": 14688000,
+        "seam": 507220,
+        "second": 1329738,
+        "sustained": true
+      }
+    },
+    "c132901914.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 262913,
+        "scale": 3672000,
+        "seam": 57317,
+        "second": 262748,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 90,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1079736,
+        "scale": 14688000,
+        "seam": 261781,
+        "second": 1079356,
+        "sustained": true
+      }
+    },
+    "c132901915.webm": {
+      "control160": {
+        "closed": true,
+        "combined": true,
+        "guarded": true,
+        "motion": true,
+        "peak": 218082,
+        "scale": 3672000,
+        "seam": 35685,
+        "second": 217488,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 89,
+      "reference320": {
+        "closed": true,
+        "combined": true,
+        "guarded": true,
+        "motion": true,
+        "peak": 901822,
+        "scale": 14688000,
+        "seam": 175865,
+        "second": 897229,
+        "sustained": true
+      }
+    },
+    "c132901916.webm": {
+      "control160": {
+        "closed": true,
+        "combined": true,
+        "guarded": true,
+        "motion": true,
+        "peak": 294522,
+        "scale": 3672000,
+        "seam": 30237,
+        "second": 294078,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 90,
+      "reference320": {
+        "closed": true,
+        "combined": true,
+        "guarded": true,
+        "motion": true,
+        "peak": 1202796,
+        "scale": 14688000,
+        "seam": 152434,
+        "second": 1200143,
+        "sustained": true
+      }
+    },
+    "c132901918.webm": {
+      "control160": {
+        "closed": true,
+        "combined": true,
+        "guarded": true,
+        "motion": true,
+        "peak": 207195,
+        "scale": 3672000,
+        "seam": 28339,
+        "second": 207168,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 90,
+      "reference320": {
+        "closed": true,
+        "combined": true,
+        "guarded": true,
+        "motion": true,
+        "peak": 857363,
+        "scale": 14688000,
+        "seam": 145100,
+        "second": 856570,
+        "sustained": true
+      }
+    },
+    "c142119384.webm": {
+      "control160": {
+        "closed": true,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 84335,
+        "scale": 3672000,
+        "seam": 48411,
+        "second": 84238,
+        "sustained": false
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.motion",
+        "video.codec",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 88,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 362397,
+        "scale": 14688000,
+        "seam": 225996,
+        "second": 361996,
+        "sustained": false
+      }
+    },
+    "c142119385.webm": {
+      "control160": {
+        "closed": true,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 80609,
+        "scale": 3672000,
+        "seam": 53871,
+        "second": 80327,
+        "sustained": false
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.motion",
+        "video.codec",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 88,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": false,
+        "peak": 347174,
+        "scale": 14688000,
+        "seam": 247769,
+        "second": 345697,
+        "sustained": false
+      }
+    },
+    "c144638471.webm": {
+      "control160": {
+        "closed": true,
+        "combined": true,
+        "guarded": true,
+        "motion": true,
+        "peak": 252652,
+        "scale": 3672000,
+        "seam": 54442,
+        "second": 252451,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 90,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1024291,
+        "scale": 14688000,
+        "seam": 231509,
+        "second": 1023576,
+        "sustained": true
+      }
+    },
+    "c144646776.webm": {
+      "control160": {
+        "closed": true,
+        "combined": true,
+        "guarded": true,
+        "motion": true,
+        "peak": 217850,
+        "scale": 3672000,
+        "seam": 40898,
+        "second": 215494,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "video.codec",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 88,
+      "reference320": {
+        "closed": true,
+        "combined": true,
+        "guarded": true,
+        "motion": true,
+        "peak": 878556,
+        "scale": 14688000,
+        "seam": 171958,
+        "second": 870455,
+        "sustained": true
+      }
+    },
+    "c144646777.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 197406,
+        "scale": 3672000,
+        "seam": 56321,
+        "second": 196898,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.codec",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 88,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 797203,
+        "scale": 14688000,
+        "seam": 231842,
+        "second": 795152,
+        "sustained": true
+      }
+    },
+    "c144646778.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 230063,
+        "scale": 3672000,
+        "seam": 66651,
+        "second": 229905,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.codec",
+        "video.duration",
+        "video.fps"
+      ],
+      "frames": 88,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 931428,
+        "scale": 14688000,
+        "seam": 277155,
+        "second": 930669,
+        "sustained": true
+      }
+    },
+    "c144886402.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 797914,
+        "scale": 3672000,
+        "seam": 718066,
+        "second": 794608,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration",
+        "video.fps",
+        "video.height",
+        "video.width"
+      ],
+      "frames": 42,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 3257870,
+        "scale": 14688000,
+        "seam": 2951675,
+        "second": 3245937,
+        "sustained": true
+      }
+    },
+    "c152957000.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1347650,
+        "scale": 3672000,
+        "seam": 297036,
+        "second": 1295581,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.size",
+        "frame.seam",
+        "video.height",
+        "video.width"
+      ],
+      "frames": 239,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 5372992,
+        "scale": 14688000,
+        "seam": 1202964,
+        "second": 5167556,
+        "sustained": true
+      }
+    },
+    "c153640294.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 289606,
+        "scale": 3672000,
+        "seam": 284523,
+        "second": 289360,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.codec",
+        "video.duration",
+        "video.height",
+        "video.width"
+      ],
+      "frames": 60,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1270446,
+        "scale": 14688000,
+        "seam": 1251093,
+        "second": 1268481,
+        "sustained": true
+      }
+    },
+    "c178901852.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 509414,
+        "scale": 3672000,
+        "seam": 349302,
+        "second": 507144,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "format.size",
+        "frame.seam",
+        "video.codec",
+        "video.duration",
+        "video.height",
+        "video.width"
+      ],
+      "frames": 365,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 2199016,
+        "scale": 14688000,
+        "seam": 1573356,
+        "second": 2193074,
+        "sustained": true
+      }
+    },
+    "c194175803.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 330086,
+        "scale": 3672000,
+        "seam": 287700,
+        "second": 327282,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.codec",
+        "video.duration",
+        "video.height",
+        "video.width"
+      ],
+      "frames": 92,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1368280,
+        "scale": 14688000,
+        "seam": 1199651,
+        "second": 1358406,
+        "sustained": true
+      }
+    },
+    "c43188451.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 480838,
+        "scale": 3672000,
+        "seam": 362639,
+        "second": 480619,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 167,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 2001763,
+        "scale": 14688000,
+        "seam": 1528484,
+        "second": 2001624,
+        "sustained": true
+      }
+    },
+    "c43188669.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 251283,
+        "scale": 3672000,
+        "seam": 246823,
+        "second": 250845,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 91,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1062493,
+        "scale": 14688000,
+        "seam": 1039845,
+        "second": 1057916,
+        "sustained": true
+      }
+    },
+    "c43372966.webm": {
+      "control160": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 353393,
+        "scale": 3672000,
+        "seam": 310763,
+        "second": 346496,
+        "sustained": true
+      },
+      "field_errors": [
+        "format.duration",
+        "frame.seam",
+        "video.duration"
+      ],
+      "frames": 162,
+      "reference320": {
+        "closed": false,
+        "combined": false,
+        "guarded": false,
+        "motion": true,
+        "peak": 1632220,
+        "scale": 14688000,
+        "seam": 1465278,
+        "second": 1602121,
+        "sustained": true
+      }
+    }
+  },
+  "complete_contract_pass": 0,
+  "contract": {
+    "audio_policy": "require",
+    "duration_max": 8,
+    "duration_min": 6,
+    "fps": 30,
+    "height": 480,
+    "max_bytes": 2000000,
+    "motion_min": 0.05,
+    "name": "field-4x3",
+    "pixel_format": "yuv420p",
+    "seam_max": 0.015,
+    "video_codec": "vp8",
+    "width": 640
+  },
+  "frames": 2690,
+  "scale_comparison": {
+    "closed": {
+      "false_accept": 3,
+      "false_reject": 0,
+      "negative": 25,
+      "positive": 4
+    },
+    "combined": {
+      "false_accept": 1,
+      "false_reject": 0,
+      "negative": 25,
+      "positive": 4
+    },
+    "guarded": {
+      "false_accept": 1,
+      "false_reject": 0,
+      "negative": 25,
+      "positive": 4
+    },
+    "motion": {
+      "false_accept": 0,
+      "false_reject": 0,
+      "negative": 5,
+      "positive": 24
+    },
+    "sustained": {
+      "false_accept": 0,
+      "false_reject": 0,
+      "negative": 5,
+      "positive": 24
+    }
+  },
+  "source_count": 29
+}

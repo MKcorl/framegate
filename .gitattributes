@@ -16,3 +16,10 @@ scripts/holdout_*.py text eol=lf
 examples/holdout.json text eol=lf
 pkg.generated.mbti text eol=lf
 scripts/build-native.py text eol=lf
+scripts/seam-fixtures/*.gz -text
+scripts/seam-test.py text eol=lf
+scripts/consumer/** text eol=lf
+scripts/check-consumer.py text eol=lf
+scripts/build-browser.py text eol=lf
+web/** text eol=lf
+bench/loops/** text eol=lf

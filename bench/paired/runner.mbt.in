@@ -1,0 +1,166 @@
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+#external
+priv type Host
+
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+fn new_path() -> Host = "__moonbit_fs_unstable" "begin_create_string"
+
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+fn append_path(handle : Host, c : Char) -> Unit = "__moonbit_fs_unstable" "string_append_char"
+
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+fn finish_path(handle : Host) -> Host = "__moonbit_fs_unstable" "finish_create_string"
+
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+fn read_file(path : Host) -> Int32 = "__moonbit_fs_unstable" "read_file_to_bytes_new"
+
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+fn content() -> Host = "__moonbit_fs_unstable" "get_file_content"
+
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+fn begin_bytes(bytes : Host) -> Host = "__moonbit_fs_unstable" "begin_read_byte_array"
+
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+fn read_byte(handle : Host) -> Int32 = "__moonbit_fs_unstable" "byte_array_read_byte"
+
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+fn finish_bytes(handle : Host) -> Unit = "__moonbit_fs_unstable" "finish_read_byte_array"
+
+///|
+#cfg(any(target="wasm", target="wasm-gc"))
+fn read_input(path : String) -> Bytes {
+  let p = new_path()
+  for c in path {
+    append_path(p, c)
+  }
+  if read_file(finish_path(p)) != 0 {
+    abort("cannot read grayscale input")
+  }
+  let h = begin_bytes(content())
+  let out = Buffer()
+  while true {
+    let v = read_byte(h)
+    if v == -1 {
+      break
+    }
+    if v < 0 || v > 255 || out.length() == 33554432 {
+      finish_bytes(h)
+      abort("invalid or oversized grayscale input")
+    }
+    out.write_byte(v.to_byte())
+  }
+  finish_bytes(h)
+  out.to_bytes()
+}
+
+///|
+#cfg(target="js")
+extern "js" fn read_input(path : String) -> Bytes =
+  #| path => new Uint8Array(process.getBuiltinModule("node:fs").readFileSync(path))
+
+///|
+fn evaluate(
+  raw : Bytes,
+  fused : Bool,
+) -> (@lib.MotionWitness, @lib.TemporalStats) {
+  if fused {
+    @lib.analyze_gray(raw, 160, 90).unwrap()
+  } else {
+    (
+      @lib.scan_gray(raw, 14400).unwrap(),
+      @lib.temporal_stats(raw, 160, 90).unwrap(),
+    )
+  }
+}
+
+///|
+fn cold() -> Unit {
+  let (w, s) = evaluate(Bytes::make(43200, b'\x00'), true)
+  if w.count != 3 || w.longest_hold != 3 || s.active_steps != 0 {
+    abort("cold scan failed")
+  }
+  println(w.count)
+}
+
+///|
+fn process(mode : String, raw : Bytes) -> Unit {
+  if raw.length() < 43200 ||
+    raw.length() > 33554432 ||
+    raw.length() % 14400 != 0 {
+    abort("expected complete 160 x 90 grayscale frames")
+  }
+  if mode == "verify" {
+    for i in 0..<(raw.length() / 14400) {
+      println(@base64.encode(raw[i * 14400:(i + 1) * 14400]))
+    }
+    return
+  }
+  let fused = match mode {
+    "split" => false
+    "fused" => true
+    _ => abort("unknown mode")
+  }
+  let (first, expected) = evaluate(raw, fused)
+  let times : Array[Double] = []
+  for _ in 0..<18 {
+    let t = @bench.monotonic_clock_start()
+    let (w, s) = evaluate(raw, fused)
+    let us = @bench.monotonic_clock_end(t)
+    if w.count != first.count ||
+      w.interior_index != first.interior_index ||
+      w.longest_hold != first.longest_hold ||
+      w.hold_start != first.hold_start ||
+      w.frames != first.frames ||
+      s.steps != expected.steps ||
+      s.active_steps != expected.active_steps ||
+      s.step_p90 != expected.step_p90 ||
+      s.peak_tile != expected.peak_tile ||
+      s.second_delta != expected.second_delta {
+      abort("unstable scan result")
+    }
+    times.push(us)
+  }
+  println(Json(first).stringify())
+  println(Json(expected).stringify())
+  println(Json(times).stringify())
+}
+
+///|
+fn arguments() -> (String, String) {
+  let args = @env.args()
+  if args.length() < 2 {
+    abort("expected a mode and file path")
+  }
+  (args[args.length() - 2], args[args.length() - 1])
+}
+
+///|
+#cfg(target="native")
+async fn main {
+  let (mode, path) = arguments()
+  if mode == "cold" {
+    cold()
+  } else {
+    process(mode, @fs.read_binary(path))
+  }
+}
+
+///|
+#cfg(not(target="native"))
+fn main {
+  let (mode, path) = arguments()
+  if mode == "cold" {
+    cold()
+  } else {
+    process(mode, read_input(path))
+  }
+}

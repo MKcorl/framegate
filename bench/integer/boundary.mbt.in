@@ -1,0 +1,190 @@
+///|
+// For magnitude d, the ordered pairs are (x,x+d) and (x+d,x), 0 <= x < 256-d.
+// Alternate signs across columns. Each one-column tile has one sign, so
+// cancellation across the plane cannot hide a bad tile maximum.
+test "all 65536 ordered byte pairs through both temporal specializations" {
+  let mut covered = 0
+  for d in 0..<256 {
+    let span = 256 - d
+    covered += if d == 0 { span } else { 2 * span }
+    // A, B, A, B. 520 pixels cover both directions even for span 256.
+    let raw = Bytes::makei(4 * 520, fn(i) {
+      let p = i % 520
+      let low = p / 2 % span
+      (low + (p + i / 520) % 2 * d).to_byte()
+    })
+    let (w, s) = analyze_gray(raw, 8, 65).unwrap()
+    assert_eq(Json(s), Json(measure_gray(raw, 8, 65, ()).unwrap()))
+    assert_eq(w.count, 4)
+    assert_eq(w.interior_index, 1)
+    assert_eq(w.hold_start, 0)
+    assert_eq(w.longest_hold, if d == 0 { 4 } else { 1 })
+    let a = Array::makei(520, p => raw[p].to_int())
+    let b = Array::makei(520, p => raw[p + 520].to_int())
+    assert_eq(w.frames, [a, b, b])
+    let expected = d.to_double() / 255.0
+    assert_eq(s.steps, 3)
+    assert_eq(s.active_steps, if d == 0 { 0 } else { 3 })
+    assert_eq(s.step_p90, expected)
+    assert_eq(s.second_delta, expected)
+    assert_eq(s.peak_tile, expected)
+  }
+  assert_eq(covered, 65536)
+}
+
+///|
+// 91,800 per tile and 3,672,000 per plane fit Int32. Accumulating 600
+// such steps in one Int32 would overflow. Each step must start at zero.
+test "inverting checkerboard reaches maximum tile and plane sums" {
+  let raw = Bytes::makei(601 * 14400, fn(i) {
+    let phase = i / 14400 + i % 160 + i % 14400 / 160
+    if phase % 2 == 0 { b'\x00' } else { b'\xff' }
+  })
+  let (w, s) = analyze_gray(raw, 160, 90).unwrap()
+  assert_eq(w.count, 601)
+  assert_eq(w.interior_index, 1)
+  assert_eq(w.longest_hold, 1)
+  assert_eq(w.hold_start, 0)
+  assert_eq(w.frames[0], w.frames[2])
+  for p in 0..<14400 {
+    assert_eq(w.frames[0][p] + w.frames[1][p], 255)
+  }
+  assert_eq(s.steps, 600)
+  assert_eq(s.active_steps, 600)
+  assert_eq(s.step_p90, 1.0)
+  assert_eq(s.second_delta, 1.0)
+  assert_eq(s.peak_tile, 1.0)
+}
+
+///|
+// At 160 x 90 the 0.1% activity boundary is exactly 3,672 integer units.
+// The only >threshold step is the last (7,345 - 3,672). The ninth order
+// statistic is exactly on the boundary. The endpoint is not an interior peak.
+test "one-unit activity boundaries in the last tile and both polarities" {
+  let sums = [0, 3671, 0, 3672, 0, 3672, 0, 3671, 0, 3672, 7345]
+  for invert in [false, true] {
+    let raw = Bytes::makei(sums.length() * 14400, fn(i) {
+      let p = 14399 - i % 14400
+      let rank = p / 160 * 20 + p % 160
+      let left = sums[i / 14400] - 255 * rank
+      let v = if p % 160 >= 20 || left <= 0 {
+        0
+      } else if left >= 255 {
+        255
+      } else {
+        left
+      }
+      (if invert { 255 - v } else { v }).to_byte()
+    })
+    let (w, s) = analyze_gray(raw, 160, 90).unwrap()
+    assert_eq(w.interior_index, 3)
+    assert_eq(w.longest_hold, 1)
+    assert_eq(w.frames[2], Array::makei(14400, p => raw[144000 + p].to_int()))
+    assert_eq(s.steps, 10)
+    assert_eq(s.active_steps, 1)
+    assert_eq(s.step_p90, 0.001)
+    assert_eq(s.second_delta, 0.001)
+    assert_eq(s.peak_tile, 7345.0 / 91800.0)
+  }
+}
+
+///|
+// A 200-pixel plane makes both 5% and 2.5% exact integer sums. Compare a
+// three-frame witness against all four frames plus the independently known rule.
+test "peak runner-up and seam at and one unit around delivery thresholds" {
+  for
+    (peak, runner_up, last, seam_max, code) in [
+      (2550, 2550, 1275, 0.025, ""),
+      (2549, 2549, 1275, 0.025, "frame.motion"),
+      (2550, 2549, 1275, 0.025, "frame.isolated"),
+      (2550, 2550, 1276, 0.025, "frame.seam"),
+      (2551, 2550, 1274, 0.025, ""),
+      // The P-1 and P+1 controls bracket the separate native reproduction
+      // of P = 765 at 1.5% (see threshold.py for 160 x 90).
+      (2550, 2550, 764, 0.015, ""),
+      (2550, 2550, 766, 0.015, "frame.seam"),
+    ] {
+    let profile = { ..loop_profile(), seam_max, }
+    let sums = [0, peak, runner_up, last]
+    let raw = Bytes::makei(800, fn(i) {
+      let left = sums[i / 200] - 255 * (i % 200)
+      if left <= 0 {
+        b'\xff'
+      } else if left >= 255 {
+        b'\x00'
+      } else {
+        (255 - left).to_byte()
+      }
+    })
+    let (w, s) = analyze_gray(raw, 8, 25).unwrap()
+    assert_eq(w.interior_index, 1)
+    assert_eq(w.longest_hold, if peak == runner_up { 2 } else { 1 })
+    assert_eq(w.hold_start, if peak == runner_up { 1 } else { 0 })
+    assert_true((s.second_delta - runner_up.to_double() / 51000.0).abs() < 1.0e-15)
+    let probe : Json = {
+      "format": { "duration": "10", "size": "1000" },
+      "streams": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264",
+          "pix_fmt": "yuv420p",
+          "sample_aspect_ratio": "1:1",
+          "avg_frame_rate": "30/1",
+          "width": 1920,
+          "height": 1080,
+          "duration": "10",
+        },
+      ],
+      "second_delta": Json(s.second_delta),
+    }
+    let frames = Array::makei(4, i => {
+      Array::makei(200, p => raw[i * 200 + p].to_int())
+    })
+    let result = audit(probe, Json(w.frames), profile)
+    assert_eq(Json(result), Json(audit(probe, Json(frames), profile)))
+    assert_eq(result.motion_delta, Some(peak.to_double() / 200.0 / 255.0))
+    assert_eq(result.seam_delta, Some(last.to_double() / 200.0 / 255.0))
+    assert_eq(result.passed, code == "")
+    let errors = result.findings.filter(f => f.level == "error").map(f => f.code)
+    assert_eq(errors.join(","), code)
+  }
+}
+
+///|
+// Check the single-division step statistic at 765/51000 independently of
+// the report's legacy two-division delta, which rounds upward at 1.5%.
+test "three-pixel step is exactly 1.5 percent with a 200-pixel plane" {
+  let raw = Bytes::makei(600, fn(i) {
+    if i >= 200 && i < 203 { b'\xff' } else { b'\x00' }
+  })
+  let (w, s) = analyze_gray(raw, 8, 25).unwrap()
+  assert_eq(w.interior_index, 1)
+  assert_eq(s.step_p90, 0.015)
+  assert_eq(s.second_delta, 0.0)
+  assert_eq(s.peak_tile, 0.2)
+  assert_eq(s.active_steps, 2)
+}
+
+///|
+test "dimensions are bounded before multiplication and offsets stay in range" {
+  // The product of these two aligned dimensions would wrap to 64 in Int32.
+  let raw = Bytes::make(3 * 64, b'\xff')
+  assert_true(analyze_gray(raw, 2147483640, 2147483640) is None)
+  assert_true(temporal_stats(raw, 2147483640, 2147483640) is None)
+  // Maximal count in a 32 MiB buffer at the smallest valid 8 x 5 geometry.
+  // Model a prefix of identical frames without allocating that whole buffer.
+  let count = 33554432 / 40
+  let tracker : WitnessTracker = {
+    best: 0,
+    interior_index: 1,
+    longest_hold: count - 2,
+    hold_start: 0,
+    run: count - 2,
+  }
+  FrameObserver::observe(tracker, count - 2, count, 0, 0)
+  FrameObserver::observe(tracker, count - 1, count, 10200, 10200)
+  assert_eq(tracker.longest_hold, 838859)
+  assert_eq(tracker.hold_start, 0)
+  assert_eq(tracker.run, 1)
+  assert_eq(tracker.interior_index, 1)
+}

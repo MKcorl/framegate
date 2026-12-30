@@ -1,0 +1,104 @@
+name: Integer experiment
+on:
+  push:
+    branches: [experiment/integer-scan]
+    paths:
+      - .github/workflows/integer.yml
+      - bench/integer/*.py
+      - bench/integer/*.mbt.in
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install --only-binary=:all: numpy==2.5.3
+          mkdir shared
+          python -B -X utf8 scripts/holdout_prepare.py shared/media shared/prepared --fetch
+          cp examples/holdout.json shared/
+          ffmpeg -version > shared/decoder.txt
+          sha256sum shared/prepared/inputs.json
+      # Only the fixed CC0 corpus and its derivatives. Download from Commons once.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shared-cc0
+          path: shared/
+          if-no-files-found: error
+          retention-days: 1
+
+  compare:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 75
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v8
+        with:
+          name: shared-cc0
+          path: shared
+      - run: 'python -m pip install --only-binary=:all: numpy==2.5.3'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - if: runner.os == 'macOS'
+        run: brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+      - if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: Set up the MSVC x64 environment
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          if not defined VSROOT exit /b 1
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          python -c "import os,pathlib,shutil; keys=['INCLUDE','LIB','LIBPATH','VCINSTALLDIR','WindowsSdkDir','WindowsSDKVersion','VCToolsInstallDir','VSCMD_ARG_TGT_ARCH']; pathlib.Path(os.environ['GITHUB_ENV']).open('a',encoding='utf8').write('MOON_CC=cl.exe\n'+''.join(k+'='+os.environ[k]+'\n' for k in keys));pathlib.Path(os.environ['GITHUB_PATH']).open('a',encoding='utf8').write(''.join(os.path.dirname(shutil.which(cmd))+'\n' for cmd in ('cl.exe','rc.exe')))"
+      - name: Verify local media and prepare physical references
+        shell: bash
+        run: |
+          moon version --all
+          mkdir evidence
+          cp shared/decoder.txt evidence/
+          python -B -X utf8 scripts/holdout_prepare.py shared/media local-input
+      - name: Release suites, 65536 byte pairs and exact seam probe
+        id: safety
+        run: python -I -B -X utf8 bench/integer/safety.py evidence/safety.json --run
+      - name: Four backends and two references on identical planes
+        if: "!cancelled() && steps.safety.outcome != 'skipped'"
+        run: python -I -B -X utf8 bench/integer/kernel.py evidence/kernel --run shared/prepared
+      - name: Matched directory timings and lossless regression controls
+        if: "!cancelled() && steps.safety.outcome != 'skipped'"
+        run: python -I -B -X utf8 bench/integer/cli.py run shared/media local-input evidence/cli
+      - name: Keep all trials, including partial logs of failed experiments
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: integer-${{ matrix.os }}
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 14

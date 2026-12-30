@@ -1,0 +1,19 @@
+# Confirmatory byte-distance experiment
+
+Baseline [78d5828](https://github.com/MKcorl/framegate/commit/78d58289475cc5a4ae2da446fa4d2cf7419cf7de). Keep both release and preview unchanged. This is a new run after the exploratory Windows [mask probe](../paired/sign_probe.py) and a two-clip wiring test. The clips are reused, so independent trials are not independent new subjects.
+
+## Change and controls
+
+Hold the fused algorithm, witness, ties, tile layout and all rule thresholds fixed. Only the two per-pixel Int32 magnitudes in temporal.mbt change. The exact replacement is the previous probe's transform. Each variant gets an isolated module. Never modify the caller's sources. No new dependency in the product.
+
+On each host run abs and mask on Native, JS, Wasm and Wasm-GC plus the previous hand-written typed-array Node and optimized C fused references. Match the C compiler and optimization level to the native release plan. C reuses result buffers. MoonBit allocates results and accepts different shapes. Report implementation comparisons, including discrepancies. The previous split/fused experiment estimates algorithm effects separately.
+
+Use all 17 [CC0 originals](../../examples/holdout.json). A hosted preparation job shares a single set of 160×90 raw planes by digest across the three runners. The additional local Windows run uses its own prior gray cache. Treat different decoder bytes as separate runs. Each host independently decodes the same original files for CLI comparisons. Verify every input byte in all ten implementations before timing. Require exact witness planes, indices and counts, agreement with independent NumPy statistics within 1e-12, and identical reported results between the two versions of each backend.
+
+## Schedule and decisions
+
+- Fixed seed 920933, five complete shuffled blocks of 17 clips × 10 targets. Each fresh process makes one reference call, six warmups and twelve measured calls. Keep every trial. Include twenty small cold invocations per target, interleaved across blocks. Time the inner loop and result construction only. Separately report wall time for fresh startup and the OS process high-water mark (host, transfer, output and buffers included). No CPU affinity or cache flush. Keep the last six samples as a sensitivity check for warmup.
+- Divide median times within clip and block. Take the median of these ratios across blocks, then the median across equally weighted clips. Report clip wins and a percentile interval from 10,000 fixed-seed resamples of 17 clips. This interval does not model new hosts, clip selection, correlations or multiple comparisons. Report negative results and full p50/p95 distributions. Throughput p95 is the faster tail. Larger ratios favor the denominator.
+- Windows local and hosted Windows, Linux and macOS each run the actual two release CLIs. One warmup pair, ten timed pairs with balanced order. Include strict decoding and full scan. Compare 17 output records byte-for-byte on each host, plus 119 deliberate FFV1 controls per variant and independent labels. Keep these counts separate. Time includes directory processing, FFmpeg, serialization and process overhead. Do not use core speed to predict full delivery speed.
+- Require all four backends and both CLIs to pass equality, boundary and regression checks. To recommend replacing abs, require a Native lower interval above 1.03 on **each** hosted platform, no backend with a median ratio below 0.97, and no paired median CLI regression above 3% on any host. Do not promote if results disagree across hosts, the safety checks fail or required evidence is missing. Even a positive result requires a separate release decision.
+- Report the previously noticed 1.5% seam boundary separately. A reproduced baseline error is a defect even if both implementations agree. No tolerance change or rule fix enters the timed comparison.

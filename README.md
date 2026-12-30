@@ -4,6 +4,8 @@
 
 ## Native CLI preview
 
+The [paired field study](bench/paired/README.md) separates implementation comparisons from the effect of loop fusion. It includes 17 additional camera recordings, independent reference measurements, two blinded AI reviews, known temporal edits and all timing rows. See the [reproduction guide](bench/paired/REPRODUCE.md).
+
 This branch keeps the published 0.3.0 library and Node workflow available. Its new [MoonBit CLI](NATIVE.md) runs without Node or Python after compilation. FFmpeg and ffprobe must be on PATH. Use a current MoonBit toolchain with core/async, Python 3.10+ for the build helper and a C compiler (Windows requires an x64 MSVC developer prompt with Windows SDK).
 
 ```sh
@@ -28,6 +30,8 @@ node framegate.mjs --strict-decode --evidence stock-loop-4k "./loop.mp4"
 The first command builds the core, encodes three clips, checks one pass and two expected rejections, then verifies evidence offline. The next commands expect your own local paths. Open report.txt inside the printed output folder for a Chinese summary or results.jsonl for automation. Keep inputs.local.jsonl private. It maps ordinal numbers to absolute paths. Windows users can double-click FrameGate.cmd for the demo or drag files onto it to run the 1080p loop preset.
 
 ## Use the library
+
+The preview source also exports `analyze_gray(raw, width, height)`. It returns the same witness and temporal statistics as the two separate calls in one traversal. It is not part of the published 0.3.0 package. See [differential tests](fused_test.mbt) for tie handling, invalid buffers and supported tile geometry.
 
 Run `moon add MKcorl/framegate@0.3.0`. In moon.pkg import `"MKcorl/framegate" @fg` inside the import block. This black-box test uses the public core without Node or FFmpeg.
 

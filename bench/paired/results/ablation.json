@@ -1,0 +1,2549 @@
+{
+  "count": 17,
+  "frames": 5456,
+  "input_sha256": {
+    "inputs": "fa33a080f07ab68f06d8127e120e7e09ef144f053705959a98cbc03c5bb7407e",
+    "oracle": "47d3ddaccedbaa5c925703219db8769c30776d79506128cf59b2ed6a491683b2",
+    "visual": "0d8cea67fa42b8f8312db4e8e035c00b1c3eb083a9e62c73ad58b2f1b1af79a2",
+    "check": "4095d48217014e9133ba853abfada5e3fbb1b39ce3c018b328c7976d0c13b949"
+  },
+  "exe_sha256": "601b6977c3ef8061ef62c3ca8c62e98b8ced7ea3b216c628adb7af71e4df7bfb",
+  "motion_min": 0.05,
+  "seam_max": 0.015,
+  "interpretation": [
+    "Positive means accepted. Combined requires motion and matching endpoints only.",
+    "physical320 and full320_peak use the same definition. Their agreement is by construction.",
+    "Five samples use floor(k*(count-1)/4) on each locked MAD curve, not the 32x18 CLI mode.",
+    "full160_two requires two qualifying frames. cli160 uses emitted frame errors only.",
+    "Two isolated same-family AI reviews of anonymized nine-frame sheets. Transcribed, not human ratings.",
+    "Visual seam positive means no obvious jump. Disagreement or uncertainty excludes that rule.",
+    "Missing classes have null rates. Gained and lost refer to acceptances, not accuracy."
+  ],
+  "aggregate": {
+    "physical320": {
+      "five320": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 2,
+          "fp": 0,
+          "fp_denominator": 2,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 15,
+          "fn_files": [],
+          "fn_rate": 0.0
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        }
+      },
+      "full320_peak": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 2,
+          "fp": 0,
+          "fp_denominator": 2,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 15,
+          "fn_files": [],
+          "fn_rate": 0.0
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        }
+      },
+      "five160": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 2,
+          "fp": 0,
+          "fp_denominator": 2,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 15,
+          "fn_files": [],
+          "fn_rate": 0.0
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        }
+      },
+      "full160_peak": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 2,
+          "fp": 0,
+          "fp_denominator": 2,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 15,
+          "fn_files": [],
+          "fn_rate": 0.0
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        }
+      },
+      "full160_two": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 2,
+          "fp": 0,
+          "fp_denominator": 2,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 15,
+          "fn_files": [],
+          "fn_rate": 0.0
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        }
+      },
+      "cli160": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 2,
+          "fp": 0,
+          "fp_denominator": 2,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 15,
+          "fn_files": [],
+          "fn_rate": 0.0
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 17,
+          "fp": 0,
+          "fp_denominator": 17,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 0,
+          "fn_denominator": 0,
+          "fn_files": [],
+          "fn_rate": null
+        }
+      }
+    },
+    "visual_consensus": {
+      "five320": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 0,
+          "fp": 0,
+          "fp_denominator": 0,
+          "fp_files": [],
+          "fp_rate": null,
+          "fn": 2,
+          "fn_denominator": 17,
+          "fn_files": [
+            "aurora.webm",
+            "ruru.webm"
+          ],
+          "fn_rate": 0.11764705882352941
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        }
+      },
+      "full320_peak": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 0,
+          "fp": 0,
+          "fp_denominator": 0,
+          "fp_files": [],
+          "fp_rate": null,
+          "fn": 2,
+          "fn_denominator": 17,
+          "fn_files": [
+            "aurora.webm",
+            "ruru.webm"
+          ],
+          "fn_rate": 0.11764705882352941
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        }
+      },
+      "five160": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 0,
+          "fp": 0,
+          "fp_denominator": 0,
+          "fp_files": [],
+          "fp_rate": null,
+          "fn": 2,
+          "fn_denominator": 17,
+          "fn_files": [
+            "aurora.webm",
+            "ruru.webm"
+          ],
+          "fn_rate": 0.11764705882352941
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        }
+      },
+      "full160_peak": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 0,
+          "fp": 0,
+          "fp_denominator": 0,
+          "fp_files": [],
+          "fp_rate": null,
+          "fn": 2,
+          "fn_denominator": 17,
+          "fn_files": [
+            "aurora.webm",
+            "ruru.webm"
+          ],
+          "fn_rate": 0.11764705882352941
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        }
+      },
+      "full160_two": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 0,
+          "fp": 0,
+          "fp_denominator": 0,
+          "fp_files": [],
+          "fp_rate": null,
+          "fn": 2,
+          "fn_denominator": 17,
+          "fn_files": [
+            "aurora.webm",
+            "ruru.webm"
+          ],
+          "fn_rate": 0.11764705882352941
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        }
+      },
+      "cli160": {
+        "motion": {
+          "n": 17,
+          "excluded": [],
+          "tp": 15,
+          "tn": 0,
+          "fp": 0,
+          "fp_denominator": 0,
+          "fp_files": [],
+          "fp_rate": null,
+          "fn": 2,
+          "fn_denominator": 17,
+          "fn_files": [
+            "aurora.webm",
+            "ruru.webm"
+          ],
+          "fn_rate": 0.11764705882352941
+        },
+        "seam": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        },
+        "combined": {
+          "n": 17,
+          "excluded": [],
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fp_denominator": 15,
+          "fp_files": [],
+          "fp_rate": 0.0,
+          "fn": 2,
+          "fn_denominator": 2,
+          "fn_files": [
+            "water.webm",
+            "waves.webm"
+          ],
+          "fn_rate": 1.0
+        }
+      }
+    }
+  },
+  "transitions": {
+    "five320_to_full320_peak": {
+      "motion": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "seam": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "combined": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      }
+    },
+    "five160_to_full160_peak": {
+      "motion": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "seam": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "combined": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      }
+    },
+    "five160_to_five320": {
+      "motion": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "seam": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "combined": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      }
+    },
+    "full160_peak_to_full320_peak": {
+      "motion": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "seam": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "combined": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      }
+    },
+    "full160_peak_to_full160_two": {
+      "motion": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "seam": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "combined": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      }
+    },
+    "full160_two_to_cli160": {
+      "motion": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "seam": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      },
+      "combined": {
+        "n": 17,
+        "gained": [],
+        "lost": []
+      }
+    }
+  },
+  "visual_no_jump": [
+    {
+      "id": "v13",
+      "file": "water.webm",
+      "physical_seam": 0.058097290305010894,
+      "cli_seam": 0.046438180827886706,
+      "cli_accepts_seam": false
+    },
+    {
+      "id": "v17",
+      "file": "waves.webm",
+      "physical_seam": 0.06234701797385621,
+      "cli_seam": 0.05644553376906318,
+      "cli_accepts_seam": false
+    }
+  ],
+  "isolated160": [],
+  "five_sample_peak_loss": {
+    "reference320": {
+      "n": 17,
+      "understated": 15,
+      "mean": 0.03587385861207228,
+      "maximum": 0.43726096132897607,
+      "worst_files": [
+        "falls.webm"
+      ]
+    },
+    "control160": {
+      "n": 17,
+      "understated": 15,
+      "mean": 0.03608805907984109,
+      "maximum": 0.43810157952069717,
+      "worst_files": [
+        "falls.webm"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "v01",
+      "file": "fire.webm",
+      "sha256": "7d15559f6eac1d0b2cf5dce7ad1436dcad4a033be42fb9d5b4442f8e31e4ceb3",
+      "frames": 206,
+      "five_indices": [
+        0,
+        51,
+        102,
+        153,
+        205
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.07972269880174292,
+          "peak": 0.08190148420479303,
+          "second_delta": 0.08138827614379085,
+          "seam": 0.0741348720043573,
+          "qualifying_frames": 114
+        },
+        "control160": {
+          "five_peak": 0.07809395424836602,
+          "peak": 0.08028159041394335,
+          "second_delta": 0.07977205882352942,
+          "seam": 0.07243355119825708,
+          "qualifying_frames": 103
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v01",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "Flames flicker and the mantel and grate sit visibly lower in the last frame."
+        },
+        "b": {
+          "id": "v01",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The flames flicker and the central iron ornament sits visibly lower at the end."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 206,
+        "motion_delta": 0.08028159041394335,
+        "second_delta": 0.07977205882352942,
+        "seam_delta": 0.07243355119825709,
+        "errors": [
+          "frame.seam",
+          "video.fps",
+          "video.height"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v02",
+      "file": "reservoir.webm",
+      "sha256": "666ec608f11ab67b709b67c1adebe330eab2e00f7eabc09d975e995cfac39ca5",
+      "frames": 301,
+      "five_indices": [
+        0,
+        75,
+        150,
+        225,
+        300
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.2630253267973856,
+          "peak": 0.2653889569716776,
+          "second_delta": 0.2650298202614379,
+          "seam": 0.18896956699346404,
+          "qualifying_frames": 296
+        },
+        "control160": {
+          "five_peak": 0.26210811546840956,
+          "peak": 0.26448883442265797,
+          "second_delta": 0.26413916122004355,
+          "seam": 0.18803349673202616,
+          "qualifying_frames": 295
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v02",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The view swings from the spillway gates to the downstream channel."
+        },
+        "b": {
+          "id": "v02",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The view swings from the dam gates to the downstream channel."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 301,
+        "motion_delta": 0.26448883442265797,
+        "second_delta": 0.26413916122004355,
+        "seam_delta": 0.18803349673202613,
+        "errors": [
+          "format.duration",
+          "frame.seam",
+          "video.duration",
+          "video.fps",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v03",
+      "file": "tilia.webm",
+      "sha256": "6d0e9c183a27d9018676290fee374bdd10dd555e7d302536fd07a390fcaa51b7",
+      "frames": 109,
+      "five_indices": [
+        0,
+        27,
+        54,
+        81,
+        108
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.12888528050108933,
+          "peak": 0.14264324618736385,
+          "second_delta": 0.13921854575163398,
+          "seam": 0.12888528050108933,
+          "qualifying_frames": 100
+        },
+        "control160": {
+          "five_peak": 0.12891557734204792,
+          "peak": 0.14281617647058822,
+          "second_delta": 0.13942510893246188,
+          "seam": 0.12891557734204792,
+          "qualifying_frames": 100
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v03",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "Bright strands cross the orange disc, which ends with dark patches and a bright lower-left edge."
+        },
+        "b": {
+          "id": "v03",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "Bright branching lines appear and vanish, leaving dark patches across the initially pale orange disc."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 109,
+        "motion_delta": 0.14281617647058825,
+        "second_delta": 0.13942510893246188,
+        "seam_delta": 0.12891557734204792,
+        "errors": [
+          "audio.required",
+          "format.duration",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.fps",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v04",
+      "file": "flood.webm",
+      "sha256": "728727fbfe7200a2e6f76cfe42ea14b275da9b1e1737e8b72851560284a9a657",
+      "frames": 297,
+      "five_indices": [
+        0,
+        74,
+        148,
+        222,
+        296
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.07553513071895425,
+          "peak": 0.07578615196078431,
+          "second_delta": 0.0757370642701525,
+          "seam": 0.07553513071895425,
+          "qualifying_frames": 135
+        },
+        "control160": {
+          "five_peak": 0.07473257080610021,
+          "peak": 0.07497739651416122,
+          "second_delta": 0.0749281045751634,
+          "seam": 0.07473257080610021,
+          "qualifying_frames": 134
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v04",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The bridge moves out of view and riverside buildings enter on the left."
+        },
+        "b": {
+          "id": "v04",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The bridge slides out of view and buildings enter at the lower left."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 297,
+        "motion_delta": 0.07497739651416122,
+        "second_delta": 0.0749281045751634,
+        "seam_delta": 0.07473257080610023,
+        "errors": [
+          "format.duration",
+          "frame.seam",
+          "video.duration",
+          "video.fps",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v05",
+      "file": "aurora.webm",
+      "sha256": "86c7826e378535722cf2a15d0433a87fcfca2213263f8bfd9f8cf434b9e0e5ec",
+      "frames": 15,
+      "five_indices": [
+        0,
+        3,
+        7,
+        10,
+        14
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.03110695806100218,
+          "peak": 0.03110695806100218,
+          "second_delta": 0.03010307734204793,
+          "seam": 0.03110695806100218,
+          "qualifying_frames": 0
+        },
+        "control160": {
+          "five_peak": 0.030975490196078433,
+          "peak": 0.030975490196078433,
+          "second_delta": 0.030030228758169936,
+          "seam": 0.030975490196078433,
+          "qualifying_frames": 0
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v05",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The red sky brightens and the vivid green band fades above the same horizon."
+        },
+        "b": {
+          "id": "v05",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The upper sky turns much redder as the bright green band fades."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": false,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.motion",
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 15,
+        "motion_delta": 0.03097549019607843,
+        "second_delta": 0.030030228758169932,
+        "seam_delta": 0.03097549019607843,
+        "errors": [
+          "audio.required",
+          "format.duration",
+          "frame.motion",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.fps",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v06",
+      "file": "display.webm",
+      "sha256": "507377a007db680c94680faf01db2432d0412216b4922499e11b37b65b9c0bca",
+      "frames": 300,
+      "five_indices": [
+        0,
+        74,
+        149,
+        224,
+        299
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.13289699074074074,
+          "peak": 0.1405947031590414,
+          "second_delta": 0.1397575571895425,
+          "seam": 0.11906338507625272,
+          "qualifying_frames": 278
+        },
+        "control160": {
+          "five_peak": 0.12484095860566449,
+          "peak": 0.13224564270152506,
+          "second_delta": 0.13139297385620916,
+          "seam": 0.11001797385620915,
+          "qualifying_frames": 265
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v06",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The departure rows change and the board sits lower in the last frame."
+        },
+        "b": {
+          "id": "v06",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The departure rows change and the entire sign shifts downward."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 300,
+        "motion_delta": 0.13224564270152506,
+        "second_delta": 0.13139297385620916,
+        "seam_delta": 0.11001797385620915,
+        "errors": [
+          "audio.required",
+          "format.duration",
+          "format.size",
+          "frame.seam",
+          "video.duration",
+          "video.fps"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v07",
+      "file": "falls.webm",
+      "sha256": "c6a21a3a7619ca7fbcbc1b4d012d7098d18f599f0200f735d31cae15a4772dd1",
+      "frames": 192,
+      "five_indices": [
+        0,
+        47,
+        95,
+        143,
+        191
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.22415243736383442,
+          "peak": 0.6614133986928105,
+          "second_delta": 0.6601725217864923,
+          "seam": 0.22415243736383442,
+          "qualifying_frames": 53
+        },
+        "control160": {
+          "five_peak": 0.22428485838779957,
+          "peak": 0.6623864379084967,
+          "second_delta": 0.6598393246187364,
+          "seam": 0.22428485838779957,
+          "qualifying_frames": 51
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v07",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "Spray shifts around a rainbow before an orange blur obscures the entire view."
+        },
+        "b": {
+          "id": "v07",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "A reddish blur covers the waterfall and rainbow in the last frame."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 192,
+        "motion_delta": 0.6623864379084968,
+        "second_delta": 0.6598393246187364,
+        "seam_delta": 0.22428485838779955,
+        "errors": [
+          "format.size",
+          "frame.seam",
+          "video.codec",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v08",
+      "file": "clouds.webm",
+      "sha256": "b9fb9f05b919a6f45248fdfd463bde2421fbd1c33d31560a8c3d124d232298f2",
+      "frames": 373,
+      "five_indices": [
+        0,
+        93,
+        186,
+        279,
+        372
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.0817295751633987,
+          "peak": 0.08287384259259259,
+          "second_delta": 0.08264440359477124,
+          "seam": 0.07075483387799564,
+          "qualifying_frames": 262
+        },
+        "control160": {
+          "five_peak": 0.07834640522875817,
+          "peak": 0.07950462962962963,
+          "second_delta": 0.07941584967320262,
+          "seam": 0.06758387799564271,
+          "qualifying_frames": 254
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v08",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The wing shifts upward and the large foreground cloud clusters give way to finer texture."
+        },
+        "b": {
+          "id": "v08",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The large cloud billows below the wing give way to a much finer cloud texture."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 373,
+        "motion_delta": 0.07950462962962962,
+        "second_delta": 0.07941584967320262,
+        "seam_delta": 0.0675838779956427,
+        "errors": [
+          "audio.required",
+          "format.duration",
+          "format.size",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v09",
+      "file": "rain.webm",
+      "sha256": "afd137e666c3fe03268b9edaf29d4b983942b8f834b7dde333037c22580f6aee",
+      "frames": 465,
+      "five_indices": [
+        0,
+        116,
+        232,
+        348,
+        464
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.2303366693899782,
+          "peak": 0.29423080065359475,
+          "second_delta": 0.29339773965141613,
+          "seam": 0.2303366693899782,
+          "qualifying_frames": 399
+        },
+        "control160": {
+          "five_peak": 0.22918164488017428,
+          "peak": 0.29324754901960787,
+          "second_delta": 0.2923989651416122,
+          "seam": 0.22918164488017428,
+          "qualifying_frames": 396
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v09",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The view pans from a lit street and parked cars to a close-up of a car wheel."
+        },
+        "b": {
+          "id": "v09",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The view moves from a streetlamp and parked cars to a close view of a wheel."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 465,
+        "motion_delta": 0.29324754901960787,
+        "second_delta": 0.29239896514161223,
+        "seam_delta": 0.22918164488017428,
+        "errors": [
+          "format.duration",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.fps",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v10",
+      "file": "petunia.webm",
+      "sha256": "73bb998df175a68ff4edffab07082bbb3d073d88ed66942fe6d31d6783ec0786",
+      "frames": 390,
+      "five_indices": [
+        0,
+        97,
+        194,
+        291,
+        389
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.16639671840958606,
+          "peak": 0.174739651416122,
+          "second_delta": 0.17469846132897604,
+          "seam": 0.1395927968409586,
+          "qualifying_frames": 388
+        },
+        "control160": {
+          "five_peak": 0.16549428104575165,
+          "peak": 0.17369117647058824,
+          "second_delta": 0.17365114379084967,
+          "seam": 0.13863997821350763,
+          "qualifying_frames": 388
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v10",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The flowers shift and shrink, bringing much more of the lower bloom into view."
+        },
+        "b": {
+          "id": "v10",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "Both flowers shift and the lower bloom is much less cropped at the end."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 390,
+        "motion_delta": 0.17369117647058824,
+        "second_delta": 0.17365114379084967,
+        "seam_delta": 0.13863997821350763,
+        "errors": [
+          "format.duration",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v11",
+      "file": "beach.webm",
+      "sha256": "be800557d217bc8ae1dd5825bb987f0c224d7d8ee9376c006d70d55ca297ebae",
+      "frames": 365,
+      "five_indices": [
+        0,
+        91,
+        182,
+        273,
+        364
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.19199087690631808,
+          "peak": 0.2141548202614379,
+          "second_delta": 0.2131259531590414,
+          "seam": 0.13365706699346405,
+          "qualifying_frames": 341
+        },
+        "control160": {
+          "five_peak": 0.18946650326797385,
+          "peak": 0.21209667755991285,
+          "second_delta": 0.21099400871459695,
+          "seam": 0.13125408496732027,
+          "qualifying_frames": 338
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v11",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The camera sweeps past rocks and sea from a paved turnaround to a sandy path."
+        },
+        "b": {
+          "id": "v11",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The view pans from a paved bend past rocks to a sandy path."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 365,
+        "motion_delta": 0.21209667755991285,
+        "second_delta": 0.21099400871459698,
+        "seam_delta": 0.13125408496732024,
+        "errors": [
+          "format.duration",
+          "format.size",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.fps",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v12",
+      "file": "snow.webm",
+      "sha256": "5aa150edbcebd119ad8750446eb827d1bbf5cc572ce1e36284e83615b10706fd",
+      "frames": 600,
+      "five_indices": [
+        0,
+        149,
+        299,
+        449,
+        599
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.1858609068627451,
+          "peak": 0.20025034041394335,
+          "second_delta": 0.19993974673202614,
+          "seam": 0.1858609068627451,
+          "qualifying_frames": 532
+        },
+        "control160": {
+          "five_peak": 0.18482952069716777,
+          "peak": 0.19933932461873638,
+          "second_delta": 0.19882107843137256,
+          "seam": 0.18482952069716777,
+          "qualifying_frames": 521
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v12",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The view sweeps over snow and returns with the house and evergreen much farther right."
+        },
+        "b": {
+          "id": "v12",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The camera sweeps across a snowy field and the house returns much farther right."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 600,
+        "motion_delta": 0.19933932461873638,
+        "second_delta": 0.19882107843137256,
+        "seam_delta": 0.18482952069716777,
+        "errors": [
+          "format.duration",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.pix_fmt"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v13",
+      "file": "water.webm",
+      "sha256": "fe4cc8943c62f7750c3e2634267ca29e8485ed5c1a9daef8cb4f46f186d9e383",
+      "frames": 103,
+      "five_indices": [
+        0,
+        25,
+        51,
+        76,
+        102
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.06656141067538127,
+          "peak": 0.07617007080610022,
+          "second_delta": 0.07497807734204794,
+          "seam": 0.058097290305010894,
+          "qualifying_frames": 97
+        },
+        "control160": {
+          "five_peak": 0.05743218954248366,
+          "peak": 0.06858115468409585,
+          "second_delta": 0.06769389978213508,
+          "seam": 0.04643818082788671,
+          "qualifying_frames": 46
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v13",
+          "motion": "yes",
+          "jump": "no",
+          "note": "Ripples and glints move while the mossy rocks and overhanging branch stay aligned."
+        },
+        "b": {
+          "id": "v13",
+          "motion": "yes",
+          "jump": "no",
+          "note": "Ripples move around the mossy rocks while the rocks and branches stay aligned."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": true,
+          "combined": true
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 103,
+        "motion_delta": 0.06858115468409587,
+        "second_delta": 0.06769389978213508,
+        "seam_delta": 0.046438180827886706,
+        "errors": [
+          "format.duration",
+          "frame.seam",
+          "video.duration",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v14",
+      "file": "motorsport.webm",
+      "sha256": "13a01d51b948ec387364d1e5187877a92b41a39672bcf46cfcacde6fb5d11905",
+      "frames": 591,
+      "five_indices": [
+        0,
+        147,
+        295,
+        442,
+        590
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.13070343137254903,
+          "peak": 0.14995254629629629,
+          "second_delta": 0.14991196895424835,
+          "seam": 0.1028348311546841,
+          "qualifying_frames": 585
+        },
+        "control160": {
+          "five_peak": 0.1278442265795207,
+          "peak": 0.14724945533769063,
+          "second_delta": 0.14715631808278867,
+          "seam": 0.09965495642701525,
+          "qualifying_frames": 585
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v14",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "Motorcycles cross the dirt field and different people occupy the foreground at the end."
+        },
+        "b": {
+          "id": "v14",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "Motorcycles cross the field and a man in red fills the foreground at the end."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 591,
+        "motion_delta": 0.14724945533769065,
+        "second_delta": 0.14715631808278867,
+        "seam_delta": 0.09965495642701526,
+        "errors": [
+          "format.duration",
+          "format.size",
+          "frame.seam",
+          "video.duration",
+          "video.fps",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v15",
+      "file": "ruru.webm",
+      "sha256": "f634cf87009c7abb8f7635e1c749db68eec3116197f55c07ed9ecb92c65651ae",
+      "frames": 281,
+      "five_indices": [
+        0,
+        70,
+        140,
+        210,
+        280
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.03597943899782135,
+          "peak": 0.03597943899782135,
+          "second_delta": 0.03574394063180828,
+          "seam": 0.03597943899782135,
+          "qualifying_frames": 0
+        },
+        "control160": {
+          "five_peak": 0.03497521786492375,
+          "peak": 0.03497521786492375,
+          "second_delta": 0.03475789760348584,
+          "seam": 0.03497521786492375,
+          "qualifying_frames": 0
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v15",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The bright window corner drifts left and a projecting fitting enters at the right edge."
+        },
+        "b": {
+          "id": "v15",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The bright window corner shifts left and part of the fitting enters at the right edge."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": false,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": false,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.motion",
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 281,
+        "motion_delta": 0.03497521786492375,
+        "second_delta": 0.03475789760348584,
+        "seam_delta": 0.03497521786492375,
+        "errors": [
+          "format.duration",
+          "frame.motion",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.fps",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v16",
+      "file": "tortoise.webm",
+      "sha256": "934124ded0a71670eab0dc380b272989ccb596a9b3b9c956496cc9778df04b45",
+      "frames": 754,
+      "five_indices": [
+        0,
+        188,
+        376,
+        564,
+        753
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.16715291394335513,
+          "peak": 0.17350313180827887,
+          "second_delta": 0.17320846949891067,
+          "seam": 0.16230671296296295,
+          "qualifying_frames": 752
+        },
+        "control160": {
+          "five_peak": 0.15067374727668845,
+          "peak": 0.15745479302832244,
+          "second_delta": 0.15684831154684095,
+          "seam": 0.14293600217864924,
+          "qualifying_frames": 751
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v16",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The tortoise moves its legs and the wider final view shows a much smaller shell and more grass."
+        },
+        "b": {
+          "id": "v16",
+          "motion": "yes",
+          "jump": "yes",
+          "note": "The tortoise moves and its shell occupies much less of the final frame."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 754,
+        "motion_delta": 0.15745479302832244,
+        "second_delta": 0.15684831154684095,
+        "seam_delta": 0.14293600217864924,
+        "errors": [
+          "format.duration",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    },
+    {
+      "id": "v17",
+      "file": "waves.webm",
+      "sha256": "7ed0f86ec986a21cd96fa56acbc401ca8a39aca1f9ed1af6e9408a4514549b6e",
+      "frames": 114,
+      "five_indices": [
+        0,
+        28,
+        56,
+        84,
+        113
+      ],
+      "scores": {
+        "reference320": {
+          "five_peak": 0.06234701797385621,
+          "peak": 0.06354983660130718,
+          "second_delta": 0.06325925925925927,
+          "seam": 0.06234701797385621,
+          "qualifying_frames": 60
+        },
+        "control160": {
+          "five_peak": 0.05644553376906318,
+          "peak": 0.057826252723311544,
+          "second_delta": 0.0574708605664488,
+          "seam": 0.05644553376906318,
+          "qualifying_frames": 13
+        }
+      },
+      "votes": {
+        "a": {
+          "id": "v17",
+          "motion": "yes",
+          "jump": "no",
+          "note": "Shore waves advance and recede while the mountain skyline and horizon remain nearly aligned."
+        },
+        "b": {
+          "id": "v17",
+          "motion": "yes",
+          "jump": "no",
+          "note": "Small waves reach and recede from shore while the mountain skyline stays aligned."
+        }
+      },
+      "labels": {
+        "physical320": {
+          "combined": false,
+          "motion": true,
+          "seam": false
+        },
+        "visual_consensus": {
+          "motion": true,
+          "seam": true,
+          "combined": true
+        }
+      },
+      "predictions": {
+        "five320": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full320_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "five160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_peak": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "full160_two": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        },
+        "cli160": {
+          "motion": true,
+          "seam": false,
+          "combined": false
+        }
+      },
+      "cli_frame_errors": [
+        "frame.seam"
+      ],
+      "cli_actual": {
+        "frame_count": 114,
+        "motion_delta": 0.057826252723311544,
+        "second_delta": 0.0574708605664488,
+        "seam_delta": 0.05644553376906318,
+        "errors": [
+          "audio.required",
+          "format.duration",
+          "format.size",
+          "frame.seam",
+          "video.codec",
+          "video.duration",
+          "video.height",
+          "video.width"
+        ],
+        "passed": false
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # FrameGate 原生命令行
 
+[新增实拍验证和消融实验](bench/paired/README.md)分别记录了算法耗时、整批耗时和判定偏差。预览分支在全帧扫描时用 MoonBit 的 `analyze_gray` 同时提取证据和时序统计，沿用原来的阈值。首尾差超限时请实际连播复核，尤其是流水、浪花等持续变化的纹理。
+
 [跨平台实拍批次与符号链接验证](FIELD.md) 使用四段可溯源的 CC0 实拍原片，和五条从原片制作的 1080p 交付对照。Windows 验证必须创建真实文件、目录符号链接。
 
 `feature/native-cli` 是独立候选分支。原有 [Node 版](CREATORS.md) 和 Mooncakes 上的 0.3.0 仍可使用。

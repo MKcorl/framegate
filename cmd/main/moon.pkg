@@ -1,5 +1,6 @@
 import {
   "MKcorl/framegate" @lib,
+  "moonbitlang/core/json",
 }
 
 pkgtype(kind: "executable")

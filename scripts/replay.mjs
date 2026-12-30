@@ -16,9 +16,12 @@ try{
     previous=record.index;
     const hash=createHash('sha256').update(JSON.stringify(record)).digest('hex');
     if(hash!==digest) throw new Error('Evidence checksum mismatch');
-    const r=spawnSync(process.execPath,[cli],{input:JSON.stringify(record.data),encoding:'utf8',timeout:30000,maxBuffer:16*1024*1024});
+    // Send the unmodified JSON to MoonBit so duplicate keys remain detectable.
+    const r=spawnSync(process.execPath,[cli,'--replay-report'],{input:line,encoding:'utf8',timeout:30000,maxBuffer:16*1024*1024});
     if(r.error||r.status!==0) throw new Error('Core replay failed');
-    if(!isDeepStrictEqual(JSON.parse(r.stdout),record.report)) throw new Error('Recorded decision differs from replay');
+    const report=JSON.parse(r.stdout);
+    if(report===null) throw new Error('Invalid evidence or duplicate key');
+    if(!isDeepStrictEqual(report,record.report)) throw new Error('Recorded decision differs from replay');
     console.log(JSON.stringify({index:record.index,verified:true,passed:record.report.passed}));
     count++;
   }

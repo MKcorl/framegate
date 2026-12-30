@@ -6,6 +6,7 @@ Run from the repository root after the [native build](NATIVE.md). Use Python 3.1
 moon build --target js
 python -B -X utf8 scripts/real_contract_test.py
 python -B -X utf8 scripts/real_batch.py dist/framegate dist/field-results --cache dist/cc0 --fetch
+node scripts/replay-contract.mjs dist/framegate dist/field-results/originals
 python -B -X utf8 scripts/native-links.py dist/framegate
 ```
 
@@ -25,6 +26,8 @@ All four camera clips are [CC0 1.0](https://creativecommons.org/publicdomain/zer
 The originals are decoded untouched. The second directory uses the built-in `kv-loop-1080p` contract. [The encoder](scripts/real_media.py) makes five **derivatives**, not five new sources. Two mirrored timelines should pass. Holding one fish frame should miss the motion floor. A cut in the leaves clip should miss the seam limit. A five-second picture with ten seconds of silent audio must fail both video duration and the no-audio rule even though its container is ten seconds long.
 
 ## What a pass means
+
+Both [replay readers](scripts/replay-contract.mjs) are exercised on records from both writers. For each pairing, the original, whitespace and a valid false flag must pass. Duplicate keys (including an escaped nested key) and missing, numeric, text or null `strictDecode` must fail with exit 2 and no verified row. The malformed flags have matching checksums, isolating the schema check. A v1 digest is not a signature.
 
 - [The batch runner](scripts/real_batch.py) invokes the native directory entry with strict decode, full scan, reports, a private input map and v1 evidence. It compares index and ordering, stdout and report, every error code, full JSONL decisions and the JS collector. Both batches intentionally exit 2. A collector failure is a test failure.
 - [The independent Python reference](scripts/real_reference.py) uses a separate ffprobe query and integer arithmetic over all decoded gray frames. It checks the video span, retained pixel arrays, earliest interior peak, second-largest change, hold runs, activity, p90, local peak and seam. The reference shares FFmpeg decoding and scaling. Its arithmetic is independent of the MoonBit core. Floating measurements use absolute tolerance 1e-12 on each host.

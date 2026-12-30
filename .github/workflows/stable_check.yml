@@ -116,6 +116,7 @@ jobs:
           exe=dist/framegate
           if [ "$RUNNER_OS" = "Windows" ]; then exe=dist/framegate.exe; fi
           python -B -X utf8 scripts/real_batch.py "$exe" "$RUNNER_TEMP/field-results" --cache "$RUNNER_TEMP/cc0" --fetch
+          node scripts/replay-contract.mjs "$exe" "$RUNNER_TEMP/field-results/originals"
       - name: Archive public results and cross-replay evidence
         uses: actions/upload-artifact@v7
         with:

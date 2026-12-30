@@ -16,6 +16,8 @@ pub fn scan_gray(Bytes, Int32) -> MotionWitness?
 
 pub fn stock_profile() -> Profile
 
+pub fn summarize_jsonl(String) -> BatchSummary?
+
 pub fn temporal_stats(Bytes, Int32, Int32) -> TemporalStats?
 
 pub fn vertical_profile() -> Profile
@@ -23,6 +25,15 @@ pub fn vertical_profile() -> Profile
 // Errors
 
 // Types and methods
+#derive(@json.ToJson)
+pub(all) struct BatchSummary {
+  total : Int32
+  passed : Int32
+  rejected : Int32
+  unavailable : Int32
+  text : String
+}
+
 #derive(@json.ToJson)
 pub(all) struct Finding {
   code : String

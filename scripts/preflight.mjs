@@ -6,14 +6,23 @@ import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const usage='Usage: node scripts/preflight.mjs [--jsonl] [--strict-decode] [--scan-motion] [--evidence output.jsonl] <kv-loop-1080p|vertical-ad-1080p|stock-loop-4k|profile.json> <video> [more videos...]';
 const args=process.argv.slice(2);
-let jsonl=false, strictDecode=false, scanMotion=false, evidencePath;
+let jsonl=false, strictDecode=false, scanMotion=false, inputList=false, evidencePath;
 while(args[0]?.startsWith('--')){
   const flag=args.shift();
   if(flag==='--jsonl' && !jsonl) jsonl=true;
+  else if(flag==='--inputs-stdin' && !inputList) inputList=true;
   else if(flag==='--scan-motion' && !scanMotion) scanMotion=true;
   else if(flag==='--strict-decode' && !strictDecode) strictDecode=true;
   else if(flag==='--evidence' && evidencePath===undefined && args[0] && !args[0].startsWith('--')) evidencePath=args.shift();
   else {console.error(usage);process.exit(1)}
+}
+if(inputList){
+  try{
+    const input=JSON.parse(readFileSync(0,'utf8'));
+    if(args.length!==1 || !Array.isArray(input) || !input.length ||
+       !input.every(f=>typeof f==='string'&&f.length>0)) throw Error(usage);
+    for(const file of input) args.push(file);
+  }catch{console.error(usage);process.exit(1)}
 }
 if(args.length < 2){console.error(usage);process.exit(1)}
 const [spec,...files]=args;

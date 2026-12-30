@@ -20,6 +20,8 @@ jobs:
       - run: moon check --target js --deny-warn
       - run: moon fmt --check
       - run: moon test --target js
+      - run: moon test . --target wasm
+      - run: moon test . --target wasm-gc
       - run: moon build --target js
       - name: CLI and profile error contracts
         run: node scripts/batch-test.mjs
@@ -41,10 +43,18 @@ jobs:
       - name: Cover-art versus playback tracks (Ubuntu)
         if: runner.os == 'Linux'
         run: node scripts/cover-test.mjs
-      - name: Local-only input and encoded audio checks (Ubuntu)
+      - name: Local-only input, audio and temporal checks (Ubuntu)
         if: runner.os == 'Linux'
         run: |
           node scripts/local-input-test.mjs
           node scripts/audio-test.mjs
           node scripts/duration-test.mjs
           node scripts/scan-test.mjs
+      - name: Install FFmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: Install FFmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+      - name: Creator workflow with local fixtures and evidence replay
+        run: node framegate.mjs --demo

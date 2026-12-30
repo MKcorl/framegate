@@ -1,0 +1,10 @@
+# Keep benchmark source checksums stable across checkouts.
+*.mbt text eol=lf
+moon.mod text eol=lf
+moon.pkg text eol=lf
+bench/* text eol=lf
+bench/reference.mjs -text
+bench/runner.mbt.in -text
+bench/moon.pkg.in -text
+bench/run.py -text
+*.cmd text eol=crlf

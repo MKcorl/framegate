@@ -12,7 +12,12 @@ extern "js" fn read_bytes() -> Bytes =
 
 ///|
 fn main {
-  if mode() == "--scan-gray" {
+  if mode() == "--summary" {
+    match @lib.summarize_jsonl(read_stdin()) {
+      Some(summary) => println(Json(summary).stringify())
+      None => println("null")
+    }
+  } else if mode() == "--scan-gray" {
     let raw = read_bytes()
     match (@lib.scan_gray(raw, 160 * 90), @lib.temporal_stats(raw, 160, 90)) {
       (Some(witness), Some(stats)) => {

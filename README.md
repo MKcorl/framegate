@@ -1,10 +1,46 @@
 # FrameGate
 
+[中文使用指南](CREATORS.md) · [Validation and limits](VALIDATION.md) · [Backend benchmarks](bench/README.md) · [Mooncakes](https://mooncakes.io/docs/MKcorl/framegate)
+
+## Quick start for creators
+
+Use Node.js 22.3+, FFmpeg with libx264, FFprobe, and the MoonBit toolchain (moonc 1.0.0-rc3 or later). Run from the repository root. No npm install or cloud account is required.
+
+```sh
+node framegate.mjs --demo
+node framegate.mjs kv-loop-1080p "./exports"
+node framegate.mjs --strict-decode --evidence stock-loop-4k "./loop.mp4"
+```
+
+The first command builds the core, encodes three clips, checks one pass and two expected rejections, then verifies evidence offline. The next commands expect your own local paths. Open report.txt inside the printed output folder for a Chinese summary or results.jsonl for automation. Keep inputs.local.jsonl private. It maps ordinal numbers to absolute paths. Windows users can double-click FrameGate.cmd for the demo or drag files onto it to run the 1080p loop preset.
+
+## Use the library
+
+Run `moon add MKcorl/framegate@0.3.0`. In moon.pkg import `"MKcorl/framegate" @fg` inside the import block. This black-box test uses the public core without Node or FFmpeg.
+
+```moonbit nocheck
+///|
+test "motion witness" {
+  let samples = @fg.scan_gray(b"ABA", 1).unwrap()
+  assert_eq(samples.count, 3)
+  assert_eq(samples.interior_index, 1)
+  assert_eq(samples.frames, [[65], [66], [65]])
+}
+```
+
+Use `audit(probe, frames, profile)` for typed contracts or `audit_json(text)` for a bounded JSON request. Copy a preset with record update syntax to customize it. `scan_gray` selects the first, highest-change interior and last frames. `temporal_stats` measures adjacent activity and regional contrast. `summarize_jsonl` counts passed, rejected and unavailable inputs separately. See [the exported interface](pkg.generated.mbti) and [black-box cases](framegate_test.mbt).
+
+The library runs on JS, Wasm and Wasm-GC. The Node collector uses the JS target. Native benchmark measurements apply to the scanner alone. To create a local JS runtime ZIP from source, set MOON_HOME to the toolchain root containing lib/core, then run `python scripts/portable.py FrameGate.zip` with a fresh filename.
+
+## Scope
+
+The creator entry point uses a 160×90 all-frame scan for motion profiles. It supports up to 1,165 decoded frames per file (16 MiB). The low-level preflight script defaults to five 32×18 samples and accepts `--scan-motion` to opt in. Full scanning rejects decoder errors on the selected picture. Use `--strict-decode` for additional audio/video integrity checks. Explicit declared and decoded frame counts are compared when collected, with verified discard-only pre-roll excluded. Missing counts limit truncation detection. Only the three retained frames enter the scan decision replay, which cannot recheck the full timeline.
+
 A local, deterministic preflight gate for short commercial videos and motion key visuals, with a MoonBit-native policy engine. It answers **whether an exported file meets a delivery contract**, not merely whether a container can be opened.
 
 ## Why
 
-Video exports can have correct nominal dimensions yet use the wrong frame rate, audio or pixel format. A ten-second MP4 may be almost static or may visibly jump when it loops. FrameGate combines a bounded FFprobe measurement with five decoded frame samples and records machine-readable findings. Nothing is uploaded. The collector restricts inputs to local regular files and common self-contained containers (MP4/MOV, Matroska/WebM, AVI, MPEG/TS, FLV); playlists and concatenation scripts are rejected.
+Video exports can have correct nominal dimensions yet use the wrong frame rate, audio or pixel format. A ten-second MP4 may be almost static or may visibly jump when it loops. FrameGate combines a bounded FFprobe measurement with decoded frame measurements and records machine-readable findings. Nothing is uploaded. The collector restricts inputs to local regular files and common self-contained containers (MP4/MOV, Matroska/WebM, AVI, MPEG/TS, FLV); playlists and concatenation scripts are rejected.
 
 - **Motion KV**: 1080p, 30 fps, 10 seconds, silent, measurable motion and a low first/last-frame difference.
 - **Vertical advertisement**: 1080 × 1920, 30 fps, 15–60 seconds, audio required (known codec, channel count and sample rate), H.264/yuv420p.
@@ -13,7 +49,7 @@ Video exports can have correct nominal dimensions yet use the wrong frame rate, 
 
 ## Install / Run
 
-Requires the official MoonBit toolchain (tested with moon 0.1.20261218, moonc 1.0.0-rc3), Node.js >=22 (uses process.getBuiltinModule), FFmpeg and FFprobe in PATH.
+Requires the official MoonBit toolchain (tested with moon 0.1.20261218, moonc 1.0.0-rc3), Node.js >=22.3 (uses process.getBuiltinModule), FFmpeg and FFprobe in PATH.
 
 ```sh
 moon check --target js --deny-warn
@@ -26,6 +62,7 @@ node scripts/batch-test.mjs
 node scripts/local-input-test.mjs
 node scripts/audio-test.mjs
 node scripts/duration-test.mjs
+node scripts/scan-test.mjs
 node scripts/metadata-bench.mjs
 node scripts/preflight.mjs --jsonl kv-loop-1080p ./a.mp4 ./b.mp4
 node scripts/preflight.mjs --evidence evidence.jsonl kv-loop-1080p ./video.mp4

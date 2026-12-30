@@ -1,0 +1,3154 @@
+{
+  "complete": true,
+  "seed": 20261230,
+  "rounds": 21,
+  "environment": {
+    "os": "Windows-11-10.0.29728-SP0",
+    "cpu": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+    "python": "3.12.9",
+    "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+    "node": "v26.8.1",
+    "moonc": "v1.0.0-rc3+59b6157b9 (2026-12-22)"
+  },
+  "cases": {
+    "tiny": {
+      "files": 1,
+      "flags": [],
+      "rows": [
+        {
+          "round": 0,
+          "target": "js_release",
+          "ns": 253778200,
+          "exit": 0
+        },
+        {
+          "round": 0,
+          "target": "js_debug",
+          "ns": 279403600,
+          "exit": 0
+        },
+        {
+          "round": 0,
+          "target": "native_release",
+          "ns": 71855100,
+          "exit": 0
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "ns": 218601000,
+          "exit": 0
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "ns": 201186400,
+          "exit": 0
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "ns": 66135000,
+          "exit": 0
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "ns": 218793500,
+          "exit": 0
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "ns": 72099200,
+          "exit": 0
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "ns": 220959200,
+          "exit": 0
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "ns": 66476200,
+          "exit": 0
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "ns": 231707200,
+          "exit": 0
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "ns": 196928900,
+          "exit": 0
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "ns": 209224700,
+          "exit": 0
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "ns": 73742200,
+          "exit": 0
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "ns": 201966600,
+          "exit": 0
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "ns": 67745500,
+          "exit": 0
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "ns": 239902800,
+          "exit": 0
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "ns": 200643000,
+          "exit": 0
+        },
+        {
+          "round": 6,
+          "target": "js_release",
+          "ns": 215604300,
+          "exit": 0
+        },
+        {
+          "round": 6,
+          "target": "js_debug",
+          "ns": 206445000,
+          "exit": 0
+        },
+        {
+          "round": 6,
+          "target": "native_release",
+          "ns": 66259000,
+          "exit": 0
+        },
+        {
+          "round": 7,
+          "target": "js_release",
+          "ns": 231143700,
+          "exit": 0
+        },
+        {
+          "round": 7,
+          "target": "js_debug",
+          "ns": 238030600,
+          "exit": 0
+        },
+        {
+          "round": 7,
+          "target": "native_release",
+          "ns": 72108500,
+          "exit": 0
+        },
+        {
+          "round": 8,
+          "target": "js_debug",
+          "ns": 211386300,
+          "exit": 0
+        },
+        {
+          "round": 8,
+          "target": "native_release",
+          "ns": 74734100,
+          "exit": 0
+        },
+        {
+          "round": 8,
+          "target": "js_release",
+          "ns": 220765500,
+          "exit": 0
+        },
+        {
+          "round": 9,
+          "target": "native_release",
+          "ns": 68401200,
+          "exit": 0
+        },
+        {
+          "round": 9,
+          "target": "js_release",
+          "ns": 209651400,
+          "exit": 0
+        },
+        {
+          "round": 9,
+          "target": "js_debug",
+          "ns": 207241000,
+          "exit": 0
+        },
+        {
+          "round": 10,
+          "target": "js_release",
+          "ns": 203439700,
+          "exit": 0
+        },
+        {
+          "round": 10,
+          "target": "native_release",
+          "ns": 71478600,
+          "exit": 0
+        },
+        {
+          "round": 10,
+          "target": "js_debug",
+          "ns": 203052600,
+          "exit": 0
+        },
+        {
+          "round": 11,
+          "target": "native_release",
+          "ns": 71672800,
+          "exit": 0
+        },
+        {
+          "round": 11,
+          "target": "js_debug",
+          "ns": 205609200,
+          "exit": 0
+        },
+        {
+          "round": 11,
+          "target": "js_release",
+          "ns": 209541100,
+          "exit": 0
+        },
+        {
+          "round": 12,
+          "target": "js_debug",
+          "ns": 205504600,
+          "exit": 0
+        },
+        {
+          "round": 12,
+          "target": "js_release",
+          "ns": 210550800,
+          "exit": 0
+        },
+        {
+          "round": 12,
+          "target": "native_release",
+          "ns": 66590900,
+          "exit": 0
+        },
+        {
+          "round": 13,
+          "target": "js_release",
+          "ns": 213198100,
+          "exit": 0
+        },
+        {
+          "round": 13,
+          "target": "js_debug",
+          "ns": 222345400,
+          "exit": 0
+        },
+        {
+          "round": 13,
+          "target": "native_release",
+          "ns": 67009600,
+          "exit": 0
+        },
+        {
+          "round": 14,
+          "target": "js_debug",
+          "ns": 213234500,
+          "exit": 0
+        },
+        {
+          "round": 14,
+          "target": "native_release",
+          "ns": 72709200,
+          "exit": 0
+        },
+        {
+          "round": 14,
+          "target": "js_release",
+          "ns": 224171100,
+          "exit": 0
+        },
+        {
+          "round": 15,
+          "target": "native_release",
+          "ns": 64645900,
+          "exit": 0
+        },
+        {
+          "round": 15,
+          "target": "js_release",
+          "ns": 220935800,
+          "exit": 0
+        },
+        {
+          "round": 15,
+          "target": "js_debug",
+          "ns": 223062900,
+          "exit": 0
+        },
+        {
+          "round": 16,
+          "target": "js_debug",
+          "ns": 201979500,
+          "exit": 0
+        },
+        {
+          "round": 16,
+          "target": "js_release",
+          "ns": 208901300,
+          "exit": 0
+        },
+        {
+          "round": 16,
+          "target": "native_release",
+          "ns": 72969100,
+          "exit": 0
+        },
+        {
+          "round": 17,
+          "target": "js_release",
+          "ns": 228115400,
+          "exit": 0
+        },
+        {
+          "round": 17,
+          "target": "native_release",
+          "ns": 66699300,
+          "exit": 0
+        },
+        {
+          "round": 17,
+          "target": "js_debug",
+          "ns": 251161200,
+          "exit": 0
+        },
+        {
+          "round": 18,
+          "target": "native_release",
+          "ns": 64642300,
+          "exit": 0
+        },
+        {
+          "round": 18,
+          "target": "js_debug",
+          "ns": 201046300,
+          "exit": 0
+        },
+        {
+          "round": 18,
+          "target": "js_release",
+          "ns": 212773900,
+          "exit": 0
+        },
+        {
+          "round": 19,
+          "target": "native_release",
+          "ns": 68375200,
+          "exit": 0
+        },
+        {
+          "round": 19,
+          "target": "js_debug",
+          "ns": 222803900,
+          "exit": 0
+        },
+        {
+          "round": 19,
+          "target": "js_release",
+          "ns": 226016000,
+          "exit": 0
+        },
+        {
+          "round": 20,
+          "target": "js_debug",
+          "ns": 221002600,
+          "exit": 0
+        },
+        {
+          "round": 20,
+          "target": "js_release",
+          "ns": 216755100,
+          "exit": 0
+        },
+        {
+          "round": 20,
+          "target": "native_release",
+          "ns": 67924500,
+          "exit": 0
+        },
+        {
+          "round": 21,
+          "target": "js_release",
+          "ns": 213516700,
+          "exit": 0
+        },
+        {
+          "round": 21,
+          "target": "native_release",
+          "ns": 66303800,
+          "exit": 0
+        },
+        {
+          "round": 21,
+          "target": "js_debug",
+          "ns": 215475100,
+          "exit": 0
+        }
+      ],
+      "profile_sha256": "afb0a793bb8e482792bc12afe1c314756b03e3ad19a890532ccf5f07dad5d2d9",
+      "input_sha256": [
+        "e1fab99c9b442c4d61c917588639adcda91b85f36d64d80781b8717f83385173"
+      ],
+      "passed": [
+        true
+      ],
+      "summary": {
+        "js_debug": {
+          "first_ms": 279.4036,
+          "p50_p95_ms": [
+            213.234,
+            238.031
+          ],
+          "p50_p95_files_s": [
+            4.69,
+            4.974
+          ]
+        },
+        "js_release": {
+          "first_ms": 253.7782,
+          "p50_p95_ms": [
+            213.517,
+            231.144
+          ],
+          "p50_p95_files_s": [
+            4.683,
+            4.971
+          ]
+        },
+        "native_release": {
+          "first_ms": 71.8551,
+          "p50_p95_ms": [
+            67.924,
+            73.742
+          ],
+          "p50_p95_files_s": [
+            14.722,
+            15.469
+          ]
+        }
+      }
+    },
+    "batch": {
+      "files": 6,
+      "flags": [],
+      "rows": [
+        {
+          "round": 0,
+          "target": "js_debug",
+          "ns": 728699200,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "native_release",
+          "ns": 308706500,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "js_release",
+          "ns": 699556500,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "ns": 729734800,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "ns": 737130700,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "ns": 319903300,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "ns": 691330200,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "ns": 356877800,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "ns": 690321600,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "ns": 331070300,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "ns": 706595900,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "ns": 729551900,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "ns": 328123700,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "ns": 736293100,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "ns": 734768200,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "ns": 711318000,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "ns": 668717800,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "ns": 319109800,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_release",
+          "ns": 729517100,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "native_release",
+          "ns": 331720000,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_debug",
+          "ns": 743835600,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_release",
+          "ns": 718243700,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "native_release",
+          "ns": 312790100,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_debug",
+          "ns": 749210800,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "native_release",
+          "ns": 327882800,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_debug",
+          "ns": 678095700,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_release",
+          "ns": 743945200,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_debug",
+          "ns": 765841100,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_release",
+          "ns": 720961800,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "native_release",
+          "ns": 325283400,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_debug",
+          "ns": 669031300,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_release",
+          "ns": 706536600,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "native_release",
+          "ns": 314167600,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_release",
+          "ns": 696742200,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "native_release",
+          "ns": 324742200,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_debug",
+          "ns": 693980900,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "native_release",
+          "ns": 308934300,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_debug",
+          "ns": 688884400,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_release",
+          "ns": 729465300,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "native_release",
+          "ns": 320724700,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_release",
+          "ns": 723360400,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_debug",
+          "ns": 708981000,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_release",
+          "ns": 721571000,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_debug",
+          "ns": 701701900,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "native_release",
+          "ns": 307364000,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_debug",
+          "ns": 709878800,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "native_release",
+          "ns": 322462100,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_release",
+          "ns": 690358600,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "native_release",
+          "ns": 314259000,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_release",
+          "ns": 695266300,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_debug",
+          "ns": 698871200,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_release",
+          "ns": 701145100,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_debug",
+          "ns": 771483300,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "native_release",
+          "ns": 323622600,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_debug",
+          "ns": 687900800,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "native_release",
+          "ns": 323964200,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_release",
+          "ns": 773066200,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "native_release",
+          "ns": 339504300,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_release",
+          "ns": 706602300,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_debug",
+          "ns": 687305000,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_release",
+          "ns": 738589700,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_debug",
+          "ns": 776096700,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "native_release",
+          "ns": 357708800,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_debug",
+          "ns": 717362100,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "native_release",
+          "ns": 315860900,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_release",
+          "ns": 688163600,
+          "exit": 2
+        }
+      ],
+      "profile_sha256": "76748356ecfa13712b6e82f499f8cc28826fe77eeb8ea1388c8b1df737191c38",
+      "input_sha256": [
+        "e1fab99c9b442c4d61c917588639adcda91b85f36d64d80781b8717f83385173",
+        "127242892ad5c5364950aac7b57e6de8fa5fd870490b90e342c810be95d07745",
+        "70263a9c8457d95a1faecb8192f18bb78bb862820a3c9c69de8507ddbbdafa40",
+        "75cb1109c283be632fcbfee6e468990f1a3f249c29aa05d65a8e3f4fd2fe4f81",
+        "bb9269e3e467daef09c48de1a1ecd76d6a8613340f56e0db27b381e106caa5ad",
+        "55c2263a7e8182b01f3ee249c42a90246330a568832a62b65028c997df883191"
+      ],
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "summary": {
+        "js_debug": {
+          "first_ms": 728.6992,
+          "p50_p95_ms": [
+            708.981,
+            771.483
+          ],
+          "p50_p95_files_s": [
+            8.463,
+            8.848
+          ]
+        },
+        "js_release": {
+          "first_ms": 699.5565,
+          "p50_p95_ms": [
+            720.962,
+            743.945
+          ],
+          "p50_p95_files_s": [
+            8.322,
+            8.719
+          ]
+        },
+        "native_release": {
+          "first_ms": 308.7065,
+          "p50_p95_ms": [
+            323.623,
+            356.878
+          ],
+          "p50_p95_files_s": [
+            18.54,
+            19.422
+          ]
+        }
+      }
+    },
+    "scan": {
+      "files": 2,
+      "flags": [
+        "--scan-motion"
+      ],
+      "rows": [
+        {
+          "round": 0,
+          "target": "js_debug",
+          "ns": 654558600,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "native_release",
+          "ns": 273400300,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "js_release",
+          "ns": 610526700,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "ns": 618962100,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "ns": 605829500,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "ns": 263385300,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "ns": 644254000,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "ns": 260722200,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "ns": 626156700,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "ns": 254468500,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "ns": 636117900,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "ns": 618088100,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "ns": 636770700,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "ns": 631182000,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "ns": 251459900,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "ns": 601295300,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "ns": 251464500,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "ns": 604169500,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "native_release",
+          "ns": 251453500,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_release",
+          "ns": 619061200,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_debug",
+          "ns": 637445100,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_debug",
+          "ns": 610691000,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_release",
+          "ns": 590040500,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "native_release",
+          "ns": 248692400,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_release",
+          "ns": 622281800,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "native_release",
+          "ns": 255809600,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_debug",
+          "ns": 631136500,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "native_release",
+          "ns": 246053800,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_debug",
+          "ns": 610084600,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_release",
+          "ns": 613965100,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_debug",
+          "ns": 628189200,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "native_release",
+          "ns": 259760400,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_release",
+          "ns": 611134800,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "native_release",
+          "ns": 256041200,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_release",
+          "ns": 613497000,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_debug",
+          "ns": 622580200,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_release",
+          "ns": 637684000,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_debug",
+          "ns": 628906100,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "native_release",
+          "ns": 262024000,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_debug",
+          "ns": 649946100,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_release",
+          "ns": 616373600,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "native_release",
+          "ns": 261360500,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_release",
+          "ns": 654258700,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "native_release",
+          "ns": 263171800,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_debug",
+          "ns": 637663000,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "native_release",
+          "ns": 261450400,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_debug",
+          "ns": 623509300,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_release",
+          "ns": 607709300,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_debug",
+          "ns": 622700400,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_release",
+          "ns": 630366200,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "native_release",
+          "ns": 261656000,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_release",
+          "ns": 619833300,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "native_release",
+          "ns": 266379900,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_debug",
+          "ns": 624466900,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "native_release",
+          "ns": 272845200,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_debug",
+          "ns": 681791500,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_release",
+          "ns": 600720800,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_release",
+          "ns": 598837700,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_debug",
+          "ns": 632809200,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "native_release",
+          "ns": 253882800,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_debug",
+          "ns": 628162800,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "native_release",
+          "ns": 276528000,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_release",
+          "ns": 656062200,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "native_release",
+          "ns": 278960300,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_release",
+          "ns": 667235800,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_debug",
+          "ns": 660956100,
+          "exit": 2
+        }
+      ],
+      "profile_sha256": "b2dc54b601ae3ea515c26e7cf5bcfcbf48e513a2540bec8b2b795d81808cf3d3",
+      "input_sha256": [
+        "58d11de2e1cffaf7f51c319ef7caa9554b796604ccf4d899097069f40a05e92a",
+        "85350db29ac91eba60c9a64df644ac8e2e0e07758bd44c573e916d2b934c495b"
+      ],
+      "passed": [
+        true,
+        false
+      ],
+      "summary": {
+        "js_debug": {
+          "first_ms": 654.5586,
+          "p50_p95_ms": [
+            628.189,
+            660.956
+          ],
+          "p50_p95_files_s": [
+            3.184,
+            3.278
+          ]
+        },
+        "js_release": {
+          "first_ms": 610.5267,
+          "p50_p95_ms": [
+            618.088,
+            656.062
+          ],
+          "p50_p95_files_s": [
+            3.236,
+            3.34
+          ]
+        },
+        "native_release": {
+          "first_ms": 273.4003,
+          "p50_p95_ms": [
+            260.722,
+            276.528
+          ],
+          "p50_p95_files_s": [
+            7.671,
+            8.042
+          ]
+        }
+      }
+    },
+    "strict": {
+      "files": 2,
+      "flags": [
+        "--strict-decode"
+      ],
+      "rows": [
+        {
+          "round": 0,
+          "target": "native_release",
+          "ns": 404216700,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "js_release",
+          "ns": 557906400,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "js_debug",
+          "ns": 548044700,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "ns": 376206500,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "ns": 561504400,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "ns": 529392600,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "ns": 558995700,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "ns": 519470500,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "ns": 374835500,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "ns": 513612700,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "ns": 402324100,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "ns": 536701200,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "ns": 377351400,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "ns": 522719600,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "ns": 532082700,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "ns": 514792700,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "ns": 535988300,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "ns": 352936000,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_debug",
+          "ns": 538748600,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "native_release",
+          "ns": 373177500,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_release",
+          "ns": 553741800,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_release",
+          "ns": 538715800,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "native_release",
+          "ns": 372016400,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_debug",
+          "ns": 549472300,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "native_release",
+          "ns": 371814200,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_debug",
+          "ns": 523921500,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_release",
+          "ns": 533666100,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_debug",
+          "ns": 552301100,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_release",
+          "ns": 520946300,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "native_release",
+          "ns": 368086100,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_release",
+          "ns": 515555700,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_debug",
+          "ns": 538169900,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "native_release",
+          "ns": 362259300,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_debug",
+          "ns": 567702500,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "native_release",
+          "ns": 387976800,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_release",
+          "ns": 616527300,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "native_release",
+          "ns": 425472200,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_release",
+          "ns": 634800200,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_debug",
+          "ns": 526127900,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "native_release",
+          "ns": 380148900,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_release",
+          "ns": 514090700,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_debug",
+          "ns": 543882900,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_release",
+          "ns": 501919700,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_debug",
+          "ns": 527043200,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "native_release",
+          "ns": 360333200,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_debug",
+          "ns": 539997600,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "native_release",
+          "ns": 366693800,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_release",
+          "ns": 546863500,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_debug",
+          "ns": 526418100,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "native_release",
+          "ns": 373969100,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_release",
+          "ns": 543299500,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "native_release",
+          "ns": 369366400,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_release",
+          "ns": 551955400,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_debug",
+          "ns": 562326500,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_release",
+          "ns": 564420200,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_debug",
+          "ns": 515743300,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "native_release",
+          "ns": 376875000,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "native_release",
+          "ns": 365171500,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_release",
+          "ns": 562016300,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_debug",
+          "ns": 525733900,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_release",
+          "ns": 549079500,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_debug",
+          "ns": 530194400,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "native_release",
+          "ns": 392747400,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_debug",
+          "ns": 513305600,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "native_release",
+          "ns": 373226200,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_release",
+          "ns": 524710100,
+          "exit": 2
+        }
+      ],
+      "profile_sha256": "35b949754276244de7794580acaf3189ed5d74c95e0f05a1cc790d35e2005317",
+      "input_sha256": [
+        "58d11de2e1cffaf7f51c319ef7caa9554b796604ccf4d899097069f40a05e92a",
+        "85350db29ac91eba60c9a64df644ac8e2e0e07758bd44c573e916d2b934c495b"
+      ],
+      "passed": [
+        true,
+        false
+      ],
+      "summary": {
+        "js_debug": {
+          "first_ms": 548.0447,
+          "p50_p95_ms": [
+            530.194,
+            562.327
+          ],
+          "p50_p95_files_s": [
+            3.772,
+            3.894
+          ]
+        },
+        "js_release": {
+          "first_ms": 557.9064,
+          "p50_p95_ms": [
+            543.299,
+            616.527
+          ],
+          "p50_p95_files_s": [
+            3.681,
+            3.89
+          ]
+        },
+        "native_release": {
+          "first_ms": 404.2167,
+          "p50_p95_ms": [
+            373.226,
+            402.324
+          ],
+          "p50_p95_files_s": [
+            5.359,
+            5.55
+          ]
+        }
+      }
+    },
+    "cc": {
+      "files": 1,
+      "flags": [
+        "--scan-motion"
+      ],
+      "rows": [
+        {
+          "round": 0,
+          "target": "js_release",
+          "ns": 657130000,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "js_debug",
+          "ns": 661886100,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "native_release",
+          "ns": 396488900,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "ns": 388574200,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "ns": 666174400,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "ns": 646082700,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "ns": 671737900,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "ns": 629100800,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "ns": 386082500,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "ns": 648627400,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "ns": 388762800,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "ns": 676968000,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "ns": 653041600,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "ns": 409429200,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "ns": 666053400,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "ns": 384674300,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "ns": 642525300,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "ns": 664812400,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_release",
+          "ns": 642746500,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_debug",
+          "ns": 645951300,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "native_release",
+          "ns": 409862100,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_debug",
+          "ns": 663290500,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_release",
+          "ns": 633972900,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "native_release",
+          "ns": 401699100,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_release",
+          "ns": 663262600,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "native_release",
+          "ns": 399448200,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_debug",
+          "ns": 669641800,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "native_release",
+          "ns": 397435700,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_debug",
+          "ns": 648208300,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_release",
+          "ns": 642637800,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "native_release",
+          "ns": 390471900,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_debug",
+          "ns": 647545600,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_release",
+          "ns": 668038300,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_debug",
+          "ns": 650355900,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_release",
+          "ns": 644690500,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "native_release",
+          "ns": 414041900,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_release",
+          "ns": 641001200,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "native_release",
+          "ns": 396199300,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_debug",
+          "ns": 659837700,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_release",
+          "ns": 651476900,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_debug",
+          "ns": 638656000,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "native_release",
+          "ns": 393894700,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_debug",
+          "ns": 656588300,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "native_release",
+          "ns": 396272900,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_release",
+          "ns": 637055700,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "native_release",
+          "ns": 399066300,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_release",
+          "ns": 649719400,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_debug",
+          "ns": 657934100,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "native_release",
+          "ns": 396958600,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_debug",
+          "ns": 669136100,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_release",
+          "ns": 678596500,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_debug",
+          "ns": 647396400,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_release",
+          "ns": 644551900,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "native_release",
+          "ns": 401162100,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_release",
+          "ns": 662942100,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "native_release",
+          "ns": 405265900,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_debug",
+          "ns": 661978300,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_release",
+          "ns": 665815800,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_debug",
+          "ns": 637430500,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "native_release",
+          "ns": 394308400,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_debug",
+          "ns": 682184400,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "native_release",
+          "ns": 407896700,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_release",
+          "ns": 645737500,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "native_release",
+          "ns": 393224600,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_release",
+          "ns": 650334700,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_debug",
+          "ns": 656128800,
+          "exit": 2
+        }
+      ],
+      "profile_sha256": "51fe0e895b51f7fe9b7ce9510b5e0e6b1dd3bc37607b45ba313e08c67d4949d4",
+      "input_sha256": [
+        "a69f514d6adf9e2ffb5e170c7fe1325a3cb48b48826e8e2d3a81030bbff6f0fb"
+      ],
+      "passed": [
+        false
+      ],
+      "summary": {
+        "js_debug": {
+          "first_ms": 661.8861,
+          "p50_p95_ms": [
+            657.934,
+            676.968
+          ],
+          "p50_p95_files_s": [
+            1.52,
+            1.566
+          ]
+        },
+        "js_release": {
+          "first_ms": 657.13,
+          "p50_p95_ms": [
+            646.083,
+            668.038
+          ],
+          "p50_p95_files_s": [
+            1.548,
+            1.577
+          ]
+        },
+        "native_release": {
+          "first_ms": 396.4889,
+          "p50_p95_ms": [
+            396.959,
+            409.862
+          ],
+          "p50_p95_files_s": [
+            2.519,
+            2.59
+          ]
+        }
+      }
+    },
+    "kv": {
+      "files": 2,
+      "flags": [
+        "--scan-motion"
+      ],
+      "rows": [
+        {
+          "round": 0,
+          "target": "js_debug",
+          "ns": 1145477600,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "native_release",
+          "ns": 701052100,
+          "exit": 2
+        },
+        {
+          "round": 0,
+          "target": "js_release",
+          "ns": 1124897100,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "ns": 1164469900,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "ns": 696046100,
+          "exit": 2
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "ns": 1153279900,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "ns": 694709000,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "ns": 1137045700,
+          "exit": 2
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "ns": 1139505800,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "ns": 1123281700,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "ns": 1166165600,
+          "exit": 2
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "ns": 701223100,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "ns": 1132552600,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "ns": 1145437100,
+          "exit": 2
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "ns": 696214800,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "ns": 1131343500,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "ns": 690106300,
+          "exit": 2
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "ns": 1165115000,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "native_release",
+          "ns": 702711700,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_debug",
+          "ns": 1165985900,
+          "exit": 2
+        },
+        {
+          "round": 6,
+          "target": "js_release",
+          "ns": 1132014600,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_release",
+          "ns": 1144581000,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "native_release",
+          "ns": 696038800,
+          "exit": 2
+        },
+        {
+          "round": 7,
+          "target": "js_debug",
+          "ns": 1147789700,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "native_release",
+          "ns": 762116800,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_debug",
+          "ns": 1258153200,
+          "exit": 2
+        },
+        {
+          "round": 8,
+          "target": "js_release",
+          "ns": 1167704400,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_debug",
+          "ns": 1161708200,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "js_release",
+          "ns": 1143954800,
+          "exit": 2
+        },
+        {
+          "round": 9,
+          "target": "native_release",
+          "ns": 737483000,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "native_release",
+          "ns": 763072600,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_release",
+          "ns": 1128089800,
+          "exit": 2
+        },
+        {
+          "round": 10,
+          "target": "js_debug",
+          "ns": 1243704500,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_release",
+          "ns": 1187194400,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "js_debug",
+          "ns": 1155079400,
+          "exit": 2
+        },
+        {
+          "round": 11,
+          "target": "native_release",
+          "ns": 722850100,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_debug",
+          "ns": 1177873400,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "native_release",
+          "ns": 721646900,
+          "exit": 2
+        },
+        {
+          "round": 12,
+          "target": "js_release",
+          "ns": 1135078500,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "native_release",
+          "ns": 704871000,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_release",
+          "ns": 1149839900,
+          "exit": 2
+        },
+        {
+          "round": 13,
+          "target": "js_debug",
+          "ns": 1174798800,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_release",
+          "ns": 1156847100,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "js_debug",
+          "ns": 1209067300,
+          "exit": 2
+        },
+        {
+          "round": 14,
+          "target": "native_release",
+          "ns": 724129200,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_debug",
+          "ns": 1179681500,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "native_release",
+          "ns": 719788000,
+          "exit": 2
+        },
+        {
+          "round": 15,
+          "target": "js_release",
+          "ns": 1168842600,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "native_release",
+          "ns": 770322500,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_release",
+          "ns": 1162514600,
+          "exit": 2
+        },
+        {
+          "round": 16,
+          "target": "js_debug",
+          "ns": 1212965600,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_release",
+          "ns": 1203443600,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "js_debug",
+          "ns": 1179415900,
+          "exit": 2
+        },
+        {
+          "round": 17,
+          "target": "native_release",
+          "ns": 731306300,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_debug",
+          "ns": 1174306200,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "native_release",
+          "ns": 705393300,
+          "exit": 2
+        },
+        {
+          "round": 18,
+          "target": "js_release",
+          "ns": 1166717800,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "native_release",
+          "ns": 703903700,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_release",
+          "ns": 1147702100,
+          "exit": 2
+        },
+        {
+          "round": 19,
+          "target": "js_debug",
+          "ns": 1252040500,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_release",
+          "ns": 1175697500,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "js_debug",
+          "ns": 1187509100,
+          "exit": 2
+        },
+        {
+          "round": 20,
+          "target": "native_release",
+          "ns": 720807000,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_debug",
+          "ns": 1164922900,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "native_release",
+          "ns": 710116900,
+          "exit": 2
+        },
+        {
+          "round": 21,
+          "target": "js_release",
+          "ns": 1153912600,
+          "exit": 2
+        }
+      ],
+      "passed": [
+        false,
+        true
+      ],
+      "summary": {
+        "js_debug": {
+          "first_ms": 1145.4776,
+          "p50_p95_ms": [
+            1174.306,
+            1252.041
+          ],
+          "p50_p95_files_s": [
+            1.703,
+            1.755
+          ]
+        },
+        "js_release": {
+          "first_ms": 1124.8971,
+          "p50_p95_ms": [
+            1149.84,
+            1187.194
+          ],
+          "p50_p95_files_s": [
+            1.739,
+            1.773
+          ]
+        },
+        "native_release": {
+          "first_ms": 701.0521,
+          "p50_p95_ms": [
+            710.117,
+            763.073
+          ],
+          "p50_p95_files_s": [
+            2.816,
+            2.879
+          ]
+        }
+      }
+    },
+    "stock": {
+      "files": 1,
+      "flags": [
+        "--scan-motion"
+      ],
+      "rows": [
+        {
+          "round": 0,
+          "target": "native_release",
+          "ns": 956282200,
+          "exit": 0
+        },
+        {
+          "round": 0,
+          "target": "js_release",
+          "ns": 1232195700,
+          "exit": 0
+        },
+        {
+          "round": 0,
+          "target": "js_debug",
+          "ns": 1241783300,
+          "exit": 0
+        },
+        {
+          "round": 1,
+          "target": "js_debug",
+          "ns": 1256509700,
+          "exit": 0
+        },
+        {
+          "round": 1,
+          "target": "native_release",
+          "ns": 989814700,
+          "exit": 0
+        },
+        {
+          "round": 1,
+          "target": "js_release",
+          "ns": 1232208300,
+          "exit": 0
+        },
+        {
+          "round": 2,
+          "target": "native_release",
+          "ns": 1012048300,
+          "exit": 0
+        },
+        {
+          "round": 2,
+          "target": "js_release",
+          "ns": 1268098800,
+          "exit": 0
+        },
+        {
+          "round": 2,
+          "target": "js_debug",
+          "ns": 1320168500,
+          "exit": 0
+        },
+        {
+          "round": 3,
+          "target": "js_release",
+          "ns": 1380080600,
+          "exit": 0
+        },
+        {
+          "round": 3,
+          "target": "js_debug",
+          "ns": 1339019200,
+          "exit": 0
+        },
+        {
+          "round": 3,
+          "target": "native_release",
+          "ns": 1027824600,
+          "exit": 0
+        },
+        {
+          "round": 4,
+          "target": "native_release",
+          "ns": 1067403500,
+          "exit": 0
+        },
+        {
+          "round": 4,
+          "target": "js_release",
+          "ns": 1343936600,
+          "exit": 0
+        },
+        {
+          "round": 4,
+          "target": "js_debug",
+          "ns": 1343601200,
+          "exit": 0
+        },
+        {
+          "round": 5,
+          "target": "js_release",
+          "ns": 1313291700,
+          "exit": 0
+        },
+        {
+          "round": 5,
+          "target": "js_debug",
+          "ns": 1314195800,
+          "exit": 0
+        },
+        {
+          "round": 5,
+          "target": "native_release",
+          "ns": 1012186700,
+          "exit": 0
+        },
+        {
+          "round": 6,
+          "target": "js_debug",
+          "ns": 1308662600,
+          "exit": 0
+        },
+        {
+          "round": 6,
+          "target": "native_release",
+          "ns": 1049433900,
+          "exit": 0
+        },
+        {
+          "round": 6,
+          "target": "js_release",
+          "ns": 1450015900,
+          "exit": 0
+        },
+        {
+          "round": 7,
+          "target": "js_release",
+          "ns": 1359243900,
+          "exit": 0
+        },
+        {
+          "round": 7,
+          "target": "js_debug",
+          "ns": 1271229500,
+          "exit": 0
+        },
+        {
+          "round": 7,
+          "target": "native_release",
+          "ns": 1023741100,
+          "exit": 0
+        },
+        {
+          "round": 8,
+          "target": "js_debug",
+          "ns": 1297603100,
+          "exit": 0
+        },
+        {
+          "round": 8,
+          "target": "native_release",
+          "ns": 958521400,
+          "exit": 0
+        },
+        {
+          "round": 8,
+          "target": "js_release",
+          "ns": 1234230200,
+          "exit": 0
+        },
+        {
+          "round": 9,
+          "target": "native_release",
+          "ns": 976412500,
+          "exit": 0
+        },
+        {
+          "round": 9,
+          "target": "js_release",
+          "ns": 1315622100,
+          "exit": 0
+        },
+        {
+          "round": 9,
+          "target": "js_debug",
+          "ns": 1284359800,
+          "exit": 0
+        },
+        {
+          "round": 10,
+          "target": "js_release",
+          "ns": 1276207500,
+          "exit": 0
+        },
+        {
+          "round": 10,
+          "target": "native_release",
+          "ns": 961401100,
+          "exit": 0
+        },
+        {
+          "round": 10,
+          "target": "js_debug",
+          "ns": 1259186400,
+          "exit": 0
+        },
+        {
+          "round": 11,
+          "target": "native_release",
+          "ns": 966922300,
+          "exit": 0
+        },
+        {
+          "round": 11,
+          "target": "js_debug",
+          "ns": 1309707100,
+          "exit": 0
+        },
+        {
+          "round": 11,
+          "target": "js_release",
+          "ns": 1267215900,
+          "exit": 0
+        },
+        {
+          "round": 12,
+          "target": "js_debug",
+          "ns": 1226422500,
+          "exit": 0
+        },
+        {
+          "round": 12,
+          "target": "js_release",
+          "ns": 1237451500,
+          "exit": 0
+        },
+        {
+          "round": 12,
+          "target": "native_release",
+          "ns": 945502500,
+          "exit": 0
+        },
+        {
+          "round": 13,
+          "target": "native_release",
+          "ns": 956102700,
+          "exit": 0
+        },
+        {
+          "round": 13,
+          "target": "js_release",
+          "ns": 1265920200,
+          "exit": 0
+        },
+        {
+          "round": 13,
+          "target": "js_debug",
+          "ns": 1258565900,
+          "exit": 0
+        },
+        {
+          "round": 14,
+          "target": "js_release",
+          "ns": 1232054200,
+          "exit": 0
+        },
+        {
+          "round": 14,
+          "target": "js_debug",
+          "ns": 1243940000,
+          "exit": 0
+        },
+        {
+          "round": 14,
+          "target": "native_release",
+          "ns": 950330000,
+          "exit": 0
+        },
+        {
+          "round": 15,
+          "target": "js_debug",
+          "ns": 1214442700,
+          "exit": 0
+        },
+        {
+          "round": 15,
+          "target": "native_release",
+          "ns": 946407200,
+          "exit": 0
+        },
+        {
+          "round": 15,
+          "target": "js_release",
+          "ns": 1187838700,
+          "exit": 0
+        },
+        {
+          "round": 16,
+          "target": "native_release",
+          "ns": 935003500,
+          "exit": 0
+        },
+        {
+          "round": 16,
+          "target": "js_debug",
+          "ns": 1192102700,
+          "exit": 0
+        },
+        {
+          "round": 16,
+          "target": "js_release",
+          "ns": 1219921700,
+          "exit": 0
+        },
+        {
+          "round": 17,
+          "target": "js_debug",
+          "ns": 1194953400,
+          "exit": 0
+        },
+        {
+          "round": 17,
+          "target": "js_release",
+          "ns": 1197248400,
+          "exit": 0
+        },
+        {
+          "round": 17,
+          "target": "native_release",
+          "ns": 908127700,
+          "exit": 0
+        },
+        {
+          "round": 18,
+          "target": "js_release",
+          "ns": 1185709300,
+          "exit": 0
+        },
+        {
+          "round": 18,
+          "target": "native_release",
+          "ns": 955365300,
+          "exit": 0
+        },
+        {
+          "round": 18,
+          "target": "js_debug",
+          "ns": 1192432500,
+          "exit": 0
+        },
+        {
+          "round": 19,
+          "target": "native_release",
+          "ns": 924155900,
+          "exit": 0
+        },
+        {
+          "round": 19,
+          "target": "js_debug",
+          "ns": 1186384500,
+          "exit": 0
+        },
+        {
+          "round": 19,
+          "target": "js_release",
+          "ns": 1170388700,
+          "exit": 0
+        },
+        {
+          "round": 20,
+          "target": "js_debug",
+          "ns": 1181296600,
+          "exit": 0
+        },
+        {
+          "round": 20,
+          "target": "js_release",
+          "ns": 1174921500,
+          "exit": 0
+        },
+        {
+          "round": 20,
+          "target": "native_release",
+          "ns": 916909100,
+          "exit": 0
+        },
+        {
+          "round": 21,
+          "target": "js_release",
+          "ns": 1223843400,
+          "exit": 0
+        },
+        {
+          "round": 21,
+          "target": "native_release",
+          "ns": 927751400,
+          "exit": 0
+        },
+        {
+          "round": 21,
+          "target": "js_debug",
+          "ns": 1183046000,
+          "exit": 0
+        }
+      ],
+      "passed": [
+        true
+      ],
+      "summary": {
+        "js_debug": {
+          "first_ms": 1241.7833,
+          "p50_p95_ms": [
+            1258.566,
+            1339.019
+          ],
+          "p50_p95_files_s": [
+            0.795,
+            0.845
+          ]
+        },
+        "js_release": {
+          "first_ms": 1232.1957,
+          "p50_p95_ms": [
+            1237.451,
+            1380.081
+          ],
+          "p50_p95_files_s": [
+            0.808,
+            0.851
+          ]
+        },
+        "native_release": {
+          "first_ms": 956.2822,
+          "p50_p95_ms": [
+            958.521,
+            1049.434
+          ],
+          "p50_p95_files_s": [
+            1.043,
+            1.091
+          ]
+        }
+      }
+    }
+  },
+  "collector_sha256": "1cac21bc9d50851fa7e8a6a58b17f0fc26335cc1a2ee63a0229d895e08c91afc",
+  "js_debug": {
+    "sha256": "c21796d7f7954b58b01cdf373ff248c17ded07be684810b34ec30dc528915d5a",
+    "bundle_bytes": 430862
+  },
+  "js_release": {
+    "sha256": "766b133941e1ae9b19a1107806e3df37dc3ac98a16e1f632f697305a98e6f195",
+    "bundle_bytes": 416472
+  },
+  "native_release": {
+    "sha256": "6e4be764d7ba110298ec6be85e05adf9f2248e07ff1d6b3974585794a3f29043",
+    "binary_bytes": 946176
+  }
+}

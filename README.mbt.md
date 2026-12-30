@@ -2,7 +2,20 @@
 
 [中文使用指南](CREATORS.md) · [Validation and limits](VALIDATION.md) · [Backend benchmarks](bench/README.md) · [Mooncakes](https://mooncakes.io/docs/MKcorl/framegate)
 
-## Quick start for creators
+## Native CLI preview
+
+This branch keeps the published 0.3.0 library and Node workflow available. Its new [MoonBit CLI](NATIVE.md) runs without Node or Python after compilation. FFmpeg and ffprobe must be on PATH. Use a current MoonBit toolchain with core/async, Python 3.10+ for the build helper and a C compiler (Windows requires an x64 MSVC developer prompt with Windows SDK).
+
+```sh
+python scripts/build-native.py
+./dist/framegate --demo
+./dist/framegate --out review --evidence review/proof.jsonl kv-loop-1080p "./exports"
+./dist/framegate --replay review/proof.jsonl
+```
+
+Use `dist\framegate.exe` on Windows. The demo generates three videos. The other commands expect your own input directory and a fresh output directory. See [end-to-end results and reproduction](bench/e2e.md). The preview CLI is built from this branch and is outside the published Mooncakes artifact.
+
+## Quick start for creators (Node)
 
 Use Node.js 22.3+, FFmpeg with libx264, FFprobe, and the MoonBit toolchain (moonc 1.0.0-rc3 or later). Run from the repository root. No npm install or cloud account is required.
 
@@ -30,7 +43,7 @@ test "motion witness" {
 
 Use `audit(probe, frames, profile)` for typed contracts or `audit_json(text)` for a bounded JSON request. Copy a preset with record update syntax to customize it. `scan_gray` selects the first, highest-change interior and last frames. `temporal_stats` measures adjacent activity and regional contrast. `summarize_jsonl` counts passed, rejected and unavailable inputs separately. See [the exported interface](pkg.generated.mbti) and [black-box cases](framegate_test.mbt).
 
-The library runs on JS, Wasm and Wasm-GC. The Node collector uses the JS target. Native benchmark measurements apply to the scanner alone. To create a local JS runtime ZIP from source, set MOON_HOME to the toolchain root containing lib/core, then run `python scripts/portable.py FrameGate.zip` with a fresh filename.
+The library runs on Native, JS, Wasm and Wasm-GC. The Node collector uses the JS target. The scanner benchmarks and full CLI timings measure different workloads. To create a local JS runtime ZIP from source, set MOON_HOME to the toolchain root containing lib/core, then run `python scripts/portable.py FrameGate.zip` with a fresh filename.
 
 ## Scope
 

@@ -12,6 +12,8 @@ pub fn audit_json(String) -> String
 
 pub fn loop_profile() -> Profile
 
+pub fn scan_gray(Bytes, Int32) -> MotionWitness?
+
 pub fn stock_profile() -> Profile
 
 pub fn vertical_profile() -> Profile
@@ -24,6 +26,15 @@ pub(all) struct Finding {
   code : String
   detail : String
   level : String
+}
+
+#derive(@json.ToJson)
+pub(all) struct MotionWitness {
+  count : Int32
+  interior_index : Int32
+  longest_hold : Int32
+  hold_start : Int32
+  frames : Array[Array[Int32]]
 }
 
 #derive(@json.FromJson, @json.ToJson)

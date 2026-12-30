@@ -4,12 +4,13 @@ import {createHash} from 'node:crypto';
 import {basename, resolve, dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const usage='Usage: node scripts/preflight.mjs [--jsonl] [--strict-decode] [--evidence output.jsonl] <kv-loop-1080p|vertical-ad-1080p|stock-loop-4k|profile.json> <video> [more videos...]';
+const usage='Usage: node scripts/preflight.mjs [--jsonl] [--strict-decode] [--scan-motion] [--evidence output.jsonl] <kv-loop-1080p|vertical-ad-1080p|stock-loop-4k|profile.json> <video> [more videos...]';
 const args=process.argv.slice(2);
-let jsonl=false, strictDecode=false, evidencePath;
+let jsonl=false, strictDecode=false, scanMotion=false, evidencePath;
 while(args[0]?.startsWith('--')){
   const flag=args.shift();
   if(flag==='--jsonl' && !jsonl) jsonl=true;
+  else if(flag==='--scan-motion' && !scanMotion) scanMotion=true;
   else if(flag==='--strict-decode' && !strictDecode) strictDecode=true;
   else if(flag==='--evidence' && evidencePath===undefined && args[0] && !args[0].startsWith('--')) evidencePath=args.shift();
   else {console.error(usage);process.exit(1)}
@@ -59,13 +60,24 @@ function pictureDuration(file, track){
 }
 function collect(file){
   if(!statSync(file).isFile()) throw new Error('Input is not a regular file');
-  const probe=JSON.parse(run('ffprobe',['-v','error',...inputFlags,...(loop?['-count_frames']:[]),'-show_streams','-show_format','-print_format','json',file]));
+  const probe=JSON.parse(run('ffprobe',['-v','error',...inputFlags,...(loop&&!scanMotion?['-count_frames']:[]),'-show_streams','-show_format','-print_format','json',file]));
   // Optional integrity check decodes the complete video and audio without producing media.
   if(strictDecode) run('ffmpeg',['-v','error','-xerror',...inputFlags,'-i',file,'-map','0:v','-map','0:a?','-f','null','-']);
   const tracks=probe.streams.filter(s=>s.codec_type==='video'&&s.disposition?.attached_pic!==1);
   const picture=tracks.length===1 ? tracks[0] : undefined;
-  let frames=[];
-  if(loop){
+  let frames=[], scan;
+  if(loop && picture && scanMotion){
+    const raw=run('ffmpeg',['-v','error','-xerror',...inputFlags,'-i',file,
+      '-map','0:'+picture.index,'-vf','scale=160:90:flags=area,format=gray',
+      '-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-']);
+    const result=JSON.parse(run(process.execPath,
+      [join(root,'_build/js/debug/build/cmd/main/main.js'),'--scan-gray'],{input:raw}));
+    if(result){
+      frames=result.frames;
+      scan={count:result.count,interior_index:result.interior_index,width:160,height:90,
+        longest_hold:result.longest_hold,hold_start:result.hold_start};
+    }
+  }else if(loop){
     if(picture){
       const count=Number(picture.nb_read_frames);
       if(Number.isSafeInteger(count)&&count>=3&&count<1e8){
@@ -87,7 +99,7 @@ function collect(file){
     channels:s.channels,sample_rate:s.sample_rate,disposition:{attached_pic:s.disposition?.attached_pic},
     tags:s.tags?.rotate?{rotate:s.tags.rotate}:undefined, side_data_list:s.side_data_list?.map(x=>({rotation:x.rotation}))
   }))};
-  return {profile,probe:safeProbe,frames};
+  return {profile,probe:safeProbe,frames,scan};
 }
 let evidenceFd;
 if(evidencePath!==undefined){
@@ -106,7 +118,7 @@ for(const [index,file] of files.entries()){
       try { writeFileSync(evidenceFd,JSON.stringify({...record,digest})+'\n'); }
       catch(e){ evidenceFailure=true; throw new Error('Evidence write failed: '+e.code); }
     }
-    console.log(JSON.stringify({file:basename(file),...report},null,jsonl?0:2));
+    console.log(JSON.stringify({file:basename(file),...report,scan:data.scan},null,jsonl?0:2));
     if(!report.passed) fail=true;
   }catch(e){
     const report={file:basename(file),passed:false,findings:[{code:'collector.error',level:'error',detail:String(e.message).replaceAll(resolve(file),basename(file))}]};

@@ -190,7 +190,7 @@ fn list(j : Json) -> Array[Json] {
 // The mean absolute difference is normalized by 255. Missing/invalid samples fail closed.
 fn gray_frame(j : Json) -> Array[Double]? {
   match j {
-    Array(a) if a.length() > 0 && a.length() <= 4096 => {
+    Array(a) if a.length() > 0 && a.length() <= 14400 => {
       let r = []
       for v in a {
         match v {

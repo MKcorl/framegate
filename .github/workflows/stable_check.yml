@@ -47,3 +47,4 @@ jobs:
           node scripts/local-input-test.mjs
           node scripts/audio-test.mjs
           node scripts/duration-test.mjs
+          node scripts/scan-test.mjs

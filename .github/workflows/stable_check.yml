@@ -1,7 +1,7 @@
 name: check
 on:
   push:
-    branches: [main]
+    branches: [main, feature/native-cli]
   pull_request:
 jobs:
   check:
@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: moon version --all
       - run: moon check --target js --deny-warn
       - run: moon fmt --check
@@ -23,6 +26,23 @@ jobs:
       - run: moon test . --target wasm
       - run: moon test . --target wasm-gc
       - run: moon build --target js
+      - name: Native checks and release build
+        if: runner.os != 'Windows'
+        run: |
+          moon check --target native --deny-warn
+          moon test . --target native
+          python scripts/build-native.py
+      - name: Native checks and release build (MSVC)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          if not defined VSROOT exit /b 1
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          set "MOON_CC=cl.exe"
+          moon check --target native --deny-warn || exit /b 1
+          moon test . --target native || exit /b 1
+          python scripts/build-native.py
       - name: CLI and profile error contracts
         run: node scripts/batch-test.mjs
       - name: Install FFmpeg (Ubuntu)
@@ -58,3 +78,10 @@ jobs:
         run: brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
       - name: Creator workflow with local fixtures and evidence replay
         run: node framegate.mjs --demo
+      - name: Native creator workflow, hostile inputs and JS cross-replay
+        shell: bash
+        run: |
+          exe=dist/framegate
+          if [ "$RUNNER_OS" = "Windows" ]; then exe=dist/framegate.exe; fi
+          python -X utf8 scripts/native-creator.py "$exe"
+          python -X utf8 scripts/native-parity.py "$exe"

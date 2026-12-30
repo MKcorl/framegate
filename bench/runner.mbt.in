@@ -1,0 +1,57 @@
+///|
+/// This template is compiled only in the runner's isolated throw-away module.
+fn make_input(kind : String, pixels : Int) -> Bytes {
+  let mut state = 20261
+  Bytes::makei(pixels * 300, fn(i) {
+    let f = i / pixels
+    let p = i % pixels
+    state = (state * 25173 + 13849) % 65536
+    match kind {
+      "noise" => (state / 256).to_byte()
+      "local" if p / 160 >= 41 && p / 160 < 49 &&
+        p % 160 >= 76 && p % 160 < 84 =>
+        (if f / 4 % 2 == 1 { 220 } else { 30 }).to_byte()
+      "local" | "still" => (p * 17 % 256).to_byte()
+      _ => abort("unknown input")
+    }
+  })
+}
+
+///|
+fn main {
+  let kind = @env.args().last().unwrap()
+  if kind == "cold" {
+    println(Json(@lib.scan_gray(b"ABA", 1).unwrap()).stringify())
+    return
+  }
+  let pixels = 14400
+  let raw = make_input(kind, pixels)
+  if @env.args().contains("verify") {
+    for i in 0..<300 {
+      println(@base64.encode(raw[i * pixels:(i + 1) * pixels]))
+    }
+    return
+  }
+  let mut signature = 0
+  for i in 0..<raw.length() {
+    signature = (signature * 31 + raw[i].to_int()) % 16777213
+  }
+  let first = @lib.scan_gray(raw, pixels).unwrap()
+  let times : Array[Double] = []
+  for _ in 0..<18 {
+    let t = @bench.monotonic_clock_start()
+    let value = @lib.scan_gray(raw, pixels).unwrap()
+    let micros = @bench.monotonic_clock_end(t)
+    if value.count != first.count ||
+      value.hold_start != first.hold_start ||
+      value.longest_hold != first.longest_hold ||
+      value.interior_index != first.interior_index ||
+      value.frames != first.frames {
+      abort("unstable witness")
+    }
+    times.push(micros)
+  }
+  println(signature)
+  println(Json(times).stringify())
+  println(Json(first).stringify())
+}

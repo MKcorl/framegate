@@ -1,0 +1,251 @@
+{
+  "test_source": "93005dad9f5020b9809cb6871f2323860c09b5bf8304cbdf145aa66f54aebac5",
+  "variants": {
+    "abs": {
+      "source": "f143b9eef83b77f34bd490bc722de284f0d4c4b6f2439efb090c67990fab2e82",
+      "suites": {
+        "native": [
+          54,
+          54,
+          0
+        ],
+        "js": [
+          54,
+          54,
+          0
+        ],
+        "wasm": [
+          54,
+          54,
+          0
+        ],
+        "wasm-gc": [
+          54,
+          54,
+          0
+        ]
+      },
+      "binary": {
+        "bytes": 987648,
+        "sha256": "830fa1ae6db4b5deb14a57fd73dcb2c21054e39d09723ea852905d0524a5103c"
+      },
+      "threshold": {
+        "exe_sha256": "830fa1ae6db4b5deb14a57fd73dcb2c21054e39d09723ea852905d0524a5103c",
+        "script_sha256": "5a1d4b5087d2c54c08e1784a95dd5fbd1a4f0e5e2b7640b250a4fb46a173265b",
+        "profile": {
+          "name": "seam-boundary",
+          "width": 160,
+          "height": 90,
+          "fps": 30,
+          "duration_min": 0.98,
+          "duration_max": 1.02,
+          "max_bytes": 1000000,
+          "video_codec": "ffv1",
+          "pixel_format": "gray",
+          "audio_policy": "forbid",
+          "motion_min": 0.05,
+          "seam_max": 0.015
+        },
+        "flags": [
+          "--jsonl",
+          "--strict-decode",
+          "--scan-motion"
+        ],
+        "native_exit": 2,
+        "scale": 3672000,
+        "exact_limit": "3/200",
+        "limit_hex": "0x1.eb851eb851eb8p-7",
+        "cases": [
+          {
+            "file": "seam-55079.mkv",
+            "raw_sha256": "93634c9145794ebbe53b69765f19e161d8ffa806453b8236bec23a23a465f8ee",
+            "offset": -1,
+            "endpoint_sum": 55079,
+            "exact_seam": "55079/3672000",
+            "expected_pass": true,
+            "qualifying_frames": [
+              7,
+              14
+            ],
+            "actual_pass": true,
+            "matches": true,
+            "actual_seam": 0.014999727668845315,
+            "actual_hex": "0x1.eb82d5e4af357p-7",
+            "errors": [],
+            "nested_division": 0.014999727668845315,
+            "single_division": 0.014999727668845315
+          },
+          {
+            "file": "seam-55080.mkv",
+            "raw_sha256": "ce145b0299cb6051c3ecd68389b02611436db747b804b8d8d74446f89009e09d",
+            "offset": 0,
+            "endpoint_sum": 55080,
+            "exact_seam": "3/200",
+            "expected_pass": true,
+            "qualifying_frames": [
+              7,
+              14
+            ],
+            "actual_pass": false,
+            "matches": false,
+            "actual_seam": 0.015000000000000001,
+            "actual_hex": "0x1.eb851eb851eb9p-7",
+            "errors": [
+              "frame.seam"
+            ],
+            "nested_division": 0.015000000000000001,
+            "single_division": 0.015
+          },
+          {
+            "file": "seam-55081.mkv",
+            "raw_sha256": "4ebe61460d8fdea918a0445a3b7b2f8dccd346e19ff0c7062b3166b64620d308",
+            "offset": 1,
+            "endpoint_sum": 55081,
+            "exact_seam": "55081/3672000",
+            "expected_pass": false,
+            "qualifying_frames": [
+              7,
+              14
+            ],
+            "actual_pass": false,
+            "matches": true,
+            "actual_seam": 0.015000272331154684,
+            "actual_hex": "0x1.eb87678bf4a19p-7",
+            "errors": [
+              "frame.seam"
+            ],
+            "nested_division": 0.015000272331154684,
+            "single_division": 0.015000272331154684
+          }
+        ],
+        "mismatches": [
+          55080
+        ],
+        "agrees": false
+      }
+    },
+    "mask": {
+      "source": "af51b6774848f33c08be443c597958e4d48e8c3a806cca2e38324f823dfbb0ff",
+      "suites": {
+        "native": [
+          54,
+          54,
+          0
+        ],
+        "js": [
+          54,
+          54,
+          0
+        ],
+        "wasm": [
+          54,
+          54,
+          0
+        ],
+        "wasm-gc": [
+          54,
+          54,
+          0
+        ]
+      },
+      "binary": {
+        "bytes": 987648,
+        "sha256": "b82771cd2382986649683ca9a62380c67d187acd98cb06f7d7b72555aa3899dc"
+      },
+      "threshold": {
+        "exe_sha256": "b82771cd2382986649683ca9a62380c67d187acd98cb06f7d7b72555aa3899dc",
+        "script_sha256": "5a1d4b5087d2c54c08e1784a95dd5fbd1a4f0e5e2b7640b250a4fb46a173265b",
+        "profile": {
+          "name": "seam-boundary",
+          "width": 160,
+          "height": 90,
+          "fps": 30,
+          "duration_min": 0.98,
+          "duration_max": 1.02,
+          "max_bytes": 1000000,
+          "video_codec": "ffv1",
+          "pixel_format": "gray",
+          "audio_policy": "forbid",
+          "motion_min": 0.05,
+          "seam_max": 0.015
+        },
+        "flags": [
+          "--jsonl",
+          "--strict-decode",
+          "--scan-motion"
+        ],
+        "native_exit": 2,
+        "scale": 3672000,
+        "exact_limit": "3/200",
+        "limit_hex": "0x1.eb851eb851eb8p-7",
+        "cases": [
+          {
+            "file": "seam-55079.mkv",
+            "raw_sha256": "93634c9145794ebbe53b69765f19e161d8ffa806453b8236bec23a23a465f8ee",
+            "offset": -1,
+            "endpoint_sum": 55079,
+            "exact_seam": "55079/3672000",
+            "expected_pass": true,
+            "qualifying_frames": [
+              7,
+              14
+            ],
+            "actual_pass": true,
+            "matches": true,
+            "actual_seam": 0.014999727668845315,
+            "actual_hex": "0x1.eb82d5e4af357p-7",
+            "errors": [],
+            "nested_division": 0.014999727668845315,
+            "single_division": 0.014999727668845315
+          },
+          {
+            "file": "seam-55080.mkv",
+            "raw_sha256": "ce145b0299cb6051c3ecd68389b02611436db747b804b8d8d74446f89009e09d",
+            "offset": 0,
+            "endpoint_sum": 55080,
+            "exact_seam": "3/200",
+            "expected_pass": true,
+            "qualifying_frames": [
+              7,
+              14
+            ],
+            "actual_pass": false,
+            "matches": false,
+            "actual_seam": 0.015000000000000001,
+            "actual_hex": "0x1.eb851eb851eb9p-7",
+            "errors": [
+              "frame.seam"
+            ],
+            "nested_division": 0.015000000000000001,
+            "single_division": 0.015
+          },
+          {
+            "file": "seam-55081.mkv",
+            "raw_sha256": "4ebe61460d8fdea918a0445a3b7b2f8dccd346e19ff0c7062b3166b64620d308",
+            "offset": 1,
+            "endpoint_sum": 55081,
+            "exact_seam": "55081/3672000",
+            "expected_pass": false,
+            "qualifying_frames": [
+              7,
+              14
+            ],
+            "actual_pass": false,
+            "matches": true,
+            "actual_seam": 0.015000272331154684,
+            "actual_hex": "0x1.eb87678bf4a19p-7",
+            "errors": [
+              "frame.seam"
+            ],
+            "nested_division": 0.015000272331154684,
+            "single_division": 0.015000272331154684
+          }
+        ],
+        "mismatches": [
+          55080
+        ],
+        "agrees": false
+      }
+    }
+  }
+}

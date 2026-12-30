@@ -4,6 +4,8 @@
 
 ## Native CLI preview
 
+The [integer experiment](bench/integer/README.md) compares four MoonBit targets with handwritten Node and C. We kept the original implementation after the cross-platform trials. A separate [seam threshold rehearsal](bench/seam/README.md) documents a known false rejection at exactly 1.5% and tests evidence compatibility in a disposable copy.
+
 The [paired field study](bench/paired/README.md) separates implementation comparisons from the effect of loop fusion. It includes 17 additional camera recordings, independent reference measurements, two blinded AI reviews, known temporal edits and all timing rows. See the [reproduction guide](bench/paired/REPRODUCE.md).
 
 This branch keeps the published 0.3.0 library and Node workflow available. Its new [MoonBit CLI](NATIVE.md) runs without Node or Python after compilation. FFmpeg and ffprobe must be on PATH. Use a current MoonBit toolchain with core/async, Python 3.10+ for the build helper and a C compiler (Windows requires an x64 MSVC developer prompt with Windows SDK).

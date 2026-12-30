@@ -1,0 +1,480 @@
+{
+  "sources": {
+    "base": "78d58289475cc5a4ae2da446fa4d2cf7419cf7de",
+    "native_sha256": "d5d74cfdf494acacb5b768a425c543bcf55e340352e7b42bfea5d7efaba482d8",
+    "mask_sha256": "af51b6774848f33c08be443c597958e4d48e8c3a806cca2e38324f823dfbb0ff",
+    "helpers": {
+      "cli.py": "50dca671ec09260c7ccd56b758973cd4369fe2f69bb28f43393ee155e33efc43",
+      "variant.py": "a4dea1e3df566d70fce28b1eb4f494c9a2b6f97dff88723c9f111a064c9a1057",
+      "sign_probe.py": "6a2d3b0e4648b1407aac89268c301e05cf3a89139fb6903efa1d3b6ff48acdf1",
+      "cli_pair.py": "95c537a0916a5fccd3a2306e2720f9ff6c269e530e14032f309304ecb8aa6267",
+      "edits.py": "361293401dd0fe3fdedc3dcc6c784f123e6f027ca75dea0defb7e18e856864e9",
+      "holdout_cli.py": "f28a1dd580fd4060423ed70cdaf90a87e3e17f24a37c1bb02cbadbe64c5d8606",
+      "holdout_prepare.py": "f5959585cae7a871e660239c2a740521c43451186f81b1d8f97de8845fe78a1d",
+      "holdout_oracle.py": "0eb43c165a2dc08dfdfac8c7a7dd9bea44b29dee43a3f832e07b6308ecff7f73",
+      "field-batch.json": "ff5f4ea2d02cf27be4f3ade9115ebb736e76508dc3c07bd40351abe87d63bf6a"
+    }
+  },
+  "seed": 315793,
+  "flags": [
+    "--strict-decode",
+    "--scan-motion",
+    "--jsonl"
+  ],
+  "environment": {
+    "system": "Linux",
+    "release": "7.0.0-1024-azure",
+    "arch": "x86_64",
+    "logical_cpus": 4,
+    "python": "3.12.16",
+    "numpy": "2.5.3",
+    "moonc": "1.0.0-rc3+59b6157b9",
+    "ffmpeg": "8.0.1-3ubuntu2",
+    "ffprobe": "8.0.1-3ubuntu2",
+    "system_cc": "15.2.0-16ubuntu1"
+  },
+  "binaries": {
+    "abs": {
+      "bytes": 1683688,
+      "sha256": "bd418c337cc5a5a1928a62cba46b0b1836f7aa1e73204070ffbb0d56882e6666"
+    },
+    "mask": {
+      "bytes": 1683688,
+      "sha256": "3a635b6067a8a556ddf152b1a7f9a947ba31acc2eab361925a14d775a8e9599e"
+    }
+  },
+  "rows": [
+    {
+      "pair": 0,
+      "mode": "abs",
+      "ns": 15589470223,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 0,
+      "mode": "mask",
+      "ns": 15685879648,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 1,
+      "mode": "abs",
+      "ns": 15607859848,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 1,
+      "mode": "mask",
+      "ns": 15569404083,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 2,
+      "mode": "mask",
+      "ns": 15640513434,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 2,
+      "mode": "abs",
+      "ns": 15551600655,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 3,
+      "mode": "mask",
+      "ns": 15564269330,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 3,
+      "mode": "abs",
+      "ns": 15579554246,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 4,
+      "mode": "abs",
+      "ns": 15466136975,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 4,
+      "mode": "mask",
+      "ns": 15468405888,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 5,
+      "mode": "mask",
+      "ns": 15446172327,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 5,
+      "mode": "abs",
+      "ns": 15490491541,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 6,
+      "mode": "abs",
+      "ns": 15447487019,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 6,
+      "mode": "mask",
+      "ns": 15426814492,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 7,
+      "mode": "abs",
+      "ns": 15471901387,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 7,
+      "mode": "mask",
+      "ns": 15633896614,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 8,
+      "mode": "mask",
+      "ns": 15408126988,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 8,
+      "mode": "abs",
+      "ns": 15587111698,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 9,
+      "mode": "abs",
+      "ns": 15655801626,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 9,
+      "mode": "mask",
+      "ns": 15828578685,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 10,
+      "mode": "mask",
+      "ns": 15457354315,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    },
+    {
+      "pair": 10,
+      "mode": "abs",
+      "ns": 15510398748,
+      "exit": 2,
+      "sha256": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "count": 17
+    }
+  ],
+  "proof": {
+    "abs": {
+      "evidence.jsonl": "89c32f058bb6fe2bda5d88a23bd21d2fb0328bf5cfdf515405858b7a494617ef",
+      "replay.jsonl": "7e903029262033cca5eae8ff6d6fcf9cea5bb647b2bca8d0231383b7f0ea9b3b",
+      "report.txt": "fd637a041730167a8f52e361a97c7c282968596ddf361184ebd406146ce02c65",
+      "profile.json": "5933c3e1322d04083e3bef07ed2c304106efae0d46ae919336a36c9f2007a30e",
+      "results.jsonl": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "check": "745f3d9bad6d0eb1861b5919ada12fefa07cb071c2d6d3e1e8943e8869cde597",
+      "controls": "4e25ff5d2854a8d953bac5f3486abde3ecfc506f05197bce415fb1b78c349cac"
+    },
+    "mask": {
+      "evidence.jsonl": "89c32f058bb6fe2bda5d88a23bd21d2fb0328bf5cfdf515405858b7a494617ef",
+      "replay.jsonl": "7e903029262033cca5eae8ff6d6fcf9cea5bb647b2bca8d0231383b7f0ea9b3b",
+      "report.txt": "fd637a041730167a8f52e361a97c7c282968596ddf361184ebd406146ce02c65",
+      "profile.json": "5933c3e1322d04083e3bef07ed2c304106efae0d46ae919336a36c9f2007a30e",
+      "results.jsonl": "b72186d5cbbd18495f3be83f3b1a96c0df03e5b8f10a7cbf4f69520b6507af97",
+      "check": "745f3d9bad6d0eb1861b5919ada12fefa07cb071c2d6d3e1e8943e8869cde597",
+      "controls": "4e25ff5d2854a8d953bac5f3486abde3ecfc506f05197bce415fb1b78c349cac"
+    }
+  },
+  "inputs": {
+    "index": {
+      "v01": {
+        "file": "fire.webm",
+        "frames": 206,
+        "sha256": "7716b29457cb34efde60a0b01f065c4b97889cb97a10f715c19333ae21af3675"
+      },
+      "v02": {
+        "file": "reservoir.webm",
+        "frames": 301,
+        "sha256": "ab39f856e71453583d9b668476fa0b27bec0675f914f8d71ec1944e5a80f93fa"
+      },
+      "v03": {
+        "file": "tilia.webm",
+        "frames": 109,
+        "sha256": "c0dd55f765643cb0639f48109dced1bf19b6bde30980fe6a43a4ab8bbf730496"
+      },
+      "v04": {
+        "file": "flood.webm",
+        "frames": 297,
+        "sha256": "ae2b4d49c2086ed6924986c6af191ef98e1762c3f6624cdbfc3026fb39e49e5d"
+      },
+      "v05": {
+        "file": "aurora.webm",
+        "frames": 15,
+        "sha256": "bab801848bccadadc96ba34bffbf600f0228c5412d6a80287a8287ff4923bd39"
+      },
+      "v06": {
+        "file": "display.webm",
+        "frames": 300,
+        "sha256": "18a533f0fbc4ebcb8253b2408ab178eda25ca29451224fdde2500cdd3bbce6b2"
+      },
+      "v07": {
+        "file": "falls.webm",
+        "frames": 192,
+        "sha256": "6610dd0116856806d2f85cfab3f405b693e353df3bd17ee8cd2d64affc42e514"
+      },
+      "v08": {
+        "file": "clouds.webm",
+        "frames": 373,
+        "sha256": "515f32078b50a63ae710a2333c60297e8f443540f74407d8f7e32f0b9b9d9dab"
+      },
+      "v09": {
+        "file": "rain.webm",
+        "frames": 465,
+        "sha256": "a5a29089cb4562d10238f15656940ccea27648c9006a787b0f00b04ace1bf86d"
+      },
+      "v10": {
+        "file": "petunia.webm",
+        "frames": 390,
+        "sha256": "d6571d6f016c2dfc0d7e642e6ffa105cb700f6b6d506d67fe5699229f78f53f6"
+      },
+      "v11": {
+        "file": "beach.webm",
+        "frames": 365,
+        "sha256": "b228efe5586e03322d59d1a675056c20a6c4ed57be238b8efc2a53c6a92b3c1a"
+      },
+      "v12": {
+        "file": "snow.webm",
+        "frames": 600,
+        "sha256": "96830d2e2bfc7bdeed77fe1110fb61405e341717339a69edc8e5dfee3b391fc0"
+      },
+      "v13": {
+        "file": "water.webm",
+        "frames": 103,
+        "sha256": "0066969db357c2afa61004796e5445522e7a83deff3527160109c215ab540e8a"
+      },
+      "v14": {
+        "file": "motorsport.webm",
+        "frames": 591,
+        "sha256": "6676de717a51f5247f17914f5a7f59f4c67ce629bcd7a4a4c2cf9534d8035398"
+      },
+      "v15": {
+        "file": "ruru.webm",
+        "frames": 281,
+        "sha256": "5258a8747e7fd6aa8b0225acdc3b03ef00581f9f34011ce1edb57e63cd884752"
+      },
+      "v16": {
+        "file": "tortoise.webm",
+        "frames": 754,
+        "sha256": "1315990194d2b23cb927a409a72f20272e949b3acc38f2a04566b1d2d91e3dca"
+      },
+      "v17": {
+        "file": "waves.webm",
+        "frames": 114,
+        "sha256": "210944fc7b39cce2be1dd54ca7c0ba4c354cbba8dc232a47b7f76b6cfef3b93e"
+      }
+    },
+    "controls": {
+      "v01-hold.mkv": "5eaffbb0a05abceb47b546986b5da9f110b67ed3a7a5ced05d5ccbd9cd80fc79",
+      "v01-flash.mkv": "38a9602e4abd656dfea1f4b2ead410c77583b9cbaf93404617357f5e94a3e177",
+      "v01-brief.mkv": "5c35d5b828d0620946f4a32930179a515cd90c0e0341bade9000edc30d660e10",
+      "v01-long.mkv": "b180f19a37ddba47aeb278a8e183c846f9926193eebfb99d1b6f78d0ae5080ee",
+      "v01-cut.mkv": "19baad469c73086e844d8fa3c91cfcdf6a78b8fa5067e0b5fb401dcea7a36537",
+      "v01-local.mkv": "b210af4f87a3b547358d2e6231313b3be7983579ef5cfdf8ed90373b582546d0",
+      "v01-two.mkv": "2e96865d4fa27453c95f0a8cfc93a7f1c45a15bacab30fd6be640bdb63e80e38",
+      "v02-hold.mkv": "27181754038fd7bbc6e84f3a78fbd1d5fb95f87563a978326a374b1b4c136085",
+      "v02-flash.mkv": "2787da033fe9efdaf13287f0019763ed723305ec74424cb9d9447ff611e791ee",
+      "v02-brief.mkv": "b1743d989f3be55b365e14d8b20338f80ca4d236682a748c3982d3d3f5731373",
+      "v02-long.mkv": "3be0a0ef49a0e5de6b8e2b9cb99e4d3bf59022e8b2e62632949828821945e0b4",
+      "v02-cut.mkv": "6c883b386861a34c2ac40a98c1eea12b0f06173b7f24be630599bd7516d8cd14",
+      "v02-local.mkv": "fd64792a06d3383f1a2ecbfe87cb00923b31672fc6d9b2748dc7a1c2c2136b1a",
+      "v02-two.mkv": "6c75b6c3d5450eaf4808982bbae47cf392cede31af67cfc1ab4dabbafffb3271",
+      "v03-hold.mkv": "a22303a4fb73c4150c3353e0defb219faec0c56bd919a0cb4fc7a72fb1aa2dad",
+      "v03-flash.mkv": "100f07de8369547a5218102c292e177bb3116a2e80d1545b2df36c6b3ba8fae4",
+      "v03-brief.mkv": "cc7955a4666eee9736d5adf2868ffa14641bf8bd5e54990f575d528ee154a43d",
+      "v03-long.mkv": "861852f4e269c48c877d08e2b7314048c9d27e58e7f651f9d654ff40c17c6459",
+      "v03-cut.mkv": "ff044e97bb114c16554272d501b8c15001b669ab95a634c59949e6a55776de85",
+      "v03-local.mkv": "fe3a8c03a6344159cfc8b303d2763e7f74386cecfd2372c21fbfaea17ad21050",
+      "v03-two.mkv": "108154bdb22c45fb174cfe10cae68d18e355c5305676bb344a9fb162e6c466ee",
+      "v04-hold.mkv": "3bfd82f953261304d6123dcbacbed5fe050798299106c34abbae3c0a7aa164dc",
+      "v04-flash.mkv": "02b7a104aad83caf8e938e1a7b3eb7341ff5427845777ab4414bc54acbe8015f",
+      "v04-brief.mkv": "2767873e1f6f55e1eb5f96fef6744de6ce25924a817347569ae2e80781818886",
+      "v04-long.mkv": "a26c91f012957bd8cfec7bd893875b1ca9ef0e62b4090f239e1429d6d03c41be",
+      "v04-cut.mkv": "9ba7b76d6f57ec39b16c66f78cbf7bbba9d605e40dac09727c6ea38640fa175b",
+      "v04-local.mkv": "db25fcadf97033c5f7636aacff9ecf1aa0395c08b51fd279e3b7f858f55e9902",
+      "v04-two.mkv": "64e69993efebf3bc2c928e5151bbc706c40b72edd36ef3b8f494f04a388cafd4",
+      "v05-hold.mkv": "06522312eace37ffdc26c78df4d3f58b4696190b4a7dcb38d274edeb7f8ee21e",
+      "v05-flash.mkv": "47fbbe920afa6921afb355290dd2a0a0b3f11979d73646ff8d0d3d46b5dd9542",
+      "v05-brief.mkv": "b3dd5e8d888950b764c2fa42843268d12726f0111480818f483f0fb645361572",
+      "v05-long.mkv": "450b4a69fec76d7bc631714e74bcdcecabe0542dc11fadc54626ab4fdb6e992b",
+      "v05-cut.mkv": "78d8869ea91bdc500d27b85603957634755b9cd6dd37db75c18cc831d9047117",
+      "v05-local.mkv": "dcf3806f227c209638e05ba2d46d6ed21336e35e5ba820bd17fcabb4b65ac0bb",
+      "v05-two.mkv": "0a1584d668d892a472a673edaa82c82ac0f9bc705c5d999750ab9b72cf79cf5e",
+      "v06-hold.mkv": "21d02e252e0d50142064717ea688a0a8de0527bfde1fe90d0867bd027bd1cba8",
+      "v06-flash.mkv": "eca6141b9776c2821960d75c4c61e74debaa6ee07b3ea18fb84567b69e572ee6",
+      "v06-brief.mkv": "ba07f36c95a690cf68f80cb6099ab747d87b71d8a9d91d9716dfad89125b3008",
+      "v06-long.mkv": "10e6b3999edb7666afdb5b66cd35439ebeebe0883093a9e04f48cb9d7870721f",
+      "v06-cut.mkv": "0452b461b4061b858d70c603d130af389dfef16e1094f2ac702aba2d07a6b4a7",
+      "v06-local.mkv": "b5777c2ce951735de675747977b137a4014bfee92d1b992ac0b2b1c6d915905b",
+      "v06-two.mkv": "048f50d8ceafb9c0635835b12f4bcdc9fc58f17dfbfd0f2d525ab9d9a2e86ca2",
+      "v07-hold.mkv": "fcf0df898edd715869b7beabbedcb0165ad2cdc4e256ac8190559a29f7c03e82",
+      "v07-flash.mkv": "1ac9f30ed0801bfd477cce3a1822b8c45cd964c18538267ba0c7aeb9120118ca",
+      "v07-brief.mkv": "09cd0cb89b262a13c968476538b0466d32a33778512cc59b5a321b9ec271eac9",
+      "v07-long.mkv": "c8c2ecc77eb412b4cef15a21aedbf904c7c9703042ba5d908dfaf7f6acb4c13f",
+      "v07-cut.mkv": "adb40f4e9ca110363888a0353e838dfc13a09a38b17f470e645a8e30185485fa",
+      "v07-local.mkv": "38761f410c08d12c2029bc261d0c13904173ad1e4fe3c4ef9656735463da11f3",
+      "v07-two.mkv": "7b7fdc4fac45ac6342b4830cf8e54cf0bf6cd4fa9fe4043bce987372f3702361",
+      "v08-hold.mkv": "7f0fc826a8ef7e2bdb4b302c0482862e92784e4678d5770c8a9168158d4ac0ea",
+      "v08-flash.mkv": "3af17de5dfd65060767cb1d0056ef8d93dfd565ba51534f127de09874a2da11e",
+      "v08-brief.mkv": "d78eda6be05f42298e8ee93d32cf53d6201b9e9b4a987b94fbe951acb267a64d",
+      "v08-long.mkv": "fb82e3c4db5d0e88cac2eed9dda6dde444d9c22d3006facc9e44a4c284a93bf4",
+      "v08-cut.mkv": "f40613c76ceeb8aca7026b598889c41f2f29a827b5ec1f35286d9623b4a1cad6",
+      "v08-local.mkv": "3e19328a64c25b2e181d6945b9005ccf31ca767b3e28d73a5e57d9635b3296ca",
+      "v08-two.mkv": "0b8ff08893511917d1f274c2d6e238846db7d7532b7380af7bd743ba840be5bb",
+      "v09-hold.mkv": "64a6c317f45c24c06d911a7bb9a913c1eae3353c4fd1da9ebd23729ace18653c",
+      "v09-flash.mkv": "4530377234227235c7ad4fa8aeb7bc52604138c55a2998b571306a4e1692c6e0",
+      "v09-brief.mkv": "22ec7767ab433cf649a7ee6db9cb6eaa508c485c9def0b2286225256681636ec",
+      "v09-long.mkv": "af5a56539c0b47aab3cd8019a581b1ed68ead6c2e6838979e16d517ca019799f",
+      "v09-cut.mkv": "7ee4cc5e5162a5a7f6411d7d19f9c8dc9057db60e2ed6e163fe17171a89c88f8",
+      "v09-local.mkv": "3e6ac2db84858653934ccc3d872fb4455f72d52920ff1e6e67bb0d90ef764289",
+      "v09-two.mkv": "fd650bb139a261868bfb1b6dba13562125458fc3b843068442a9026e2579734e",
+      "v10-hold.mkv": "b785769095060de65b9e991e6db7bfbcd2b68a84c5851a5b6e730e182dcba720",
+      "v10-flash.mkv": "25c511ec59c8685cf3745515fb3d3b76cfc9e19985ed3b2b0065a161766585c3",
+      "v10-brief.mkv": "78a43b56a904eef085bba874e0a1112a93b240352155fe1ff99f063ebc64988a",
+      "v10-long.mkv": "51ee80c56129bc1f161a8e3a0491f67b3b466a49e6ebe2afd2393761d5597748",
+      "v10-cut.mkv": "1e0dd716e0a06252a0787a21304374b601567d62102631bdfe3066893ede88aa",
+      "v10-local.mkv": "20789eee352002ea160494693aac9695463099acda4be567d670dc66b44fdf7f",
+      "v10-two.mkv": "c19011c2556415a65d4b162b522be9660d80c332388a9f3ee707fda312df4815",
+      "v11-hold.mkv": "4273c95cf6b78323f21b9d93e8fb4efb7075dc45697127c5295c56a2e60cc9c3",
+      "v11-flash.mkv": "02e204f638a336068ca6a4a36e9f747603a31d50728fdb9caac9cb974eb803b4",
+      "v11-brief.mkv": "05740d05fb8b1ba19edf8f5f2509b97f1fa0ee5e0cd2ffbd547787292a2305be",
+      "v11-long.mkv": "f867af8fb660d23ef56e6085a76c582da25b15928516be59719152aefd5d5e56",
+      "v11-cut.mkv": "ca6cffcd1f3f33f5c0f20d30352f642d2395e49f10ea27b5f055b6458eae56bf",
+      "v11-local.mkv": "2f12db8145cbb1b0cd1f11383c59024fc24e2fafd2e4170a6ba4d716a9f379a0",
+      "v11-two.mkv": "b67a28d2713605a62e432eabb56fbb2e3c4def4e8b975c75f8346fc927f602ef",
+      "v12-hold.mkv": "8e38b9faa93176c00d04727a68dba7ead9246a2cd2e56f3060766f24a8b03501",
+      "v12-flash.mkv": "2ebb4f5aca79a6db2547d459a07bdd622953d3758f785f43ee074b274efd0488",
+      "v12-brief.mkv": "b0104ef4006bc323e0dcc977fa21998408b6782973a2e1dd6e8b061717be62ea",
+      "v12-long.mkv": "ab25d93729fa2ef5441ed37135387586fd2f02d9cd976c4ee8ec1ed61a27668b",
+      "v12-cut.mkv": "26932f2a85f3e44fe3999c37111c16b4e3c5d2947be7d0c52e5f12d55c19dc35",
+      "v12-local.mkv": "a566335bed870e035263e7e373ebd6f1e9acec39dce3874d9cf4c34153541f06",
+      "v12-two.mkv": "f68d78cd37358695d1ad3e541582fac0634dadfd9c0da0c6035aaa33e868da49",
+      "v13-hold.mkv": "1e568292fc53f0eb09d74cfb737da6ba4f75ea8f2ef3ac7312f263367c608c5a",
+      "v13-flash.mkv": "c14d89909771d04c3ecbdda77540b6e29dadabf0ec065a68e381f60c51b66a07",
+      "v13-brief.mkv": "beba938a7bbfc6a352a044acebf62fbe42c548215c1f4fe5b90333bcb966845b",
+      "v13-long.mkv": "4b3904389cad5380837a765202f391d56ed12f3a05030911423609ded90e9b95",
+      "v13-cut.mkv": "ea6d297cd17e4743151b5210dc340a556af41d0ed9f341b2512d9778b5a23661",
+      "v13-local.mkv": "4a6b9555d268b1b1caaa5312d9469e4ea90629e7d67d51419410631ae92b73d0",
+      "v13-two.mkv": "6b0cb45ab00a78d09cf3f86fa70864fa599cbb9fe9e8cbe6caa5f61edccc60f5",
+      "v14-hold.mkv": "eabe8c118be81748f8a826d7745c0cace2d640a6d88919e2c292b580684e9588",
+      "v14-flash.mkv": "3b0f362707b560d7f82f7b94eaf12c755229932f81cc021cef04c8a5d69a3aa7",
+      "v14-brief.mkv": "315ceb6cfd027e18146025304f82ca6e026532791019a903428fe8ab573b2654",
+      "v14-long.mkv": "e612d034112f2e96ca869918b21385591695377f28ef5bff07c1b0d1811e6e14",
+      "v14-cut.mkv": "5d9dd6e73063e06b1384187eb2877a8094c4381e75d0a45a5afa598539907581",
+      "v14-local.mkv": "21d82e5a20e90f6744c53c99544d0d339a09e58f5b8116f049c576b252ad9e3c",
+      "v14-two.mkv": "2d2c8648570f099334b5489a4389d564048e58854816dbec6c6af15980b0fb0e",
+      "v15-hold.mkv": "ed87667d427289e1d1a1e00afdca0f4b89f37d900c0f68ce29ab9cd20d5cdb05",
+      "v15-flash.mkv": "7a5c84fb468bab4c0bdf99fb969fccf3194c469433d084ab29c2e0d0cf870e49",
+      "v15-brief.mkv": "470ebda71ad27eae5399818c5e2a8d5038292dca1ffdfb8306020b499054e7a1",
+      "v15-long.mkv": "8e320ad6a212a99943b11f09388942f9f448836f01911a2348e45f49bee9eab9",
+      "v15-cut.mkv": "6f0ff157c4a8eea9aec2d52653cf21f42f11fec6efb59a7f830db6de4c4f51ad",
+      "v15-local.mkv": "92d5e583cf8082a379c79fb6fd1c648e1e6d2929a25890f106394a02c73391c9",
+      "v15-two.mkv": "42cf17066304faaaddb5657d76082c8adea182a36d04cf2be642f8da6711dbae",
+      "v16-hold.mkv": "6753a550a4986c136748962d1ccd5ad4e2c9a8654e48817b921b38a83f95bc55",
+      "v16-flash.mkv": "2ed316bb4c59f0215a7969030f99d28610344596d044670002208d8f1a790b7e",
+      "v16-brief.mkv": "cb7049b720fca2af96288d59d52aae57d5b6eced0334d867277bf5cc00e4ec3c",
+      "v16-long.mkv": "daf73625619d971d33311fcb57f2171ea552885d43b9cd320fddb1c4fe794f2e",
+      "v16-cut.mkv": "53cddaea3c86f0ebe971aa5c00c3af16e4d891935e716cdf4d1588f0b71e1ee3",
+      "v16-local.mkv": "0a65a8808c228e0c704532bf088b628684dae7d794b67975da762864753aea01",
+      "v16-two.mkv": "c31800ba391d0de2a9e3f4ed26d5b4878d73eed837316306dffc563802a44ef2",
+      "v17-hold.mkv": "cb0888a3420cd89c3e9bfee2f12753455798e0aef55f9f0ba4028e28fa79b0de",
+      "v17-flash.mkv": "16bd726a409796761e734d808f4e1728720877d1b71d407135e21beffabfa7da",
+      "v17-brief.mkv": "97a75782be3810a04b45d167af73b34fb21884b6771763cfc2a5c84205bc8642",
+      "v17-long.mkv": "382796243c0b4a280da3a8bfe20467c1f77ec5aa3d92b33f272aa2b7f9a61066",
+      "v17-cut.mkv": "80913254aa3db4e2254ff38e58c6f25bf0dcfa4eab97bc3f66dba30d05a4e7fa",
+      "v17-local.mkv": "0639118fb32f46f14a68773efe7129e7fd5f23937320439c390ecf8f922e76fa",
+      "v17-two.mkv": "9640fb05cacdf223e3365cd964e620efa187732cae14fb79c9bd25baa2ee98af"
+    },
+    "oracle_sha256": "3d9782d37fe2e4377aa4cf9439705a8f773f178033ef28b22b7ffacc9e6ae3cc"
+  },
+  "summary": {
+    "abs": {
+      "p50_ms": 15530.9997015,
+      "p95_ms": 15655.801626,
+      "p50_files_s": 1.0945869704050275
+    },
+    "mask": {
+      "p50_ms": 15516.337608999998,
+      "p95_ms": 15828.578685,
+      "p50_files_s": 1.0956298228660497
+    },
+    "wins": {
+      "abs": 4,
+      "mask": 6,
+      "tied": 0
+    },
+    "median_abs_over_mask": 1.001161045116328
+  },
+  "coverage": {
+    "originals": 17,
+    "originals_passed": 0,
+    "controls": 119,
+    "controls_passed": 51
+  },
+  "checksum": "60bf97131fd928df09e970d2dabdbcc5b277091824c5621b4cda7e4cfa894428"
+}

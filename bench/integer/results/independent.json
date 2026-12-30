@@ -1,0 +1,390 @@
+{
+  "windows": {
+    "host": "Windows-2025Server-10.0.26100-SP0",
+    "summary_match": {
+      "kernel": true,
+      "cli": true
+    },
+    "design": "850 warm processes / 10200 measured calls / 200 cold / 20 contrasts",
+    "kernel_input_id": "e8aaddfb3316d46a9b02ca5c1d0373e4de3bb66e582785583897f8bbfe12d643",
+    "cli_different_gray_inputs": [
+      "v03",
+      "v07",
+      "v11",
+      "v15",
+      "v17"
+    ],
+    "kernel_abs_over_mask": {
+      "native": {
+        "median": 0.982825,
+        "ci95": [
+          0.98177,
+          0.98385
+        ],
+        "tail6": 0.982887,
+        "wins": 0,
+        "median_ge_0.97": true,
+        "hosted_lower_gt_1.03": false,
+        "lower_unrounded": 0.9817737842539541
+      },
+      "js": {
+        "median": 1.861467,
+        "ci95": [
+          1.63625,
+          2.11918
+        ],
+        "tail6": 1.862788,
+        "wins": 17,
+        "median_ge_0.97": true
+      },
+      "wasm": {
+        "median": 1.094687,
+        "ci95": [
+          1.09429,
+          1.09542
+        ],
+        "tail6": 1.094557,
+        "wins": 17,
+        "median_ge_0.97": true
+      },
+      "wasm-gc": {
+        "median": 2.17728,
+        "ci95": [
+          1.84643,
+          2.57834
+        ],
+        "tail6": 2.177966,
+        "wins": 17,
+        "median_ge_0.97": true
+      }
+    },
+    "cli_A_abs_B_mask": {
+      "all": {
+        "n": 10,
+        "abs_over_mask": 0.99700536,
+        "mask_change_pct": 0.300428,
+        "mask_wins": 2,
+        "mask_minus_abs_ms": 58.2415,
+        "regression_le_3pct": true,
+        "inverse_summary_change_pct": 0.300364
+      },
+      "AB": {
+        "n": 5,
+        "abs_over_mask": 0.99620452,
+        "mask_change_pct": 0.380994,
+        "mask_wins": 0,
+        "mask_minus_abs_ms": 74.1051
+      },
+      "BA": {
+        "n": 5,
+        "abs_over_mask": 0.9978062,
+        "mask_change_pct": 0.219863,
+        "mask_wins": 2,
+        "mask_minus_abs_ms": 42.3779
+      }
+    },
+    "gates": {
+      "native_lower_gt_1.03_if_hosted": false,
+      "all_backend_medians_ge_0.97": true,
+      "paired_median_mask_over_abs_le_1.03": true,
+      "suites_and_variant_parity": true,
+      "exact_seam_mismatches_per_variant": [
+        55080
+      ],
+      "exact_seam_correct": false,
+      "unreconstructed_kernel_hashes": []
+    },
+    "scope": "Single host only. No cross-host promotion decision. No media replay."
+  },
+  "linux": {
+    "host": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "summary_match": {
+      "kernel": true,
+      "cli": true
+    },
+    "design": "850 warm processes / 10200 measured calls / 200 cold / 20 contrasts",
+    "kernel_input_id": "e8aaddfb3316d46a9b02ca5c1d0373e4de3bb66e582785583897f8bbfe12d643",
+    "cli_different_gray_inputs": [],
+    "kernel_abs_over_mask": {
+      "native": {
+        "median": 0.809197,
+        "ci95": [
+          0.80807,
+          0.81273
+        ],
+        "tail6": 0.810994,
+        "wins": 0,
+        "median_ge_0.97": false,
+        "hosted_lower_gt_1.03": false,
+        "lower_unrounded": 0.8080657549594163
+      },
+      "js": {
+        "median": 2.417751,
+        "ci95": [
+          2.05442,
+          2.75979
+        ],
+        "tail6": 2.404873,
+        "wins": 17,
+        "median_ge_0.97": true
+      },
+      "wasm": {
+        "median": 1.024405,
+        "ci95": [
+          1.02196,
+          1.02683
+        ],
+        "tail6": 1.021711,
+        "wins": 17,
+        "median_ge_0.97": true
+      },
+      "wasm-gc": {
+        "median": 2.812472,
+        "ci95": [
+          2.41773,
+          3.44555
+        ],
+        "tail6": 2.793162,
+        "wins": 17,
+        "median_ge_0.97": true
+      }
+    },
+    "cli_A_abs_B_mask": {
+      "all": {
+        "n": 10,
+        "abs_over_mask": 1.00116105,
+        "mask_change_pct": -0.115967,
+        "mask_wins": 6,
+        "mask_minus_abs_ms": -17.9787,
+        "regression_le_3pct": true,
+        "inverse_summary_change_pct": -0.11597
+      },
+      "AB": {
+        "n": 5,
+        "abs_over_mask": 0.99985332,
+        "mask_change_pct": 0.01467,
+        "mask_wins": 2,
+        "mask_minus_abs_ms": 2.2689
+      },
+      "BA": {
+        "n": 5,
+        "abs_over_mask": 1.00286927,
+        "mask_change_pct": -0.286106,
+        "mask_wins": 4,
+        "mask_minus_abs_ms": -44.3192
+      }
+    },
+    "gates": {
+      "native_lower_gt_1.03_if_hosted": false,
+      "all_backend_medians_ge_0.97": false,
+      "paired_median_mask_over_abs_le_1.03": true,
+      "suites_and_variant_parity": true,
+      "exact_seam_mismatches_per_variant": [
+        55080
+      ],
+      "exact_seam_correct": false,
+      "unreconstructed_kernel_hashes": []
+    },
+    "scope": "Single host only. No cross-host promotion decision. No media replay."
+  },
+  "macos": {
+    "host": "macOS-15.8.3-arm64-arm-64bit",
+    "summary_match": {
+      "kernel": true,
+      "cli": true
+    },
+    "design": "850 warm processes / 10200 measured calls / 200 cold / 20 contrasts",
+    "kernel_input_id": "e8aaddfb3316d46a9b02ca5c1d0373e4de3bb66e582785583897f8bbfe12d643",
+    "cli_different_gray_inputs": [
+      "v01",
+      "v02",
+      "v03",
+      "v04",
+      "v05",
+      "v06",
+      "v07",
+      "v08",
+      "v09",
+      "v10",
+      "v11",
+      "v12",
+      "v13",
+      "v14",
+      "v15",
+      "v16",
+      "v17"
+    ],
+    "kernel_abs_over_mask": {
+      "native": {
+        "median": 0.997294,
+        "ci95": [
+          0.98972,
+          1.02694
+        ],
+        "tail6": 0.987995,
+        "wins": 7,
+        "median_ge_0.97": true,
+        "hosted_lower_gt_1.03": false,
+        "lower_unrounded": 0.9897209858593439
+      },
+      "js": {
+        "median": 2.106221,
+        "ci95": [
+          1.86508,
+          2.24367
+        ],
+        "tail6": 2.083299,
+        "wins": 17,
+        "median_ge_0.97": true
+      },
+      "wasm": {
+        "median": 1.088269,
+        "ci95": [
+          1.07718,
+          1.10265
+        ],
+        "tail6": 1.091269,
+        "wins": 16,
+        "median_ge_0.97": true
+      },
+      "wasm-gc": {
+        "median": 2.164769,
+        "ci95": [
+          2.05316,
+          2.78324
+        ],
+        "tail6": 2.123297,
+        "wins": 17,
+        "median_ge_0.97": true
+      }
+    },
+    "cli_A_abs_B_mask": {
+      "all": {
+        "n": 10,
+        "abs_over_mask": 0.99343161,
+        "mask_change_pct": 0.661831,
+        "mask_wins": 4,
+        "mask_minus_abs_ms": 98.5925,
+        "regression_le_3pct": true,
+        "inverse_summary_change_pct": 0.661182
+      },
+      "AB": {
+        "n": 5,
+        "abs_over_mask": 0.99595403,
+        "mask_change_pct": 0.406241,
+        "mask_wins": 2,
+        "mask_minus_abs_ms": 61.8324
+      },
+      "BA": {
+        "n": 5,
+        "abs_over_mask": 0.9909092,
+        "mask_change_pct": 0.91742,
+        "mask_wins": 2,
+        "mask_minus_abs_ms": 135.3527
+      }
+    },
+    "gates": {
+      "native_lower_gt_1.03_if_hosted": false,
+      "all_backend_medians_ge_0.97": true,
+      "paired_median_mask_over_abs_le_1.03": true,
+      "suites_and_variant_parity": true,
+      "exact_seam_mismatches_per_variant": [
+        55080
+      ],
+      "exact_seam_correct": false,
+      "unreconstructed_kernel_hashes": []
+    },
+    "scope": "Single host only. No cross-host promotion decision. No media replay."
+  },
+  "laptop": {
+    "host": "Windows-11-10.0.29728-SP0",
+    "summary_match": {
+      "kernel": true,
+      "cli": true
+    },
+    "design": "850 warm processes / 10200 measured calls / 200 cold / 20 contrasts",
+    "kernel_input_id": "e8aaddfb3316d46a9b02ca5c1d0373e4de3bb66e582785583897f8bbfe12d643",
+    "cli_different_gray_inputs": [],
+    "kernel_abs_over_mask": {
+      "native": {
+        "median": 2.055621,
+        "ci95": [
+          1.74357,
+          2.38923
+        ],
+        "tail6": 2.06517,
+        "wins": 17,
+        "median_ge_0.97": true,
+        "hosted_lower_gt_1.03": true,
+        "lower_unrounded": 1.743565457315818
+      },
+      "js": {
+        "median": 2.237482,
+        "ci95": [
+          1.98825,
+          2.44035
+        ],
+        "tail6": 2.279332,
+        "wins": 17,
+        "median_ge_0.97": true
+      },
+      "wasm": {
+        "median": 0.96882,
+        "ci95": [
+          0.96519,
+          0.97499
+        ],
+        "tail6": 0.965016,
+        "wins": 0,
+        "median_ge_0.97": false
+      },
+      "wasm-gc": {
+        "median": 2.872663,
+        "ci95": [
+          2.47681,
+          3.46251
+        ],
+        "tail6": 2.914925,
+        "wins": 17,
+        "median_ge_0.97": true
+      }
+    },
+    "cli_A_abs_B_mask": {
+      "all": {
+        "n": 10,
+        "abs_over_mask": 1.0222779,
+        "mask_change_pct": -2.179168,
+        "mask_wins": 10,
+        "mask_minus_abs_ms": -209.8962,
+        "regression_le_3pct": true,
+        "inverse_summary_change_pct": -2.179241
+      },
+      "AB": {
+        "n": 5,
+        "abs_over_mask": 1.02138972,
+        "mask_change_pct": -2.094178,
+        "mask_wins": 5,
+        "mask_minus_abs_ms": -206.7226
+      },
+      "BA": {
+        "n": 5,
+        "abs_over_mask": 1.02422213,
+        "mask_change_pct": -2.364929,
+        "mask_wins": 5,
+        "mask_minus_abs_ms": -234.7621
+      }
+    },
+    "gates": {
+      "native_lower_gt_1.03_if_hosted": true,
+      "all_backend_medians_ge_0.97": false,
+      "paired_median_mask_over_abs_le_1.03": true,
+      "suites_and_variant_parity": true,
+      "exact_seam_mismatches_per_variant": [
+        55080
+      ],
+      "exact_seam_correct": false,
+      "unreconstructed_kernel_hashes": []
+    },
+    "scope": "Single host only. No cross-host promotion decision. No media replay."
+  }
+}

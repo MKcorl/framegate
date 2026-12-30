@@ -1,0 +1,92 @@
+name: Recheck integer experiment evidence
+on:
+  push:
+    branches: [experiment/integer-scan]
+    paths:
+      - .github/workflows/integer-records.yml
+      - bench/integer/results/**
+      - bench/integer/review/**
+      - bench/seam/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Independently reproduce the statistics and negative results
+        run: |
+          python -I -B -X utf8 bench/integer/review/run.py
+          python -I -B -X utf8 bench/integer/review/test_archive.py
+      - name: Check original outputs, hashes and trial order for all four machines
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.5.3
+          for host in windows linux macos laptop; do
+            base="bench/integer/results/$host"
+            python -I -B -X utf8 bench/integer/kernel.py "$base/kernel"
+            python -I -B -X utf8 bench/integer/cli.py verify "$base/cli"
+            python -I -B -X utf8 bench/integer/safety.py "$base/safety.json"
+          done
+          python -I -B -X utf8 bench/integer/rss/measure.py bench/integer/results/linux-peak.json --archive bench/integer/results/linux/kernel/timing.jsonl
+      - name: Check the unmodified preview on all four backends
+        run: |
+          moon version --all
+          for backend in native js wasm wasm-gc; do
+            moon check . --target "$backend" --deny-warn
+            moon test . --target "$backend" --release
+          done
+          moon build --target js
+          python scripts/build-native.py
+      - name: Exercise the public demo
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          node framegate.mjs --demo
+          ./dist/framegate --demo
+      - name: Reproduce endpoint and replay matrix on Linux
+        run: python -I -B -X utf8 bench/seam/probe.py
+
+  endpoints:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: 'python -m pip install --only-binary=:all: numpy==2.5.3'
+      - if: runner.os == 'macOS'
+        run: brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+      - if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
+      - name: Reproduce endpoint and replay matrix on macOS
+        if: runner.os == 'macOS'
+        run: python -I -B -X utf8 bench/seam/probe.py
+      - name: Reproduce endpoint and replay matrix on Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          if not defined VSROOT exit /b 1
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          set "MOON_CC=cl.exe"
+          python -I -B -X utf8 bench/seam/probe.py

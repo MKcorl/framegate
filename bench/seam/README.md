@@ -24,6 +24,8 @@
 
 ## 离线复跑
 
+仅验证三个临界视频和 16 组交叉回放时，无需下载原片。在相同的编译与解码环境中运行 `python -I -B -X utf8 bench/seam/probe.py`。该命令独立生成探针，对照存档的分数和历史判定。旧程序在临界值上的错误是此项复现测试的预期观测。
+
 使用 Python 3.12、NumPy、Git、Node、FFmpeg、FFprobe、MoonBit 及原生编译环境。在仓库根目录按[准备方法](../paired/REPRODUCE.md)取得 17 条带哈希的公开原片。使用空的输出文件名。
 
 ```sh

@@ -1,0 +1,450 @@
+{
+  "sha": "33c78557b43f7bf0c40635ede362c20f47434d9e",
+  "id": 52804748500,
+  "status": "completed",
+  "result": "success",
+  "jobs": [
+    {
+      "name": "prepare",
+      "id": 163451008394,
+      "status": "completed",
+      "result": "success",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Run sudo apt-get update && sudo apt-get install -y ffmpeg",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@v7",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "url": "https://github.com/MKcorl/framegate/actions/runs/52804748500/job/163451008394",
+      "events": [
+        "2026-12-30T17:41:50.9026971Z fa33a080f07ab68f06d8127e120e7e09ef144f053705959a98cbc03c5bb7407e  shared/prepared/inputs.json",
+        "2026-12-30T17:41:54.6104380Z SHA256 digest of uploaded artifact is 169b91cc82ff5867fe92164666c8d30001d61e42d2ee896fee2cbd6b9cc14e01"
+      ],
+      "artifact": {
+        "id": 18261394842,
+        "name": "shared-cc0",
+        "size_in_bytes": 87365368,
+        "created_at": "2026-12-30T17:41:54Z",
+        "digest": "sha256:169b91cc82ff5867fe92164666c8d30001d61e42d2ee896fee2cbd6b9cc14e01"
+      }
+    },
+    {
+      "name": "compare (ubuntu-latest)",
+      "id": 163451832796,
+      "status": "completed",
+      "result": "success",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Run actions/download-artifact@v8",
+          "success"
+        ],
+        [
+          "Run python -m pip install --only-binary=:all: numpy==2.5.3",
+          "success"
+        ],
+        [
+          "Run sudo apt-get update && sudo apt-get install -y ffmpeg",
+          "success"
+        ],
+        [
+          "Run brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg",
+          "skipped"
+        ],
+        [
+          "Run choco install ffmpeg -y --no-progress",
+          "skipped"
+        ],
+        [
+          "Set up the MSVC x64 environment",
+          "skipped"
+        ],
+        [
+          "Verify local media and prepare physical references",
+          "success"
+        ],
+        [
+          "Release suites, 65536 byte pairs and exact seam probe",
+          "success"
+        ],
+        [
+          "Four backends and two references on identical planes",
+          "success"
+        ],
+        [
+          "Matched directory timings and lossless regression controls",
+          "success"
+        ],
+        [
+          "Keep all trials, including partial logs of failed experiments",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "url": "https://github.com/MKcorl/framegate/actions/runs/52804748500/job/163451832796",
+      "events": [
+        "2026-12-30T17:43:19.8639311Z abs native ('54', '54', '0')",
+        "2026-12-30T17:43:20.3717981Z abs js ('54', '54', '0')",
+        "2026-12-30T17:43:21.2721632Z abs wasm ('54', '54', '0')",
+        "2026-12-30T17:43:21.7229268Z abs wasm-gc ('54', '54', '0')",
+        "2026-12-30T17:43:40.9050360Z abs baseline seam discrepancies [55080]",
+        "2026-12-30T17:43:51.4912334Z mask native ('54', '54', '0')",
+        "2026-12-30T17:43:51.9809499Z mask js ('54', '54', '0')",
+        "2026-12-30T17:43:52.8618658Z mask wasm ('54', '54', '0')",
+        "2026-12-30T17:43:53.3212773Z mask wasm-gc ('54', '54', '0')",
+        "2026-12-30T17:44:12.4106889Z mask baseline seam discrepancies [55080]",
+        "2026-12-30T17:44:12.4160651Z Equality verified. Absolute seam errors per variant: [55080]",
+        "2026-12-30T17:44:36.0371464Z v01 10 identical inputs",
+        "2026-12-30T17:44:47.5538945Z v02 10 identical inputs",
+        "2026-12-30T17:44:51.8800127Z v03 10 identical inputs",
+        "2026-12-30T17:45:03.2172917Z v04 10 identical inputs",
+        "2026-12-30T17:45:03.9750682Z v05 10 identical inputs",
+        "2026-12-30T17:45:15.4226160Z v06 10 identical inputs",
+        "2026-12-30T17:45:22.7766135Z v07 10 identical inputs",
+        "2026-12-30T17:45:37.0064399Z v08 10 identical inputs",
+        "2026-12-30T17:45:54.5950029Z v09 10 identical inputs",
+        "2026-12-30T17:46:09.4636076Z v10 10 identical inputs",
+        "2026-12-30T17:46:23.3962173Z v11 10 identical inputs",
+        "2026-12-30T17:46:47.4012463Z v12 10 identical inputs",
+        "2026-12-30T17:46:51.8006439Z v13 10 identical inputs",
+        "2026-12-30T17:47:15.7040382Z v14 10 identical inputs",
+        "2026-12-30T17:47:27.1853830Z v15 10 identical inputs",
+        "2026-12-30T17:47:58.1495932Z v16 10 identical inputs",
+        "2026-12-30T17:48:02.9486753Z v17 10 identical inputs",
+        "2026-12-30T18:06:22.6381801Z 1050 trials 10200 timed calls",
+        "2026-12-30T18:06:23.1293133Z all input, schedule and summary checks passed",
+        "2026-12-30T18:14:46.8944811Z   \"median_abs_over_mask\": 1.001161045116328",
+        "2026-12-30T18:14:47.6822423Z SHA256 digest of uploaded artifact is d4fc96ed57d94ebefc98650b65f6822408f41822d33ac5650ac83678455b92a8"
+      ],
+      "artifact": {
+        "id": 18265478714,
+        "name": "integer-ubuntu-latest",
+        "size_in_bytes": 185822,
+        "created_at": "2026-12-30T18:14:47Z",
+        "digest": "sha256:d4fc96ed57d94ebefc98650b65f6822408f41822d33ac5650ac83678455b92a8"
+      }
+    },
+    {
+      "name": "compare (macos-15)",
+      "id": 163451832802,
+      "status": "completed",
+      "result": "success",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Run actions/download-artifact@v8",
+          "success"
+        ],
+        [
+          "Run python -m pip install --only-binary=:all: numpy==2.5.3",
+          "success"
+        ],
+        [
+          "Run sudo apt-get update && sudo apt-get install -y ffmpeg",
+          "skipped"
+        ],
+        [
+          "Run brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg",
+          "success"
+        ],
+        [
+          "Run choco install ffmpeg -y --no-progress",
+          "skipped"
+        ],
+        [
+          "Set up the MSVC x64 environment",
+          "skipped"
+        ],
+        [
+          "Verify local media and prepare physical references",
+          "success"
+        ],
+        [
+          "Release suites, 65536 byte pairs and exact seam probe",
+          "success"
+        ],
+        [
+          "Four backends and two references on identical planes",
+          "success"
+        ],
+        [
+          "Matched directory timings and lossless regression controls",
+          "success"
+        ],
+        [
+          "Keep all trials, including partial logs of failed experiments",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "url": "https://github.com/MKcorl/framegate/actions/runs/52804748500/job/163451832802",
+      "events": [
+        "2026-12-30T17:43:35.1075900Z abs native ('54', '54', '0')",
+        "2026-12-30T17:43:36.0241220Z abs js ('54', '54', '0')",
+        "2026-12-30T17:43:37.4841130Z abs wasm ('54', '54', '0')",
+        "2026-12-30T17:43:38.0270170Z abs wasm-gc ('54', '54', '0')",
+        "2026-12-30T17:43:49.6598050Z abs baseline seam discrepancies [55080]",
+        "2026-12-30T17:43:57.0103750Z mask native ('54', '54', '0')",
+        "2026-12-30T17:43:57.7629580Z mask js ('54', '54', '0')",
+        "2026-12-30T17:43:58.9060900Z mask wasm ('54', '54', '0')",
+        "2026-12-30T17:43:59.3594180Z mask wasm-gc ('54', '54', '0')",
+        "2026-12-30T17:44:11.1092200Z mask baseline seam discrepancies [55080]",
+        "2026-12-30T17:44:11.1439230Z Equality verified. Absolute seam errors per variant: [55080]",
+        "2026-12-30T17:44:33.3766610Z v01 10 identical inputs",
+        "2026-12-30T17:44:46.2417490Z v02 10 identical inputs",
+        "2026-12-30T17:44:51.2990780Z v03 10 identical inputs",
+        "2026-12-30T17:45:04.1284980Z v04 10 identical inputs",
+        "2026-12-30T17:45:05.0130430Z v05 10 identical inputs",
+        "2026-12-30T17:45:17.4170960Z v06 10 identical inputs",
+        "2026-12-30T17:45:25.8558550Z v07 10 identical inputs",
+        "2026-12-30T17:45:41.8987740Z v08 10 identical inputs",
+        "2026-12-30T17:46:01.6200610Z v09 10 identical inputs",
+        "2026-12-30T17:46:17.0136400Z v10 10 identical inputs",
+        "2026-12-30T17:46:31.4680260Z v11 10 identical inputs",
+        "2026-12-30T17:46:57.2468460Z v12 10 identical inputs",
+        "2026-12-30T17:47:03.0595810Z v13 10 identical inputs",
+        "2026-12-30T17:47:24.8683950Z v14 10 identical inputs",
+        "2026-12-30T17:47:37.1660050Z v15 10 identical inputs",
+        "2026-12-30T17:48:05.3805030Z v16 10 identical inputs",
+        "2026-12-30T17:48:09.8110210Z v17 10 identical inputs",
+        "2026-12-30T18:03:53.8762590Z 1050 trials 10200 timed calls",
+        "2026-12-30T18:03:54.2392730Z all input, schedule and summary checks passed",
+        "2026-12-30T18:11:09.5633170Z   \"median_abs_over_mask\": 0.9934316121331298",
+        "2026-12-30T18:11:10.9365190Z SHA256 digest of uploaded artifact is a3a018c91447158613d54ebb08b2098afd6979e305756816f4ab1d004e9f26a8"
+      ],
+      "artifact": {
+        "id": 18266155842,
+        "name": "integer-macos-15",
+        "size_in_bytes": 178212,
+        "created_at": "2026-12-30T18:11:11Z",
+        "digest": "sha256:a3a018c91447158613d54ebb08b2098afd6979e305756816f4ab1d004e9f26a8"
+      }
+    },
+    {
+      "name": "compare (windows-latest)",
+      "id": 163451832825,
+      "status": "completed",
+      "result": "success",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100",
+          "success"
+        ],
+        [
+          "Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Run actions/download-artifact@v8",
+          "success"
+        ],
+        [
+          "Run python -m pip install --only-binary=:all: numpy==2.5.3",
+          "success"
+        ],
+        [
+          "Run sudo apt-get update && sudo apt-get install -y ffmpeg",
+          "skipped"
+        ],
+        [
+          "Run brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg",
+          "skipped"
+        ],
+        [
+          "Run choco install ffmpeg -y --no-progress",
+          "success"
+        ],
+        [
+          "Set up the MSVC x64 environment",
+          "success"
+        ],
+        [
+          "Verify local media and prepare physical references",
+          "success"
+        ],
+        [
+          "Release suites, 65536 byte pairs and exact seam probe",
+          "success"
+        ],
+        [
+          "Four backends and two references on identical planes",
+          "success"
+        ],
+        [
+          "Matched directory timings and lossless regression controls",
+          "success"
+        ],
+        [
+          "Keep all trials, including partial logs of failed experiments",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-python@v5",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "url": "https://github.com/MKcorl/framegate/actions/runs/52804748500/job/163451832825",
+      "events": [
+        "2026-12-30T17:44:25.3550261Z abs native ('54', '54', '0')",
+        "2026-12-30T17:44:26.1894694Z abs js ('54', '54', '0')",
+        "2026-12-30T17:44:28.0658356Z abs wasm ('54', '54', '0')",
+        "2026-12-30T17:44:28.6841236Z abs wasm-gc ('54', '54', '0')",
+        "2026-12-30T17:44:45.6929923Z abs baseline seam discrepancies [55080]",
+        "2026-12-30T17:44:55.3487847Z mask native ('54', '54', '0')",
+        "2026-12-30T17:44:56.0779406Z mask js ('54', '54', '0')",
+        "2026-12-30T17:44:57.9591884Z mask wasm ('54', '54', '0')",
+        "2026-12-30T17:44:58.5543398Z mask wasm-gc ('54', '54', '0')",
+        "2026-12-30T17:45:15.4248874Z mask baseline seam discrepancies [55080]",
+        "2026-12-30T17:45:15.4725565Z Equality verified. Absolute seam errors per variant: [55080]",
+        "2026-12-30T17:45:44.0478037Z v01 10 identical inputs",
+        "2026-12-30T17:45:59.4381960Z v02 10 identical inputs",
+        "2026-12-30T17:46:05.2010337Z v03 10 identical inputs",
+        "2026-12-30T17:46:20.2875412Z v04 10 identical inputs",
+        "2026-12-30T17:46:21.3892065Z v05 10 identical inputs",
+        "2026-12-30T17:46:36.6153158Z v06 10 identical inputs",
+        "2026-12-30T17:46:46.4981693Z v07 10 identical inputs",
+        "2026-12-30T17:47:05.3586824Z v08 10 identical inputs",
+        "2026-12-30T17:47:28.7912276Z v09 10 identical inputs",
+        "2026-12-30T17:47:48.5072060Z v10 10 identical inputs",
+        "2026-12-30T17:48:07.0334881Z v11 10 identical inputs",
+        "2026-12-30T17:48:37.4060079Z v12 10 identical inputs",
+        "2026-12-30T17:48:42.9546796Z v13 10 identical inputs",
+        "2026-12-30T17:49:12.8200622Z v14 10 identical inputs",
+        "2026-12-30T17:49:27.9789571Z v15 10 identical inputs",
+        "2026-12-30T17:50:09.6774988Z v16 10 identical inputs",
+        "2026-12-30T17:50:16.8246603Z v17 10 identical inputs",
+        "2026-12-30T18:14:07.9609475Z 1050 trials 10200 timed calls",
+        "2026-12-30T18:14:08.5049087Z all input, schedule and summary checks passed",
+        "2026-12-30T18:24:55.6049144Z   \"median_abs_over_mask\": 0.997005357726388",
+        "2026-12-30T18:24:56.9691200Z SHA256 digest of uploaded artifact is 663ae70fba71477af85edd39672035f7dd8b0dab34f5c5f0361e3f3309446ef5"
+      ],
+      "artifact": {
+        "id": 18265134605,
+        "name": "integer-windows-latest",
+        "size_in_bytes": 172143,
+        "created_at": "2026-12-30T18:24:57Z",
+        "digest": "sha256:663ae70fba71477af85edd39672035f7dd8b0dab34f5c5f0361e3f3309446ef5"
+      }
+    }
+  ]
+}

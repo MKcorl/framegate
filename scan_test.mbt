@@ -4,7 +4,7 @@ test "scan rejects unbounded or partial sequences" {
     assert_true(@framegate.scan_gray(b"123456", pixels) is None)
   }
   assert_true(@framegate.scan_gray(b"1234567", 2) is None)
-  assert_true(@framegate.scan_gray(Bytes::make(16777217, b'\x00'), 1) is None)
+  assert_true(@framegate.scan_gray(Bytes::make(33554433, b'\x00'), 1) is None)
 }
 
 ///|

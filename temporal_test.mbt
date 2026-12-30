@@ -10,6 +10,7 @@ test "one local flash changes two steps but has high tile contrast" {
   let stats = @framegate.temporal_stats(raw, 8, 5).unwrap()
   assert_eq(stats.steps, 29)
   assert_eq(stats.active_steps, 2)
+  assert_eq(stats.second_delta, 0.0)
   assert_eq(stats.step_p90, 0.0)
   assert_eq(stats.peak_tile, 1.0)
 }
@@ -25,6 +26,7 @@ test "uniform alternating frames have full changes at every scale" {
   })
   let stats = @framegate.temporal_stats(raw, 160, 90).unwrap()
   assert_eq(stats.active_steps, 3)
+  assert_eq(stats.second_delta, 1.0)
   assert_eq(stats.step_p90, 1.0)
   assert_eq(stats.peak_tile, 1.0)
 }

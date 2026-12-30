@@ -2,7 +2,7 @@
 
 ## Three separate questions
 
-1. Does the contract implementation match explicitly labeled inputs? Run `moon test --target js`. The [rule corpus](rules_test.mbt) varies one input at a time and checks the exact error set. Its 40 labeled cases cover video metadata (11 pairs), audio metadata (3 pairs) and 12 frame, size, duration and audio policy cases. The positive and negative examples are engineered checks, so passing them cannot establish a population error rate.
+1. Does the contract implementation match explicitly labeled inputs? Run `moon test --target js`. The [rule corpus](rules_test.mbt) varies one input at a time and checks the exact error set. Its 46 labeled cases cover video metadata (14 pairs), audio metadata (3 pairs) and 12 frame, size, duration and audio policy cases. The positive and negative examples are engineered checks, so passing them cannot establish a population error rate.
 2. Can the collector handle real containers? Run the encoded tests in [CI](.github/workflows/stable_check.yml). A one-second picture with a 15-second soundtrack used to pass a 15-second minimum. A clean early EOF can survive full decoding even with only 11 of 30 frames. A stream-copy edit can decode 30 valid frames from a 45-packet table containing 15 discarded pre-roll packets. The latter is accepted only when the complete packet table and discard flags explain the discrepancy.
 3. Do the measurements capture what a creator cares about? The comparisons below quantify agreement with independent measurements, not aesthetic quality. No customer approvals or paid orders are inferred.
 
@@ -41,7 +41,11 @@ The 160×90 match checks arithmetic under the same measurement definition. The s
 
 For equally sized frames the maximum of the sum of absolute differences also maximizes its normalized mean. The earliest maximum among interior frames plus the two endpoints preserves both peak and seam exactly. The per-frame sum is bounded by 14,400 × 255. Tests exhaustively compare full and reduced reports on 168 deterministic sequences. The additional time-series diagnostics cannot be reconstructed from three frames.
 
-The scanner records exact repeated-frame runs. A separate MoonBit pass counts consecutive changes above 0.1%, computes their nearest-rank p90 and tracks the largest local change from the first frame on an 8×5 grid. Diagnostic hints flag activity on at most 10% of transitions and local changes of at least 10% and four times the global peak. These heuristics do not change a profile. A single flash can pass the motion contract, uniformly panning stripes can fail an absolute seam threshold, and localized motion can be diluted by averaging. Grayscale also misses equal-luminance color changes.
+The scanner records exact repeated-frame runs. A separate MoonBit pass counts consecutive changes above 0.1%, computes their nearest-rank p90 and tracks the largest local change from the first frame on an 8×5 grid. Diagnostic hints flag activity on at most 10% of transitions and local changes of at least 10% and four times the global peak. These heuristics do not change a profile. A single flash can pass the legacy peak-only contract, uniformly panning stripes can fail an absolute seam threshold, and localized motion can be diluted by averaging. Grayscale also misses equal-luminance color changes.
+
+## Follow-up regressions
+
+The measurements above predate the final boundary fixes. A full scan of at least four frames now supplies the second-largest delta in the probe. If just one frame reaches the motion floor, the report includes `frame.isolated`. A short burst of two frames can still pass. A 40-second 30 fps test exceeded the earlier 16 MiB raw buffer. The limit is now 32 MiB and the 1,200-frame regression passes. Rotation fields accept numbers and numeric strings, normalized modulo 360. When a track has no explicit frame count, strict decoding and full scans also require a measurable video packet span within the time limits. None of these heuristics establishes perceptual quality.
 
 ## Reuse and scope
 

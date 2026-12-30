@@ -13,13 +13,13 @@ pub(all) struct MotionWitness {
 
 ///|
 /// Select three replayable frames from a contiguous, 8-bit grayscale stream.
-/// Reject incomplete input. At most 16 MiB and 160 x 90 pixels per frame.
+/// Reject incomplete input. At most 32 MiB and 160 x 90 pixels per frame.
 /// Hold statistics count identical consecutive downscaled frames, including
 /// the first frame in a run. They are diagnostics, not rejection criteria.
 pub fn scan_gray(raw : Bytes, pixels : Int32) -> MotionWitness? {
   if pixels <= 0 ||
     pixels > 14400 ||
-    raw.length() > 16777216 ||
+    raw.length() > 33554432 ||
     raw.length() % pixels != 0 {
     return None
   }

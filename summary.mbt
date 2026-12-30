@@ -20,6 +20,8 @@ fn percent(n : Double) -> String {
 ///|
 fn guidance(code : String) -> String {
   match code {
+    "frame.isolated" =>
+      "仅一帧达到运动下限。请检查单帧闪烁或放宽阈值。"
     "frame.motion" =>
       "全画面变化不足。检查实际运动范围及阈值。"
     "frame.seam" => "首尾差超限。请连续播放两遍，核对接缝。"

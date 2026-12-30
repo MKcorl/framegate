@@ -26,6 +26,14 @@ test "isolated video rule positives and negatives" {
     ("avg_frame_rate", "30/1", "30000/1001", "video.fps"),
     ("sample_aspect_ratio", "2:2", "4:3", "video.sar"),
     ("tags", { "rotate": "0" }, { "rotate": "90" }, "video.rotation"),
+    ("tags", { "rotate": "360" }, { "rotate": "n/a" }, "video.rotation"),
+    (
+      "side_data_list",
+      [{ "rotation": -720 }],
+      [{ "rotation": "90" }],
+      "video.rotation",
+    ),
+    ("packet_duration", "10.0", "8.5", "video.packet_duration"),
     (
       "side_data_list",
       [{ "rotation": 0 }],

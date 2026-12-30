@@ -6,6 +6,7 @@ pub(all) struct TemporalStats {
   active_steps : Int32
   step_p90 : Double
   peak_tile : Double
+  second_delta : Double
 }
 
 ///|
@@ -24,7 +25,7 @@ pub fn temporal_stats(
     width % 8 != 0 ||
     height % 5 != 0 ||
     width * height > 14400 ||
-    raw.length() > 16777216 {
+    raw.length() > 33554432 {
     return None
   }
   let pixels = width * height
@@ -37,10 +38,13 @@ pub fn temporal_stats(
   let sums : Array[Int32] = []
   let mut active_steps = 0
   let mut largest = 0
+  let mut first = 0
+  let mut second = 0
   let denominator = pixels.to_double() * 255.0
   for frame in 1..<n {
     let base = frame * pixels
     let mut total = 0
+    let mut from_start = 0
     for tile_y in 0..<5 {
       for tile_x in 0..<8 {
         let mut tile_sum = 0
@@ -52,10 +56,17 @@ pub fn temporal_stats(
             tile_sum = tile_sum + (value - raw[x].to_int()).abs()
           }
         }
+        from_start = from_start + tile_sum
         if tile_sum > largest {
           largest = tile_sum
         }
       }
+    }
+    if from_start >= first {
+      second = first
+      first = from_start
+    } else if from_start > second {
+      second = from_start
     }
     if total.to_double() > 0.001 * denominator {
       active_steps = active_steps + 1
@@ -69,5 +80,6 @@ pub fn temporal_stats(
     active_steps,
     step_p90: sums[(9 * steps - 1) / 10].to_double() / denominator,
     peak_tile: largest.to_double() / (denominator / 40.0),
+    second_delta: second.to_double() / pixels.to_double() / 255.0,
   })
 }

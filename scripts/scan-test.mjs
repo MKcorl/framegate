@@ -46,6 +46,24 @@ try {
   }
   assert.equal(run(process.execPath,[replay,evidence]).trim().split(/\r?\n/).length,4);
   console.log('Pulse, still, hard cut, loop and replay passed. Five samples missed the pulse.');
+  const flash=join(dir,'single.mp4'),long=join(dir,'long.mp4');
+  const isolated=Buffer.alloc(160*90*30,20);
+  isolated.fill(220,160*90,2*160*90);
+  run('ffmpeg',['-v','error','-f','rawvideo','-pix_fmt','gray','-s','160x90','-r','30','-i','-',
+    '-c:v','libx264','-crf','0','-pix_fmt','yuv420p',flash],0,isolated);
+  run('ffmpeg',['-v','error','-stream_loop','39','-i',files[3],'-c','copy',long]);
+  const wide=join(dir,'extended.json');
+  writeFileSync(wide,JSON.stringify({...JSON.parse(readFileSync(profile,'utf8')),duration_max:45,max_bytes:20000000}));
+  const proof=join(dir,'extended.jsonl');
+  const [a,b]=run(process.execPath,[source,'--jsonl','--scan-motion','--evidence',proof,wide,flash,long],2)
+    .trim().split(/\r?\n/).map(JSON.parse);
+  assert.equal(a.scan.active_steps,2);
+  assert.equal(a.passed,false);
+  assert.ok(a.findings.some(f=>f.code==='frame.isolated'));
+  assert.equal(b.passed,true,JSON.stringify(b));
+  assert.equal(b.scan.count,1200);
+  run(process.execPath,[replay,proof]);
+  console.log('Single flash rejected. A 1200-frame loop passes. Both decisions replay.');
 } finally {
   rmSync(dir,{recursive:true,force:true});
 }

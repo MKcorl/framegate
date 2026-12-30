@@ -81,6 +81,7 @@ pub(all) struct TemporalStats {
   active_steps : Int32
   step_p90 : Double
   peak_tile : Double
+  second_delta : Double
 }
 
 // Type aliases

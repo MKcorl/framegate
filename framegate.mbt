@@ -269,6 +269,17 @@ fn analyze_frames(
 }
 
 ///|
+fn upright(angle : Json) -> Bool {
+  let degrees = match angle {
+    Null => return true
+    Number(n, ..) => n
+    String(s) => @string.parse_double(s[:]) catch { _ => return false }
+    _ => return false
+  }
+  degrees.is_finite() && degrees % 360.0 == 0.0
+}
+
+///|
 pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
   let out : Array[Finding] = []
   if p.name.trim().length() == 0 ||
@@ -379,6 +390,15 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
         p.duration_max,
       )
     }
+    if v is Object(items) && items.contains("packet_duration") {
+      verify_number(
+        out,
+        "video.packet_duration",
+        field(v, "packet_duration"),
+        p.duration_min,
+        p.duration_max,
+      )
+    }
     // Truncation exactly on a packet boundary can end with decoder status 0.
     // Compare actual counts only to explicit declarations, never duration * fps.
     if v is Object(fields) && fields.contains("frame_count") {
@@ -450,21 +470,31 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
         )
       _ => ()
     }
-    for side in list(field(v, "side_data_list")) {
-      match field(side, "rotation") {
-        Number(n, ..) if n != 0.0 =>
-          error(
-            out, "video.rotation", "Rotation metadata may change display orientation",
-          )
-        _ => ()
-      }
-    }
-    let rotate = str(field(field(v, "tags"), "rotate"))
-    if rotate != "" && rotate != "0" {
-      error(out, "video.rotation", "Nonzero rotation tag")
+    if !upright(field(field(v, "tags"), "rotate")) ||
+      list(field(v, "side_data_list")).any(fn(side) {
+        !upright(field(side, "rotation"))
+      }) {
+      error(out, "video.rotation", "Invalid rotation or nonzero display angle")
     }
   }
   let (motion, seam) = analyze_frames(frames, p, out)
+  // One flash can supply the entire peak. Legacy evidence has no runner-up.
+  if probe is Object(fields) &&
+    fields.contains("second_delta") &&
+    p.motion_min > 0.0 &&
+    motion is Some(peak) &&
+    peak >= p.motion_min {
+    match field(probe, "second_delta") {
+      Number(d, ..) if d >= p.motion_min && d <= peak => ()
+      Number(d, ..) if d >= 0.0 && d < p.motion_min =>
+        error(
+          out,
+          "frame.isolated",
+          "Only one frame reaches the motion threshold; second delta \{d}",
+        )
+      _ => error(out, "frame.evidence", "Invalid second-largest frame delta")
+    }
+  }
   let mut passed = true
   for f in out {
     if f.level == "error" {

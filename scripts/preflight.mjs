@@ -48,8 +48,8 @@ function run(bin,args,options={}){
 const inputFlags=['-protocol_whitelist','file,pipe','-format_whitelist','mov,matroska,avi,mpegts,mpeg,flv'];
 // Some containers (notably Matroska) omit stream.duration. Measure the
 // presentation span in integer ticks, independent of packet decoding order.
-function pictureDuration(file, track){
-  if(track.duration != null && track.duration !== 'N/A') return track.duration;
+function pictureDuration(file, track, usePackets=false){
+  if(!usePackets && track.duration != null && track.duration !== 'N/A') return track.duration;
   const [num,den] = (track.time_base ?? '').split('/').map(Number);
   if(![num,den].every(n=>Number.isSafeInteger(n) && n>0)) return null;
   const {packets} = JSON.parse(run('ffprobe',[
@@ -93,7 +93,7 @@ function collect(file){
   if(loop && picture && scanMotion){
     const raw=run('ffmpeg',['-v','error','-xerror',...inputFlags,'-i',file,
       '-map','0:'+picture.index,'-vf','scale=160:90:flags=area,format=gray',
-      '-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-']);
+      '-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-'],{maxBuffer:32*1024*1024});
     const result=JSON.parse(run(process.execPath,
       [join(root,'_build/js/debug/build/cmd/main/main.js'),'--scan-gray'],{input:raw}));
     if(result){
@@ -119,12 +119,15 @@ function collect(file){
   const safeProbe={format:{duration:probe.format?.duration,size:probe.format?.size},streams:(probe.streams||[]).map(s=>({
     codec_type:s.codec_type, codec_name:s.codec_name, width:s.width,height:s.height,
     duration:s===picture ? pictureDuration(file,s) : undefined,
+    packet_duration:s===picture && (strictDecode||scan) && (s.nb_frames==null||s.nb_frames==='N/A')
+      && s.duration!=null && s.duration!=='N/A' ? pictureDuration(file,s,true) : undefined,
     frame_count:s===picture && (countFrames||scan)
       ? frameCounts(file,s,scan?.count??s.nb_read_frames) : undefined,
     pix_fmt:s.pix_fmt,sample_aspect_ratio:s.sample_aspect_ratio,avg_frame_rate:s.avg_frame_rate,r_frame_rate:s.r_frame_rate,
     channels:s.channels,sample_rate:s.sample_rate,disposition:{attached_pic:s.disposition?.attached_pic},
     tags:s.tags?.rotate?{rotate:s.tags.rotate}:undefined, side_data_list:s.side_data_list?.map(x=>({rotation:x.rotation}))
   }))};
+  if(scan && scan.count>=4) safeProbe.second_delta=scan.second_delta;
   return {profile,probe:safeProbe,frames,scan};
 }
 let evidenceFd;

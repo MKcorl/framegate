@@ -227,10 +227,14 @@ fn distance(rules : RuleSet, a : Array[Double], b : Array[Double]) -> Double? {
   }
   // For byte evidence, both operands of the final division are exact.
   // Preserve the original two roundings solely to reproduce v1 reports.
-  let n = a.length().to_double()
+  Some(normalize_delta(rules, s, a.length().to_double()))
+}
+
+///|
+fn normalize_delta(rules : RuleSet, sum : Double, pixels : Double) -> Double {
   match rules {
-    LegacyV1 => Some(s / n / 255.0)
-    CurrentV2 => Some(s / (n * 255.0))
+    LegacyV1 => sum / pixels / 255.0
+    CurrentV2 => sum / (pixels * 255.0)
   }
 }
 
@@ -619,6 +623,50 @@ pub fn audit_json(text : String) -> String {
 }
 
 ///|
+// The runner-up frame itself is not saved. It must be a possible integer
+// sum for this writer and its two copies must agree. Rounding reconstructs
+// the candidate numerator only. The final comparison is exact.
+fn valid_scan_record(rules : RuleSet, data : Json) -> Bool {
+  guard field(data, "probe") is Object(probe) else { return false }
+  let scan = field(data, "scan")
+  if scan is Null {
+    return !probe.contains("second_delta")
+  }
+  guard scan is Object(fields) else { return false }
+  // Earlier v1 writers did not necessarily emit a runner-up.
+  if rules is LegacyV1 &&
+    !fields.contains("second_delta") &&
+    !probe.contains("second_delta") {
+    return true
+  }
+  guard fields.get("count") is Some(Number(count, ..)) &&
+    count >= 3.0 &&
+    count <= 2330.0 &&
+    count == count.to_int().to_double() &&
+    fields.get("steps") == Some(Json(count - 1.0)) &&
+    fields.get("width") == Some(Json(160)) &&
+    fields.get("height") == Some(Json(90)) &&
+    fields.get("second_delta") is Some(Number(value, ..)) &&
+    value >= 0.0 &&
+    value <= 1.0 else {
+    return false
+  }
+  let frames = list(field(data, "frames"))
+  guard frames.length() == 3 && frames.all(f => list(f).length() == 14400) else {
+    return false
+  }
+  let candidate = (value * 3672000.0 + 0.5).to_int()
+  guard normalize_delta(rules, candidate.to_double(), 14400.0) == value else {
+    return false
+  }
+  if count >= 4.0 {
+    probe.get("second_delta") == Some(Json(value))
+  } else {
+    !probe.contains("second_delta")
+  }
+}
+
+///|
 /// Recompute an archived decision with its original rules. No version fallback.
 /// Readers must separately check ordering, digest and the entire stored report.
 pub fn replay_report(version : Json, data : Json) -> Json? {
@@ -630,7 +678,8 @@ pub fn replay_report(version : Json, data : Json) -> Json? {
   guard data is Object(fields) &&
     fields.contains("profile") &&
     fields.get("probe") is Some(Object(_)) &&
-    fields.get("frames") is Some(Array(_)) else {
+    fields.get("frames") is Some(Array(_)) &&
+    valid_scan_record(rules, data) else {
     return None
   }
   let decision = audit_version_json(rules, data.stringify())

@@ -1,0 +1,91 @@
+///|
+// Each final byte contributes at most 255 to the exact sum against black.
+// Two white interior frames satisfy both peak and runner-up activity tests.
+fn clip(sum : Int32) -> Bytes {
+  Bytes::makei(14400 * 4, fn(i) {
+    let remaining = sum - i % 14400 * 255
+    if i < 14400 || (i >= 43200 && remaining <= 0) {
+      b'\x00'
+    } else if i < 43200 || remaining >= 255 {
+      b'\xff'
+    } else {
+      remaining.to_byte()
+    }
+  })
+}
+
+///|
+test "one byte below, on and above the inclusive 1.5 percent seam" {
+  let p = @fg.loop_profile()
+  assert_eq(p.seam_max, 0.015)
+  for sum in [55079, 55080, 55081] {
+    let (w, stats) = @fg.analyze_gray(clip(sum), 160, 90).unwrap()
+    assert_eq(w.count, 4)
+    assert_eq(w.interior_index, 1)
+    assert_eq(stats.second_delta, 1.0)
+    let r = @fg.audit_motion(Json(w.frames), stats.second_delta, p)
+    assert_eq(r.seam_delta, Some(sum.to_double() / 3672000.0))
+    assert_eq(r.passed, sum <= 55080)
+    let errors = r.findings.filter(f => f.level == "error").map(f => f.code)
+    assert_eq(errors, if sum <= 55080 { [] } else { ["frame.seam"] })
+  }
+}
+
+///|
+fn probe() -> Json {
+  {
+    "format": { "duration": "10", "size": "4500000" },
+    "streams": [
+      {
+        "codec_type": "video",
+        "codec_name": "h264",
+        "pix_fmt": "yuv420p",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "r_frame_rate": "30/1",
+      },
+    ],
+    "second_delta": 1.0,
+  }
+}
+
+///|
+test "full audit accepts the same equality" {
+  let w = @fg.scan_gray(clip(55080), 14400).unwrap()
+  let r = @fg.audit(probe(), Json(w.frames), @fg.loop_profile())
+  assert_eq(r.seam_delta, Some(0.015))
+  assert_true(r.passed)
+}
+
+///|
+test "historical rules are explicit and unknown versions fail closed" {
+  let w = @fg.scan_gray(clip(55080), 14400).unwrap()
+  let data : Json = {
+    "profile": "kv-loop-1080p",
+    "probe": probe(),
+    "frames": Json(w.frames),
+    "scan": { "width": 160, "height": 90, "count": 4, "steps": 3, "second_delta": 1.0 },
+  }
+  assert_eq(@fg.evidence_version(), 2)
+  guard @fg.replay_report(1, data) is Some(Object(old)) else {
+    fail("missing legacy report")
+  }
+  assert_eq(old.get("passed"), Some(Json(false)))
+  let expected = @fg.audit(probe(), Json(w.frames), @fg.loop_profile())
+  assert_eq(@fg.replay_report(2, data), Some(Json(expected)))
+  assert_true(@fg.replay_report(3, data) is None)
+  assert_true(@fg.replay_report("2", data) is None)
+}
+
+///|
+test "motion preview rejects an isolated flash even with a perfect seam" {
+  let r = @fg.audit_motion([[0], [255], [0]], 0.0, @fg.loop_profile())
+  assert_false(r.passed)
+  assert_true(r.findings.any(f => f.code == "frame.isolated"))
+}
+
+///|
+test "truncated raw planes produce no analysis" {
+  assert_true(@fg.analyze_gray(Bytes::make(121, b'\x00'), 8, 5) is None)
+}

@@ -113,6 +113,39 @@ test "replay keeps the v1 double rounding and never substitutes the new decision
 }
 
 ///|
+test "replaying a scan binds the runner-up to its exact version and probe" {
+  let frames = boundary_frames(183600, 0)
+  let make = fn(delta : Double, copy : Double) -> Json {
+    {
+      "profile": "kv-loop-1080p",
+      "probe": { "second_delta": Json(copy) },
+      "frames": frames,
+      "scan": {
+        "width": 160,
+        "height": 90,
+        "count": 4,
+        "steps": 3,
+        "second_delta": Json(delta),
+      },
+    }
+  }
+  let old = make(0.019999999999999997, 0.019999999999999997)
+  let current = make(0.02, 0.02)
+  assert_true(@framegate.replay_report(1, old) is Some(_))
+  assert_true(@framegate.replay_report(2, old) is None)
+  assert_true(@framegate.replay_report(1, current) is None)
+  assert_true(@framegate.replay_report(2, current) is Some(_))
+  assert_true(@framegate.replay_report(2, make(0.02, 0.01)) is None)
+  assert_true(
+    @framegate.replay_report(
+      2,
+      make(0.020000000000000004, 0.020000000000000004),
+    )
+    is None,
+  )
+}
+
+///|
 test "the visual-only entry rejects incomplete frames and inconsistent runner-ups" {
   let frames : Json = [[0], [51], [0]]
   let p = @framegate.loop_profile()

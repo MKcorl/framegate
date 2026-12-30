@@ -26,6 +26,8 @@ The migration test works without Git history. It also tests limits tightened by 
 
 Lines 2, 5 and 8 test re-digested version changes in both directions. On line 8 the old runner-up value is 0.019999999999999997, while v2 records 0.02. Only three frames are stored, so the reader cannot remeasure the runner-up from video. It can check whether the value is possible for an integer gray sum under the declared rule version. Additional controls change either the probe or scan alone, move both copies off the valid grid without changing the verdict, remove the required v2 scan or runner-up, or change the scan count, geometry or retained frame sizes.
 
+The suite also decodes a three-frame clip in full and quick modes. It checks whether the claimed runner-up can coexist with the retained frames, rejects impossible trace ranges and fractional grayscale bytes, and exercises U+2028/U+2029 inside strings and integer-like metadata keys. Re-digested test inputs are synthetic consistency checks. The optional historical build separately writes the extended profile with each original implementation, then replays those files with both new readers.
+
 ## Rebuild the historical writers
 
 This optional command additionally needs Git objects for both pinned commits and the same current builds as above. It extracts the old trees into temporary directories, compiles their writers and readers, compares the JSONL to the frozen records and checks that all old readers reject new-version evidence. No files in the checkout are replaced.

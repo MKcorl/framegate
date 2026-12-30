@@ -90,10 +90,26 @@ test "the runner-up and peak use the same denominator even when tied" {
 
 ///|
 test "replay keeps the v1 double rounding and never substitutes the new decision" {
+  let spec = fixture(1920, 1080, "30/1", "10", false)
+  guard spec is Object(probe) else { fail("expected probe") }
+  probe["second_delta"] = Json(0.05)
   let data : Json = {
     "profile": "kv-loop-1080p",
-    "probe": fixture(1920, 1080, "30/1", "10", false),
+    "probe": spec,
     "frames": boundary_frames(183600, 55080),
+    "scan": {
+      "width": 160,
+      "height": 90,
+      "count": 4,
+      "steps": 3,
+      "second_delta": 0.05,
+      "interior_index": 1,
+      "longest_hold": 2,
+      "hold_start": 1,
+      "active_steps": 2,
+      "step_p90": 0.05,
+      "peak_tile": Json(5.0 / 18.0),
+    },
   }
   assert_eq(@framegate.evidence_version(), 2)
   let first = @framegate.replay_report(1, data).unwrap()
@@ -125,6 +141,12 @@ test "replaying a scan binds the runner-up to its exact version and probe" {
         "height": 90,
         "count": 4,
         "steps": 3,
+        "interior_index": 1,
+        "longest_hold": 1,
+        "hold_start": 0,
+        "active_steps": 3,
+        "step_p90": 0.05,
+        "peak_tile": Json(5.0 / 18.0),
         "second_delta": Json(delta),
       },
     }

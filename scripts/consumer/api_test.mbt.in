@@ -65,7 +65,11 @@ test "historical rules are explicit and unknown versions fail closed" {
     "profile": "kv-loop-1080p",
     "probe": probe(),
     "frames": Json(w.frames),
-    "scan": { "width": 160, "height": 90, "count": 4, "steps": 3, "second_delta": 1.0 },
+    "scan": {
+      "width": 160, "height": 90, "count": 4, "steps": 3, "second_delta": 1.0,
+      "interior_index": 1, "longest_hold": 2, "hold_start": 1,
+      "active_steps": 2, "step_p90": 1.0, "peak_tile": 1.0,
+    },
   }
   assert_eq(@fg.evidence_version(), 2)
   guard @fg.replay_report(1, data) is Some(Object(old)) else {

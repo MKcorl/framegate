@@ -46,6 +46,18 @@ def plane(total):
     return (b"\xff" * full + bytes([residual])).ljust(PIXELS, b"\0")
 
 
+def lossless(path, raw):
+    execute(["ffmpeg", "-nostdin", "-n", "-v", "error", "-f", "rawvideo",
+             "-pix_fmt", "gray", "-s", "160x90", "-r", "30", "-i", "pipe:0",
+             "-c:v", "ffv1", "-level", "3", "-threads:v", "1", "-pix_fmt",
+             "gray", "-fflags", "+bitexact", "-flags:v", "+bitexact", path], data=raw)
+    decoded = execute(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", path,
+                       "-map", "0:v:0", "-fps_mode", "passthrough", "-f", "rawvideo",
+                       "-pix_fmt", "gray", "pipe:1"])
+    require(decoded == raw, f"Lossless decode changed {path.name}")
+    return decoded
+
+
 def samples(work):
     # Black frame 0. Vary either the last frame, two equal interior peaks,
     # or the runner-up only. Each step is a single gray unit in the sum.
@@ -57,16 +69,8 @@ def samples(work):
             frames[14] = bytes([64]) * PIXELS if kind == "seam" else plane(73440 + offset)
             if kind == "seam":
                 frames[-1] = plane(55080 + offset)
-            raw = b"".join(frames)
             path = work / f"{kind}-{offset + 1}.mkv"
-            execute(["ffmpeg", "-nostdin", "-n", "-v", "error", "-f", "rawvideo",
-                     "-pix_fmt", "gray", "-s", "160x90", "-r", "30", "-i", "pipe:0",
-                     "-c:v", "ffv1", "-level", "3", "-threads:v", "1", "-pix_fmt",
-                     "gray", "-fflags", "+bitexact", "-flags:v", "+bitexact", path], data=raw)
-            decoded = execute(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", path,
-                               "-map", "0:v:0", "-fps_mode", "passthrough", "-f", "rawvideo",
-                               "-pix_fmt", "gray", "pipe:1"])
-            require(decoded == raw, f"Lossless decode changed {path.name}")
+            decoded = lossless(path, b"".join(frames))
             sums = [sum(decoded[i:i + PIXELS]) for i in range(0, len(decoded), PIXELS)]
             peak, second = sorted(sums, reverse=True)[:2]
             cases.append((path, (peak, second, sums[-1])))
@@ -194,10 +198,72 @@ def invalid(old, new):
         yield f"v2-scan-{field}", resign(r)
 
 
+def three_frames(cmd, writer, path, full):
+    # All frames are retained in both modes, with different plane sizes.
+    spec = path.with_name("short-profile.json")
+    spec.write_text(json.dumps(dict(PROFILE, duration_min=.095, duration_max=.11)), "utf8")
+    proof = path.with_name(f"{writer}-short-{full}.jsonl")
+    flags = FLAGS if full else ["--strict-decode", "--jsonl"]
+    raw = execute([*cmd, *flags, "--evidence", proof, spec, path])
+    r = json.loads(proof.read_bytes())
+    row, data = json.loads(raw), r["data"]
+    pixels = PIXELS if full else 32 * 18
+    # FFmpeg may dither on the 32 x 18 resize. Measure the actual planes.
+    a, b, c = data["frames"]
+    require(len(a) == len(b) == len(c) == pixels and a == c, "three-frame planes")
+    score = sum(abs(x - y) for x, y in zip(a, b, strict=True)) / (pixels * 255)
+    require(r["version"] == 2 and r["report"]["passed"] is True and
+            r["report"]["motion_delta"] == score and r["report"]["seam_delta"] == 0
+            and "second_delta" not in data["probe"], "three-frame decision")
+    if full:
+        scan = data["scan"]
+        require(scan["count"] == 3 and scan["second_delta"] == 0 and row.pop("scan") == scan,
+                "three-frame scan")
+    else:
+        require("scan" not in data and "scan" not in row, "unexpected sample scan")
+    require(row == dict(r["report"], file=path.name), "three-frame stdout")
+    return r
+
+
+def trace_invalid(line, three):
+    # The two retained noninitial distances sum to 1,843,200 and 55,079.
+    # A claimed runner-up below both is impossible even on a valid grid.
+    r = json.loads(line)
+    for field in ("probe", "scan"):
+        r["data"][field]["second_delta"] = 45900 / SCALE
+    yield "runner-up-below-both", resign(r)
+    r = json.loads(three)
+    r["data"]["scan"]["second_delta"] = 1 / SCALE
+    yield "three-frame-runner-up", resign(r)
+    r = json.loads(line)
+    r["data"].pop("scan")
+    r["data"]["probe"].pop("second_delta")
+    yield "unmarked-full-planes", resign(r)
+    for field, value in (("interior_index", 100), ("active_steps", 31), ("longest_hold", 31),
+                         ("hold_start", 42), ("step_p90", -1), ("peak_tile", 2)):
+        r = json.loads(line)
+        r["data"]["scan"][field] = value
+        yield "invalid-" + field, resign(r)
+    for label, delta in (("fractional", .5), ("negative", -1), ("overflow", 128)):
+        r = json.loads(line)
+        # Shift the same pixel in every frame. All differences stay equal.
+        for frame in r["data"]["frames"]:
+            frame[-1] += delta
+        yield label + "-gray", resign(r)
+
+
+def extended_profile():
+    # Both separators are valid inside JSON strings. A numeric metadata
+    # key is written last by Native and first by JSON.stringify.
+    return {**PROFILE, "name": "新品 🐰\u2028片段\u2029样例", "1": "note"}
+
+
 def run(work):
     writers, readers = endpoints(ROOT)
     cases = samples(work)
-    counters = dict(generated=len(cases), inspected=0, replayed=0, rejected_invalid=0)
+    short = work / "three.mkv"
+    lossless(short, bytes(PIXELS) + bytes([128]) * PIXELS + bytes(PIXELS))
+    counters = dict(generated=len(cases) + 1, inspected=0, replayed=0, rejected_invalid=0)
     proof = work / "replay.jsonl"
 
     def replay(lines):
@@ -210,6 +276,13 @@ def run(work):
             require(rows == expected, ("replay", name))
             counters["replayed"] += len(rows)
 
+    def reject(writer, variants):
+        for label, bad in variants:
+            proof.write_bytes(bad + b"\n")
+            for name, reader in readers.items():
+                execute([*reader, proof], status=2, label=(writer, name, label))
+                counters["rejected_invalid"] += 1
+
     for writer, cmd in writers.items():
         old = history(writer).splitlines()
         validate(list(map(json.loads, old)), cases, PROFILE, 1)
@@ -221,11 +294,27 @@ def run(work):
         # Positive controls prove the payload serializer itself is acceptable
         # to both readers before testing deliberately changed fields.
         replay([resign(json.loads(old[1])), resign(json.loads(fresh[4]))])
-        for label, bad in invalid(old, fresh):
-            proof.write_bytes(bad + b"\n")
-            for name, reader in readers.items():
-                execute([*reader, proof], status=2, label=(writer, name, label))
-                counters["rejected_invalid"] += 1
+        reject(writer, invalid(old, fresh))
+        extended = inspect(cmd, work, writer + "-unicode", cases[:1], extended_profile(), 2)
+        replay([extended.rstrip(b"\n") + b"\r\n"])
+        counters["inspected"] += 1
+        reject(writer, [("metadata-digest", extended.replace(b'"note"', b'"edit"'))])
+        full, sample = [three_frames(cmd, writer, short, mode) for mode in (True, False)]
+        counters["inspected"] += 2
+        for version, source in ((1, old), (2, fresh)):
+            # Synthetic re-digested positive controls, separate from the
+            # unchanged frozen v1 records. Both formulas agree on 128/255.
+            record = json.loads(source[0])
+            record["data"]["profile"]["motion_min"] = .01
+            line = resign(record)
+            three = resign(dict(full, version=version, index=2))
+            sample_case = dict(sample, version=version, index=3)
+            if version == 1:
+                a, b, _ = sample["data"]["frames"]
+                total = sum(abs(x - y) for x, y in zip(a, b, strict=True))
+                sample_case["report"] = dict(sample["report"], motion_delta=total / len(a) / 255)
+            replay([line, three, resign(sample_case)])
+            reject((writer, version), trace_invalid(line, three))
         # One binary64 step beyond equality distinguishes strict comparison
         # from an epsilon. A zero threshold disables that rule.
         for label, patch, subset in (

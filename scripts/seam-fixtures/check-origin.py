@@ -45,6 +45,7 @@ def verify(work, exact):
     for cmd in (["ffmpeg", "-version"], ["ffprobe", "-version"], ["node", "-v"], ["moonc", "-v"]):
         report["versions"][cmd[0]] = run(cmd).decode("utf8").splitlines()[0]
     old_readers = {}
+    report["extended_profile"] = {}
     for name, ref in REFS.items():
         writers, readers = build(work, name, ref)
         for kind, cmd in writers.items():
@@ -59,6 +60,16 @@ def verify(work, exact):
             report["v1"][key] = dict(sha256=sha256(payload).hexdigest(),
                                      exact=same, replayed=len(verified))
             old_readers[key] = readers[kind]
+            # Rebuild the actual historical writers instead of editing the
+            # current reader's input to look like an earlier version.
+            plus = key + "-unicode"
+            payload = test["inspect"](cmd, work, plus, cases[:1], test["extended_profile"](), 1)
+            current = {}
+            for reader, argv in endpoints(ROOT)[1].items():
+                line = run([*argv, work / (plus + ".jsonl")], label=(plus, reader))
+                current[reader] = json.loads(line)
+                require(current[reader] == dict(index=1, verified=True, passed=True), "extended v1")
+            report["extended_profile"][key] = dict(sha256=sha256(payload).hexdigest(), readers=current)
     for kind, cmd in endpoints(ROOT)[0].items():
         name = "candidate-" + kind
         test["inspect"](cmd, work, name, cases, test["PROFILE"], 2)

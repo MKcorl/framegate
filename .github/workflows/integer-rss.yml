@@ -1,0 +1,41 @@
+name: Linux peak memory diagnostic
+on:
+  push:
+    branches: [experiment/integer-scan]
+    paths: [.github/workflows/integer-rss.yml, bench/integer/rss/measure.py]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rss:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Use the original prepared bytes while retained
+        uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52804748500
+          name: shared-cc0
+          path: shared
+      - run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg time
+          python -m pip install --only-binary=:all: numpy==2.5.3
+          python -I -B -X utf8 bench/integer/rss/measure.py linux-peak.json --run shared/prepared
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-peak
+          path: linux-peak.json
+          if-no-files-found: error
+          retention-days: 14

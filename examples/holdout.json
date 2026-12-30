@@ -1,0 +1,142 @@
+{
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "origin": "Wikimedia Commons",
+  "sources": {
+    "aurora.webm": {
+      "name": "Aurora borealis near Salzdahlum 2024-10-12 timelapse 1.webm",
+      "author": "Profpcde",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/7/72/Aurora_borealis_near_Salzdahlum_2024-10-12_timelapse_1.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_near_Salzdahlum_2024-10-12_timelapse_1.webm",
+      "sha256": "86c7826e378535722cf2a15d0433a87fcfca2213263f8bfd9f8cf434b9e0e5ec",
+      "bytes": 61815
+    },
+    "beach.webm": {
+      "name": "Stockton beach and breakwater.webm",
+      "author": "JaredMcKenzie",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/6/64/Stockton_beach_and_breakwater.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Stockton_beach_and_breakwater.webm",
+      "sha256": "be800557d217bc8ae1dd5825bb987f0c224d7d8ee9376c006d70d55ca297ebae",
+      "bytes": 3995791
+    },
+    "clouds.webm": {
+      "name": "Flight over clouds.webm",
+      "author": "L. Shyamal",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Flight_over_clouds.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Flight_over_clouds.webm",
+      "sha256": "b9fb9f05b919a6f45248fdfd463bde2421fbd1c33d31560a8c3d124d232298f2",
+      "bytes": 6232161
+    },
+    "display.webm": {
+      "name": "Split-flap display at German train station.webm",
+      "author": "Runner1928",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/6/64/Split-flap_display_at_German_train_station.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Split-flap_display_at_German_train_station.webm",
+      "sha256": "507377a007db680c94680faf01db2432d0412216b4922499e11b37b65b9c0bca",
+      "bytes": 5289950
+    },
+    "falls.webm": {
+      "name": "V8.webm",
+      "author": "BMKME",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/a/a7/V8.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:V8.webm",
+      "sha256": "c6a21a3a7619ca7fbcbc1b4d012d7098d18f599f0200f735d31cae15a4772dd1",
+      "bytes": 3145371
+    },
+    "fire.webm": {
+      "name": "ABOedit2015-Video-Fire.webm",
+      "author": "BrillLyle",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/c/cf/ABOedit2015-Video-Fire.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:ABOedit2015-Video-Fire.webm",
+      "sha256": "7d15559f6eac1d0b2cf5dce7ad1436dcad4a033be42fb9d5b4442f8e31e4ceb3",
+      "bytes": 1830064
+    },
+    "flood.webm": {
+      "name": "2017 Changsha Xiangjiang River floods.webm",
+      "author": "Huangdan2060",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/5/55/2017_Changsha_Xiangjiang_River_floods.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:2017_Changsha_Xiangjiang_River_floods.webm",
+      "sha256": "728727fbfe7200a2e6f76cfe42ea14b275da9b1e1737e8b72851560284a9a657",
+      "bytes": 366103
+    },
+    "motorsport.webm": {
+      "name": "Motorsports.webm",
+      "author": "Samson Ssemakadde",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/4/43/Motorsports.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Motorsports.webm",
+      "sha256": "13a01d51b948ec387364d1e5187877a92b41a39672bcf46cfcacde6fb5d11905",
+      "bytes": 7805517
+    },
+    "petunia.webm": {
+      "name": "Pale Pink Petunia.webm",
+      "author": "Zuzanna Musial",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Pale_Pink_Petunia.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Pale_Pink_Petunia.webm",
+      "sha256": "73bb998df175a68ff4edffab07082bbb3d073d88ed66942fe6d31d6783ec0786",
+      "bytes": 452952
+    },
+    "rain.webm": {
+      "name": "Video 2020-09-30 21-09-14.webm",
+      "author": "Kitabc12345",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Video_2020-09-30_21-09-14.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Video_2020-09-30_21-09-14.webm",
+      "sha256": "afd137e666c3fe03268b9edaf29d4b983942b8f834b7dde333037c22580f6aee",
+      "bytes": 456607
+    },
+    "reservoir.webm": {
+      "name": "2017 Ningxiang Huangcai floods.webm",
+      "author": "Huangdan2060",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/f6/2017_Ningxiang_Huangcai_floods.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:2017_Ningxiang_Huangcai_floods.webm",
+      "sha256": "666ec608f11ab67b709b67c1adebe330eab2e00f7eabc09d975e995cfac39ca5",
+      "bytes": 389088
+    },
+    "ruru.webm": {
+      "name": "Ruru call.webm",
+      "author": "Siobhan Leachman",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Ruru_call.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Ruru_call.webm",
+      "sha256": "f634cf87009c7abb8f7635e1c749db68eec3116197f55c07ed9ecb92c65651ae",
+      "bytes": 697574
+    },
+    "snow.webm": {
+      "name": "Billericay rural area during snowy weather, near Mill Meadows, in 2010.webm",
+      "author": "MarkJFernandes",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Billericay_rural_area_during_snowy_weather%2C_near_Mill_Meadows%2C_in_2010.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Billericay_rural_area_during_snowy_weather%2C_near_Mill_Meadows%2C_in_2010.webm",
+      "sha256": "5aa150edbcebd119ad8750446eb827d1bbf5cc572ce1e36284e83615b10706fd",
+      "bytes": 735886
+    },
+    "tilia.webm": {
+      "name": "Tilia cordata flowers under a microscope zoom-in.webm",
+      "author": "Gustamons",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/8/80/Tilia_cordata_flowers_under_a_microscope_zoom-in.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Tilia_cordata_flowers_under_a_microscope_zoom-in.webm",
+      "sha256": "6d0e9c183a27d9018676290fee374bdd10dd555e7d302536fd07a390fcaa51b7",
+      "bytes": 768078
+    },
+    "tortoise.webm": {
+      "name": "Tortoise laying eggs.webm",
+      "author": "Drummyfish",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Tortoise_laying_eggs.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Tortoise_laying_eggs.webm",
+      "sha256": "934124ded0a71670eab0dc380b272989ccb596a9b3b9c956496cc9778df04b45",
+      "bytes": 951427
+    },
+    "water.webm": {
+      "name": "RunningWater.webm",
+      "author": "Patjos.scot",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/d/de/RunningWater.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:RunningWater.webm",
+      "sha256": "fe4cc8943c62f7750c3e2634267ca29e8485ed5c1a9daef8cb4f46f186d9e383",
+      "bytes": 627804
+    },
+    "waves.webm": {
+      "name": "Pangong Tso Waves.webm",
+      "author": "Satalah",
+      "source": "https://upload.wikimedia.org/wikipedia/commons/7/71/Pangong_Tso_Waves.webm",
+      "page": "https://commons.wikimedia.org/wiki/File:Pangong_Tso_Waves.webm",
+      "sha256": "7ed0f86ec986a21cd96fa56acbc401ca8a39aca1f9ed1af6e9408a4514549b6e",
+      "bytes": 7137958
+    }
+  }
+}

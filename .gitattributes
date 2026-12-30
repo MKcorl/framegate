@@ -11,3 +11,7 @@ bench/run.py -text
 examples/field-batch.json text eol=lf
 scripts/real_*.py text eol=lf
 scripts/native-links.py text eol=lf
+bench/paired/** text eol=lf
+scripts/holdout_*.py text eol=lf
+examples/holdout.json text eol=lf
+pkg.generated.mbti text eol=lf

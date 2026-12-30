@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn analyze_gray(Bytes, Int32, Int32) -> (MotionWitness, TemporalStats)?
+
 pub fn audit(@json.Json, @json.Json, Profile) -> Report
 
 pub fn audit_json(String) -> String

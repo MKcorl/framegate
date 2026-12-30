@@ -18,6 +18,85 @@ pub fn temporal_stats(
   width : Int32,
   height : Int32,
 ) -> TemporalStats? {
+  measure_gray(raw, width, height, ())
+}
+
+///|
+/// Return the same witness as `scan_gray` and statistics as `temporal_stats`
+/// in one traversal of aligned grayscale planes. The same tile geometry and
+/// byte limits as `temporal_stats` apply. Only three frames are copied.
+pub fn analyze_gray(
+  raw : Bytes,
+  width : Int32,
+  height : Int32,
+) -> (MotionWitness, TemporalStats)? {
+  let tracker : WitnessTracker = {
+    best: -1,
+    interior_index: 1,
+    hold_start: 0,
+    longest_hold: 1,
+    run: 1,
+  }
+  guard measure_gray(raw, width, height, tracker) is Some(stats) else {
+    return None
+  }
+  let { interior_index, longest_hold, hold_start, .. } = tracker
+  let pixels = width * height
+  let count = raw.length() / pixels
+  let frames = [0, interior_index, count - 1].map(fn(index) {
+    Array::makei(pixels, fn(offset) { raw[index * pixels + offset].to_int() })
+  })
+  Some(({ count, interior_index, longest_hold, hold_start, frames, }, stats))
+}
+
+///|
+// Specialize the observer so stats-only callers skip all witness work.
+priv trait FrameObserver {
+  fn observe(Self, Int32, Int32, Int32, Int32) -> Unit
+}
+
+///|
+impl FrameObserver for Unit with fn observe(_, _, _, _, _) {
+  ()
+}
+
+///|
+priv struct WitnessTracker {
+  mut best : Int32
+  mut interior_index : Int32
+  mut hold_start : Int32
+  mut longest_hold : Int32
+  mut run : Int32
+}
+
+///|
+impl FrameObserver for WitnessTracker with fn observe(
+  self,
+  frame,
+  count,
+  total,
+  from_start,
+) {
+  // The sum of absolute differences vanishes exactly on identical frames.
+  self.run = if total == 0 { self.run + 1 } else { 1 }
+  if self.run > self.longest_hold {
+    self.longest_hold = self.run
+    self.hold_start = frame + 1 - self.run
+  }
+  // Exclude the endpoint and keep the earliest interior frame on ties.
+  if frame < count - 1 && from_start > self.best {
+    self.best = from_start
+    self.interior_index = frame
+  }
+}
+
+///|
+fn[T : FrameObserver] measure_gray(
+  raw : Bytes,
+  width : Int32,
+  height : Int32,
+  observer : T,
+) -> TemporalStats? {
   if width <= 0 ||
     height <= 0 ||
     width > 14400 ||
@@ -62,6 +141,7 @@ pub fn temporal_stats(
         }
       }
     }
+    observer.observe(frame, n, total, from_start)
     if from_start >= first {
       second = first
       first = from_start

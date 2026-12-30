@@ -1,6 +1,5 @@
 """Prepare a fixed CC0 corpus. Only the explicit download mode needs network."""
 import hashlib
-import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -8,8 +7,10 @@ import time
 import urllib.error
 import urllib.request
 
+from real_contract import corpus
+
 MANIFEST = Path(__file__).resolve().parents[1] / 'examples/field-batch.json'
-CORPUS = json.loads(MANIFEST.read_bytes())
+CORPUS = corpus(MANIFEST.read_bytes())
 
 
 def digest(path):

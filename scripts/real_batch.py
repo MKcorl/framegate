@@ -1,6 +1,5 @@
 """Run the shipped CLIs on pinned camera originals and controlled 1080p exports."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,6 +9,7 @@ import sys
 import tempfile
 import time
 
+from real_contract import exact, lines, totals
 from real_media import CORPUS, MANIFEST, deliveries, digest, originals
 from real_reference import check, reference
 
@@ -20,18 +20,6 @@ ROOT = Path(__file__).resolve().parents[1]
 def require(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-def unique(pairs):
-    obj = dict(pairs)
-    require(len(obj) == len(pairs), 'Duplicate JSON field')
-    return obj
-
-
-def lines(data):
-    result = [json.loads(line, object_pairs_hook=unique) for line in data.splitlines()]
-    json.dumps(result, allow_nan=False)
-    return result
 
 
 def command(args, expected=0):
@@ -53,7 +41,7 @@ def write(path, obj):
 
 def verify(ref, label, index, spec, row, record):
     require(record['index'] == index and record['strictDecode'] is True, 'Wrong order or mode')
-    require(record['data']['profile'] == spec, 'Wrong contract')
+    require(exact(record['data']['profile'], spec), 'Wrong contract')
     check(ref, row, record)
     errors = sorted(f['code'] for f in row['findings'] if f['level'] == 'error')
     require(errors == sorted(label['errors']), f"{ref['file']}: unexpected errors {errors}")
@@ -84,7 +72,7 @@ def batch(exe, folder, output, contract):
     manifest = output / (group + '.inputs.local.jsonl')
     manifest_rows = lines(manifest.read_bytes())
     manifest.unlink()
-    require(manifest_rows == [dict(index=i, file=str(path)) for i, path in enumerate(files,1)],
+    require(exact(manifest_rows, [dict(index=i, file=str(path)) for i, path in enumerate(files, 1)]),
             'Input mapping changed')
     js_proof = dest / 'js-evidence.jsonl'
     js = command(['node', 'scripts/preflight.mjs', '--strict-decode', '--scan-motion', '--jsonl',
@@ -94,13 +82,14 @@ def batch(exe, folder, output, contract):
     records, other = lines(proof.read_bytes()), lines(js_proof.read_bytes())
     count = len(files)
     require(len(rows) == len(records) == len(other) == count, 'Incomplete reports or evidence')
-    require(rows == lines(js), 'JS and Native reports disagree')
+    js_rows = lines(js)
+    require(exact(rows, js_rows), 'JS and Native reports disagree')
     cases, replay = [], []
     for i, (path, row, record, js_record) in enumerate(zip(files, rows, records, other), 1):
         label = labels[path.name]
         ref = reference(path)
         errors = verify(ref, label, i, spec, row, record)
-        verify(ref, label, i, spec, row, js_record)
+        verify(ref, label, i, spec, js_rows[i-1], js_record)
         # JSON key order can change the digest. Validate each via both readers.
         replay.append(dict(index=i, verified=True, passed=row['passed']))
         item = dict(group=group, index=i, file=path.name, sha256=digest(path),
@@ -117,7 +106,7 @@ def batch(exe, folder, output, contract):
     for source, evidence in [('native', proof), ('js', js_proof)]:
         for reader, prefix in [('native', [exe, '--replay']), ('js', ['node', 'scripts/replay.mjs'])]:
             raw = command([*prefix, evidence])
-            require(lines(raw) == replay, 'Replay omitted or changed a decision')
+            require(exact(lines(raw), replay), 'Replay omitted or changed a decision')
             (dest/f'{source}-to-{reader}.jsonl').write_bytes(raw)
     receipt = dict(group=group, count=count, passed=sum(r['passed'] for r in rows),
                    rejected=sum(not r['passed'] for r in rows), unavailable=0,
@@ -154,6 +143,7 @@ def main():
         a = batch(exe, media, output, contract)
         deliveries(media, exports)
         b = batch(exe, exports, output, 'kv-loop-1080p')
+    totals(a, b)
     require(not list(output.rglob('*.local.jsonl')), 'Unexpected local manifest')
     files = {p.relative_to(output).as_posix(): digest(p) for p in output.rglob('*') if p.is_file()}
     write(output/'receipt.json', dict(host=info, batches=[a,b], artifacts=files))

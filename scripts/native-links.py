@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 
+from real_contract import exact, lines as rows
+
 
 def require(ok, label):
     if not ok:
@@ -42,9 +44,6 @@ def check(exe, root, log):
             require((path / child).read_bytes() == (target / child).read_bytes(), 'target_read')
             key = 'dir_links' if directory else 'file_links'
             log[key] = log.get(key, 0) + 1
-
-    def rows(raw):
-        return [json.loads(line) for line in raw.splitlines()]
 
     log['binary_sha256'] = hashlib.sha256(exe.read_bytes()).hexdigest()
     log['stage'] = 'demo'
@@ -88,21 +87,21 @@ def check(exe, root, log):
     require(len(results) == 1 and results[0]['file'] == real.name and
             results[0]['passed'] is True and results[0]['scan']['count'] == 30, 'results')
     direct = run('--jsonl', '--scan-motion', profile, mixed)
-    require(rows(direct.stdout) == results, 'jsonl')
+    require(exact(rows(direct.stdout), results), 'jsonl')
     log['regular_scanned'] = len(results)
 
     log['stage'] = 'manifest'
     manifest = rows(output.with_suffix('.inputs.local.jsonl').read_bytes())
-    require(manifest == [dict(index=1, file=str(real))], 'manifest')
+    require(exact(manifest, [dict(index=1, file=str(real))]), 'manifest')
     log['manifest_rows'] = len(manifest)
     log['stage'] = 'replay'
     records = rows(proof.read_bytes())
-    require(len(records) == 1 and records[0]['index'] == 1 and
-            records[0]['data']['scan'] == results[0]['scan'], 'evidence')
+    require(len(records) == 1 and exact(records[0]['index'], 1) and
+            exact(records[0]['data']['scan'], results[0]['scan']), 'evidence')
     log['results_sha256'] = hashlib.sha256((output / 'results.jsonl').read_bytes()).hexdigest()
     log['evidence_sha256'] = hashlib.sha256(proof.read_bytes()).hexdigest()
     replay = rows(run('--replay', proof).stdout)
-    require(replay == [dict(index=1, verified=True, passed=True)], 'replay')
+    require(exact(replay, [dict(index=1, verified=True, passed=True)]), 'replay')
     log['replayed'] = len(replay)
 
 

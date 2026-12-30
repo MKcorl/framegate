@@ -108,12 +108,15 @@ jobs:
           call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
           set "MOON_CC=cl.exe"
           moon test cmd/native --target native
+      - name: Check field coverage and rejection of malformed receipts
+        run: python -B -X utf8 scripts/real_contract_test.py
       - name: Inspect CC0 originals and controlled 1080p deliveries
-        if: runner.os != 'Windows'
+        shell: bash
         run: |
-          python -B -X utf8 scripts/real_batch.py dist/framegate "$RUNNER_TEMP/field-results" --cache "$RUNNER_TEMP/cc0" --fetch
+          exe=dist/framegate
+          if [ "$RUNNER_OS" = "Windows" ]; then exe=dist/framegate.exe; fi
+          python -B -X utf8 scripts/real_batch.py "$exe" "$RUNNER_TEMP/field-results" --cache "$RUNNER_TEMP/cc0" --fetch
       - name: Archive public results and cross-replay evidence
-        if: runner.os != 'Windows'
         uses: actions/upload-artifact@v7
         with:
           name: field-${{ matrix.os }}-${{ github.sha }}

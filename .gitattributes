@@ -13,6 +13,8 @@ scripts/real_*.py text eol=lf
 scripts/native-links.py text eol=lf
 bench/paired/** text eol=lf
 bench/integer/** text eol=lf
+bench/integer/results/** -text
+bench/seam/** text eol=lf
 scripts/holdout_*.py text eol=lf
 examples/holdout.json text eol=lf
 pkg.generated.mbti text eol=lf

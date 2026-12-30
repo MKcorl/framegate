@@ -1,0 +1,176 @@
+--- a/framegate.mbt
++++ b/framegate.mbt
+@@ -205,7 +205,7 @@
+ }
+
+ ///|
+-fn distance(a : Array[Double], b : Array[Double]) -> Double? {
++fn distance(a : Array[Double], b : Array[Double], single_division? : Bool = false) -> Double? {
+   if a.length() != b.length() || a.length() == 0 {
+     return None
+   }
+@@ -213,11 +213,18 @@
+   for i in 0..<a.length() {
+     s = s + (a[i] - b[i]).abs()
+   }
+-  Some(s / a.length().to_double() / 255.0)
++  // Endpoint sums for decoded bytes and the denominator are exact in binary64.
++  // v1 deliberately replays the original two rounds, including boundary verdicts.
++  if single_division {
++    Some(s / (a.length().to_double() * 255.0))
++  } else {
++    Some(s / a.length().to_double() / 255.0)
++  }
+ }
+
+ ///|
+ fn analyze_frames(
++  legacy : Bool,
+   frames : Json,
+   p : Profile,
+   out : Array[Finding],
+@@ -255,7 +262,7 @@
+       }
+     }
+   }
+-  let seam = distance(first, valid[valid.length() - 1]).unwrap_or(1.0)
++  let seam = distance(first, valid[valid.length() - 1], single_division=!legacy).unwrap_or(1.0)
+   if p.motion_min > 0.0 && peak < p.motion_min {
+     error(out, "frame.motion", "Sampled motion too weak: \{peak}")
+   }
+@@ -281,6 +288,11 @@
+
+ ///|
+ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
++  audit_version(probe, frames, p, false)
++}
++
++///|
++fn audit_version(probe : Json, frames : Json, p : Profile, legacy : Bool) -> Report {
+   let out : Array[Finding] = []
+   if p.name.trim().length() == 0 ||
+     p.video_codec.trim().length() == 0 ||
+@@ -477,7 +489,7 @@
+       error(out, "video.rotation", "Invalid rotation or nonzero display angle")
+     }
+   }
+-  let (motion, seam) = analyze_frames(frames, p, out)
++  let (motion, seam) = analyze_frames(legacy, frames, p, out)
+   // One flash can supply the entire peak. Legacy evidence has no runner-up.
+   if probe is Object(fields) &&
+     fields.contains("second_delta") &&
+@@ -525,6 +537,17 @@
+
+ ///|
+ pub fn audit_json(text : String) -> String {
++  audit_version_json(text, false)
++}
++
++///|
++/// Historical decisions only. Do not use for a new inspection.
++pub fn replay_v1_json(text : String) -> String {
++  audit_version_json(text, true)
++}
++
++///|
++fn audit_version_json(text : String, legacy : Bool) -> String {
+   if text.length() > 2_000_000 {
+     return "{\"passed\":false,\"findings\":[{\"code\":\"input.too_large\",\"level\":\"error\",\"detail\":\"Input exceeds 2M code units\"}]}"
+   }
+@@ -539,6 +562,6 @@
+     }
+     return "{\"passed\":false,\"findings\":[{\"code\":\"profile.unknown\",\"level\":\"error\",\"detail\":\"Unknown profile\"}]}"
+   }
+-  let r = audit(field(inp, "probe"), field(inp, "frames"), profile)
++  let r = audit_version(field(inp, "probe"), field(inp, "frames"), profile, legacy)
+   Json(r).stringify(indent=2)
+ }
+--- a/cmd/native/evidence.mbt
++++ b/cmd/native/evidence.mbt
+@@ -1,5 +1,5 @@
+ ///|
+-/// A v1 digest covers the compact record in insertion order, excluding
++/// A v1 or v2 digest covers the compact record in insertion order, excluding
+ /// "digest". It detects corruption, not deliberate re-signing or lost lines.
+ fn checksum(record : Json) -> String {
+   @hex.encode(@sha256.sum256(@utf8.encode(record.stringify())))
+@@ -14,7 +14,7 @@
+   strict : Bool,
+ ) -> Unit {
+   let fields : Map[String, Json] = {
+-    "version": 1,
++    "version": 2,
+     "index": Json(index),
+     "data": data,
+     "report": report,
+@@ -29,7 +29,7 @@
+   let line = @utf8.decode(raw)
+   guard line.length() <= 4000000 &&
+     @json.parse(line, reject_duplicate_keys=true) is Object(fields) &&
+-    fields.get("version") == Some(Json(1)) &&
++    (fields.get("version") == Some(Json(1)) || fields.get("version") == Some(Json(2))) &&
+     fields.get("index") is Some(Number(index, ..)) &&
+     safe_integer(index) &&
+     index > previous &&
+@@ -42,7 +42,12 @@
+   guard checksum(Json::object(fields)) == digest else {
+     fail("Evidence checksum mismatch")
+   }
+-  let result = @json.parse(@lib.audit_json(data.stringify()))
++  let decision = if fields.get("version") == Some(Json(1)) {
++    @lib.replay_v1_json(data.stringify())
++  } else {
++    @lib.audit_json(data.stringify())
++  }
++  let result = @json.parse(decision)
+   guard report == result else { fail("Recorded decision differs from replay") }
+   let out : Json = {
+     "index": Json(index),
+--- a/cmd/main/main.mbt
++++ b/cmd/main/main.mbt
+@@ -12,7 +12,7 @@
+
+ ///|
+ /// Parse the original line before JSON.parse can collapse duplicate keys.
+-/// The Node reader checks the v1 digest, ordering and recorded decision.
++/// The Node reader checks the v1 or v2 digest, ordering and recorded decision.
+ fn replay_report(line : String) -> String {
+   let value = @json.parse(line[:], reject_duplicate_keys=true) catch {
+     _ => return "null"
+@@ -22,7 +22,13 @@
+     fields.get("data") is Some(data) else {
+     return "null"
+   }
+-  @lib.audit_json(data.stringify())
++  if fields.get("version") == Some(Json(1)) {
++    @lib.replay_v1_json(data.stringify())
++  } else if fields.get("version") == Some(Json(2)) {
++    @lib.audit_json(data.stringify())
++  } else {
++    "null"
++  }
+ }
+
+ ///|
+--- a/scripts/preflight.mjs
++++ b/scripts/preflight.mjs
+@@ -142,7 +142,7 @@
+     const data=collect(resolve(file));
+     const report=JSON.parse(run(process.execPath,[join(root,'_build/js/debug/build/cmd/main/main.js')],{input:JSON.stringify(data),encoding:'utf8'}));
+     if(evidenceFd!==undefined){
+-      const record={version:1,index:index+1,data,report,strictDecode};
++      const record={version:2,index:index+1,data,report,strictDecode};
+       const digest=createHash('sha256').update(JSON.stringify(record)).digest('hex');
+       try { writeFileSync(evidenceFd,JSON.stringify({...record,digest})+'\n'); }
+       catch(e){ evidenceFailure=true; throw new Error('Evidence write failed: '+e.code); }
+--- a/scripts/replay.mjs
++++ b/scripts/replay.mjs
+@@ -12,7 +12,7 @@
+   for await(const line of createInterface({input:createReadStream(files[0]),crlfDelay:Infinity})){
+     if(line.length>4_000_000) throw new Error('Oversized evidence record');
+     const {digest,...record}=JSON.parse(line);
+-    if(record.version!==1 || !Number.isSafeInteger(record.index) || record.index<=previous) throw new Error('Invalid schema or ordering');
++    if(![1,2].includes(record.version) || !Number.isSafeInteger(record.index) || record.index<=previous) throw new Error('Invalid schema or ordering');
+     previous=record.index;
+     const hash=createHash('sha256').update(JSON.stringify(record)).digest('hex');
+     if(hash!==digest) throw new Error('Evidence checksum mismatch');

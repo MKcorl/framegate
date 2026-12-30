@@ -1,0 +1,245 @@
+{
+  "patch": "94c95d01ba0546edb06109720be99a1a372c0f1885a8f520ba7b8df1c2527f90",
+  "study": "ac3addcad329a790c5fc23041ba73c9557b43e2081386208b7d69cb7f5d6463a",
+  "exact": [
+    true,
+    true,
+    false
+  ],
+  "endpoints": [
+    {
+      "version": 1,
+      "writer": "native",
+      "passed": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        0.014999727668845315,
+        0.015000000000000001,
+        0.015000272331154684
+      ],
+      "evidence": "18c048237479588751b895c1f081a933cc714514faaa15936142a1e80cb51e77"
+    },
+    {
+      "version": 1,
+      "writer": "js",
+      "passed": [
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        0.014999727668845315,
+        0.015000000000000001,
+        0.015000272331154684
+      ],
+      "evidence": "d83622cced29a42c0eaf436f0655be413ea06f05a66ada8f957ad1d91a2ac4b6"
+    },
+    {
+      "version": 2,
+      "writer": "native",
+      "passed": [
+        true,
+        true,
+        false
+      ],
+      "scores": [
+        0.014999727668845315,
+        0.015,
+        0.015000272331154684
+      ],
+      "evidence": "7ccfa8713971103bef30c54480eb0b09928b5e0a3154e62d513fbe17cc98a5d2"
+    },
+    {
+      "version": 2,
+      "writer": "js",
+      "passed": [
+        true,
+        true,
+        false
+      ],
+      "scores": [
+        0.014999727668845315,
+        0.015,
+        0.015000272331154684
+      ],
+      "evidence": "e7e4f5aad9f7c321fe20a78d6e416d1ae6e9464271cb7b60fa20ff38fc3c62ff"
+    }
+  ],
+  "interoperability": [
+    [
+      1,
+      "native",
+      1,
+      "native",
+      0
+    ],
+    [
+      1,
+      "native",
+      1,
+      "js",
+      0
+    ],
+    [
+      1,
+      "native",
+      2,
+      "native",
+      0
+    ],
+    [
+      1,
+      "native",
+      2,
+      "js",
+      0
+    ],
+    [
+      1,
+      "js",
+      1,
+      "native",
+      0
+    ],
+    [
+      1,
+      "js",
+      1,
+      "js",
+      0
+    ],
+    [
+      1,
+      "js",
+      2,
+      "native",
+      0
+    ],
+    [
+      1,
+      "js",
+      2,
+      "js",
+      0
+    ],
+    [
+      2,
+      "native",
+      1,
+      "native",
+      2
+    ],
+    [
+      2,
+      "native",
+      1,
+      "js",
+      2
+    ],
+    [
+      2,
+      "native",
+      2,
+      "native",
+      0
+    ],
+    [
+      2,
+      "native",
+      2,
+      "js",
+      0
+    ],
+    [
+      2,
+      "js",
+      1,
+      "native",
+      2
+    ],
+    [
+      2,
+      "js",
+      1,
+      "js",
+      2
+    ],
+    [
+      2,
+      "js",
+      2,
+      "native",
+      0
+    ],
+    [
+      2,
+      "js",
+      2,
+      "js",
+      0
+    ]
+  ],
+  "archived": {
+    "v1-to-native": 17,
+    "v1-to-js": 17,
+    "v2-to-native": 17,
+    "v2-to-js": 17,
+    "same_final_verdict": 17
+  },
+  "changed_seam_values": [
+    {
+      "file": "aurora.webm",
+      "v1": 0.03097549019607843,
+      "v2": 0.030975490196078433
+    },
+    {
+      "file": "beach.webm",
+      "v1": 0.13125408496732024,
+      "v2": 0.13125408496732027
+    },
+    {
+      "file": "clouds.webm",
+      "v1": 0.0675838779956427,
+      "v2": 0.06758387799564271
+    },
+    {
+      "file": "falls.webm",
+      "v1": 0.22428485838779955,
+      "v2": 0.22428485838779957
+    },
+    {
+      "file": "fire.webm",
+      "v1": 0.07243355119825709,
+      "v2": 0.07243355119825708
+    },
+    {
+      "file": "flood.webm",
+      "v1": 0.07473257080610023,
+      "v2": 0.07473257080610021
+    },
+    {
+      "file": "motorsport.webm",
+      "v1": 0.09965495642701526,
+      "v2": 0.09965495642701525
+    },
+    {
+      "file": "reservoir.webm",
+      "v1": 0.18803349673202613,
+      "v2": 0.18803349673202616
+    },
+    {
+      "file": "water.webm",
+      "v1": 0.046438180827886706,
+      "v2": 0.04643818082788671
+    }
+  ],
+  "invalid_lines_rejected": 6,
+  "invalid_inputs": [
+    "modified report",
+    "unknown version 3",
+    "string version 2"
+  ]
+}

@@ -18,4 +18,47 @@ try{
  const [a,b]=strict.stdout.trim().split(/\r?\n/).map(JSON.parse);
  assert.equal(a.passed,true);assert.equal(b.passed,false);assert.ok(b.findings.some(f=>f.code==='collector.error'&&f.detail.includes('ffmpeg')));
  console.log('Intact media passes; metadata-only misses truncated payload; strict decoding rejects it.');
+
+ // +faststart places the full sample table before the media. Stopping exactly
+ // at a packet boundary can yield a clean decoder EOF even with -xerror.
+ // Intra-only encoding makes the 11 surviving packets independently playable.
+ const intact=join(d,'intra.mp4'), boundary=join(d,'boundary.mp4');
+ const gray=Buffer.alloc(160*90*30,20);
+ gray.fill(200,7*160*90,8*160*90); // Visible in both 30- and 11-frame sampling grids.
+ const enc=spawnSync('ffmpeg',['-v','error','-f','rawvideo','-pix_fmt','gray',
+   '-s','160x90','-r','30','-i','-','-c:v','libx264','-crf','0','-g','1',
+   '-pix_fmt','yuv420p','-movflags','+faststart',intact],
+   {input:gray,encoding:'utf8',timeout:30000});
+ assert.equal(enc.status,0,enc.stderr);
+ function inspect(file){
+   const result=spawnSync('ffprobe',['-v','error','-select_streams','v:0',
+     '-count_frames','-show_entries','stream=nb_frames,nb_read_frames,duration:packet=pos',
+     '-of','json',file],{encoding:'utf8',timeout:30000});
+   assert.equal(result.status,0,result.stderr);
+   return JSON.parse(result.stdout);
+ }
+ const original=inspect(intact);
+ assert.equal(Number(original.streams[0].nb_read_frames),30);
+ const offset=Number(original.packets[11].pos);
+ const bytes=readFileSync(intact);
+ assert.ok(Number.isSafeInteger(offset)&&offset>0&&offset<bytes.length);
+ writeFileSync(boundary,bytes.subarray(0,offset));
+ const [short]=inspect(boundary).streams;
+ assert.deepEqual([Number(short.nb_frames),Number(short.nb_read_frames),Number(short.duration)],[30,11,1]);
+ const metadata=pre([p,boundary]);
+ assert.equal(metadata.status,0,metadata.stderr+metadata.stdout);
+ assert.equal(JSON.parse(metadata.stdout).passed,true);
+ const loop=join(d,'loop.json');
+ writeFileSync(loop,JSON.stringify({...JSON.parse(readFileSync(p,'utf8')),motion_min:.05,seam_max:.015}));
+ for(const args of [[p],[loop],['--scan-motion',loop]]){
+   const pair=pre(['--strict-decode',...args,intact,boundary]);
+   assert.equal(pair.status,2,pair.stderr+pair.stdout);
+   const rows=pair.stdout.trim().split(/\r?\n/).map(JSON.parse);
+   assert.deepEqual(rows.map(row=>row.passed),[true,false],pair.stdout);
+   // Some FFmpeg versions already diagnose early EOF. Either outcome is safe.
+   assert.ok(rows[1].findings.some(f=>f.level==='error'&&(
+     f.code==='video.frame_count'||(f.code==='collector.error'&&/ffmpeg|ffprobe/i.test(f.detail))
+   )),pair.stdout);
+ }
+ console.log('Packet-boundary truncation (11/30 frames) rejected in all three strict modes.');
 }finally{rmSync(d,{recursive:true,force:true});}

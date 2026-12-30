@@ -451,3 +451,53 @@ test "unmeasurable picture duration fails but legacy data still replays" {
   assert_true(legacy.passed)
   assert_false(has(legacy, "video.duration"))
 }
+
+///|
+test "frame-rate tolerance includes exactly one millihertz either side" {
+  for
+    (rate, ok) in [
+      ("30001/1000", true),
+      ("29999/1000", true),
+      ("30002/1000", false),
+      ("29998/1000", false),
+    ] {
+    let r = @framegate.audit(
+      fixture(1920, 1080, rate, "10", false),
+      motion_frames(),
+      @framegate.loop_profile(),
+    )
+    assert_eq(r.passed, ok)
+    assert_eq(has(r, "video.fps"), !ok)
+  }
+}
+
+///|
+test "declared and decoded counts must be equal positive integers when collected" {
+  let cases : Array[(Json, Bool)] = [
+    ({ "declared": "300", "decoded": 300 }, true),
+    ({ "declared": 300, "decoded": "299" }, false),
+    ({ "declared": 300, "decoded": 301 }, false),
+    ({ "declared": 300 }, false),
+    ({ "declared": 0, "decoded": 0 }, false),
+    ({ "declared": 1.5, "decoded": 1.5 }, false),
+  ]
+  for (counts, ok) in cases {
+    let probe : Json = {
+      "streams": [
+        {
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "codec_name": "h264",
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "30/1",
+          "frame_count": counts,
+        },
+      ],
+      "format": { "duration": "10", "size": 1000 },
+    }
+    let r = @framegate.audit(probe, motion_frames(), @framegate.loop_profile())
+    assert_eq(r.passed, ok)
+    assert_eq(has(r, "video.frame_count"), !ok)
+  }
+}

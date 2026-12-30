@@ -379,6 +379,21 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
         p.duration_max,
       )
     }
+    // Truncation exactly on a packet boundary can end with decoder status 0.
+    // Compare actual counts only to explicit declarations, never duration * fps.
+    if v is Object(fields) && fields.contains("frame_count") {
+      let counts = field(v, "frame_count")
+      match
+        (
+          positive_num(field(counts, "declared")),
+          positive_num(field(counts, "decoded")),
+        ) {
+        (Some(a), Some(b)) if a == b && a == a.floor() => ()
+        (Some(a), Some(b)) =>
+          error(out, "video.frame_count", "Declared \{a} frames; decoded \{b}")
+        _ => error(out, "video.frame_count", "Missing or invalid frame count")
+      }
+    }
     verify_number(
       out,
       "video.width",
@@ -416,7 +431,7 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
       }
     }
     match rational(field(v, "avg_frame_rate")) {
-      Some(f) if (f - p.fps).abs() <= 0.001 => ()
+      Some(f) if f >= p.fps - 0.001 && f <= p.fps + 0.001 => ()
       Some(f) =>
         error(out, "video.fps", "Average frame rate \{f}; expected \{p.fps}")
       None => error(out, "video.fps", "Missing or invalid average frame rate")

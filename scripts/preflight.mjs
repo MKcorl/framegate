@@ -60,7 +60,8 @@ function pictureDuration(file, track){
 }
 function collect(file){
   if(!statSync(file).isFile()) throw new Error('Input is not a regular file');
-  const probe=JSON.parse(run('ffprobe',['-v','error',...inputFlags,...(loop&&!scanMotion?['-count_frames']:[]),'-show_streams','-show_format','-print_format','json',file]));
+  const countFrames=(loop||strictDecode) && !(loop&&scanMotion);
+  const probe=JSON.parse(run('ffprobe',['-v','error',...inputFlags,...(countFrames?['-count_frames']:[]),'-show_streams','-show_format','-print_format','json',file]));
   // Optional integrity check decodes the complete video and audio without producing media.
   if(strictDecode) run('ffmpeg',['-v','error','-xerror',...inputFlags,'-i',file,'-map','0:v','-map','0:a?','-f','null','-']);
   const tracks=probe.streams.filter(s=>s.codec_type==='video'&&s.disposition?.attached_pic!==1);
@@ -95,6 +96,8 @@ function collect(file){
   const safeProbe={format:{duration:probe.format?.duration,size:probe.format?.size},streams:(probe.streams||[]).map(s=>({
     codec_type:s.codec_type, codec_name:s.codec_name, width:s.width,height:s.height,
     duration:s===picture ? pictureDuration(file,s) : undefined,
+    frame_count:s===picture && (countFrames||scan) && s.nb_frames!=null && s.nb_frames!=='N/A'
+      ? {declared:s.nb_frames,decoded:scan?.count??s.nb_read_frames??null} : undefined,
     pix_fmt:s.pix_fmt,sample_aspect_ratio:s.sample_aspect_ratio,avg_frame_rate:s.avg_frame_rate,r_frame_rate:s.r_frame_rate,
     channels:s.channels,sample_rate:s.sample_rate,disposition:{attached_pic:s.disposition?.attached_pic},
     tags:s.tags?.rotate?{rotate:s.tags.rotate}:undefined, side_data_list:s.side_data_list?.map(x=>({rotation:x.rotation}))

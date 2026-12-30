@@ -13,9 +13,13 @@ extern "js" fn read_bytes() -> Bytes =
 ///|
 fn main {
   if mode() == "--scan-gray" {
-    match @lib.scan_gray(read_bytes(), 160 * 90) {
-      Some(witness) => println(Json(witness).stringify())
-      None => println("null")
+    let raw = read_bytes()
+    match (@lib.scan_gray(raw, 160 * 90), @lib.temporal_stats(raw, 160, 90)) {
+      (Some(witness), Some(stats)) => {
+        let result : Json = { "witness": Json(witness), "stats": Json(stats) }
+        println(result.stringify())
+      }
+      _ => println("null")
     }
   } else {
     println(@lib.audit_json(read_stdin()))

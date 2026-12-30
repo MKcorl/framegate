@@ -474,6 +474,9 @@ test "frame-rate tolerance includes exactly one millihertz either side" {
 ///|
 test "declared and decoded counts must be equal positive integers when collected" {
   let cases : Array[(Json, Bool)] = [
+    ({ "declared": 45, "decoded": 30, "packets": 45, "discarded": 15 }, true),
+    ({ "declared": 45, "decoded": 30, "packets": 44, "discarded": 15 }, false),
+    ({ "declared": 45, "decoded": 30, "packets": 45, "discarded": 14 }, false),
     ({ "declared": "300", "decoded": 300 }, true),
     ({ "declared": 300, "decoded": "299" }, false),
     ({ "declared": 300, "decoded": 301 }, false),

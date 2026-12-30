@@ -16,6 +16,8 @@ pub fn scan_gray(Bytes, Int32) -> MotionWitness?
 
 pub fn stock_profile() -> Profile
 
+pub fn temporal_stats(Bytes, Int32, Int32) -> TemporalStats?
+
 pub fn vertical_profile() -> Profile
 
 // Errors
@@ -60,6 +62,14 @@ pub(all) struct Report {
   findings : Array[Finding]
   motion_delta : Double?
   seam_delta : Double?
+}
+
+#derive(@json.ToJson)
+pub(all) struct TemporalStats {
+  steps : Int32
+  active_steps : Int32
+  step_p90 : Double
+  peak_tile : Double
 }
 
 // Type aliases

@@ -383,12 +383,18 @@ pub fn audit(probe : Json, frames : Json, p : Profile) -> Report {
     // Compare actual counts only to explicit declarations, never duration * fps.
     if v is Object(fields) && fields.contains("frame_count") {
       let counts = field(v, "frame_count")
+      let discarded = positive_num(field(counts, "discarded")).unwrap_or(0.0)
+      let packets = positive_num(field(counts, "packets")).unwrap_or(0.0)
       match
         (
           positive_num(field(counts, "declared")),
           positive_num(field(counts, "decoded")),
         ) {
         (Some(a), Some(b)) if a == b && a == a.floor() => ()
+        (Some(a), Some(b)) if a == packets &&
+          a == b + discarded &&
+          b == b.floor() &&
+          discarded == discarded.floor() => ()
         (Some(a), Some(b)) =>
           error(out, "video.frame_count", "Declared \{a} frames; decoded \{b}")
         _ => error(out, "video.frame_count", "Missing or invalid frame count")

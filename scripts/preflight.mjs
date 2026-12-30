@@ -58,6 +58,20 @@ function pictureDuration(file, track){
   const ticks=(end-start)*num;
   return Number.isSafeInteger(ticks) ? ticks/den : null;
 }
+function frameCounts(file,track,decoded){
+  const declared=track.nb_frames;
+  if(declared==null||declared==='N/A') return undefined;
+  const counts={declared,decoded:decoded??null};
+  // Stream-copy edits can include discard-only pre-roll in nb_frames.
+  // Never infer this explanation from a short decode alone.
+  if(Number(declared)>Number(decoded)){
+    const {packets}=JSON.parse(run('ffprobe',['-v','error',...inputFlags,
+      '-select_streams',String(track.index),'-show_entries','packet=flags','-of','json',file]));
+    counts.packets=packets?.length??0;
+    counts.discarded=packets?.filter(p=>p.flags?.includes('D')).length??0;
+  }
+  return counts;
+}
 function collect(file){
   if(!statSync(file).isFile()) throw new Error('Input is not a regular file');
   const countFrames=(loop||strictDecode) && !(loop&&scanMotion);
@@ -74,9 +88,9 @@ function collect(file){
     const result=JSON.parse(run(process.execPath,
       [join(root,'_build/js/debug/build/cmd/main/main.js'),'--scan-gray'],{input:raw}));
     if(result){
-      frames=result.frames;
-      scan={count:result.count,interior_index:result.interior_index,width:160,height:90,
-        longest_hold:result.longest_hold,hold_start:result.hold_start};
+      const {frames:selected,...trace}=result.witness;
+      frames=selected;
+      scan={...trace,width:160,height:90,...result.stats};
     }
   }else if(loop){
     if(picture){
@@ -96,8 +110,8 @@ function collect(file){
   const safeProbe={format:{duration:probe.format?.duration,size:probe.format?.size},streams:(probe.streams||[]).map(s=>({
     codec_type:s.codec_type, codec_name:s.codec_name, width:s.width,height:s.height,
     duration:s===picture ? pictureDuration(file,s) : undefined,
-    frame_count:s===picture && (countFrames||scan) && s.nb_frames!=null && s.nb_frames!=='N/A'
-      ? {declared:s.nb_frames,decoded:scan?.count??s.nb_read_frames??null} : undefined,
+    frame_count:s===picture && (countFrames||scan)
+      ? frameCounts(file,s,scan?.count??s.nb_read_frames) : undefined,
     pix_fmt:s.pix_fmt,sample_aspect_ratio:s.sample_aspect_ratio,avg_frame_rate:s.avg_frame_rate,r_frame_rate:s.r_frame_rate,
     channels:s.channels,sample_rate:s.sample_rate,disposition:{attached_pic:s.disposition?.attached_pic},
     tags:s.tags?.rotate?{rotate:s.tags.rotate}:undefined, side_data_list:s.side_data_list?.map(x=>({rotation:x.rotation}))

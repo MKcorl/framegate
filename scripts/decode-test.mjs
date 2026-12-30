@@ -32,7 +32,7 @@ try{
  assert.equal(enc.status,0,enc.stderr);
  function inspect(file){
    const result=spawnSync('ffprobe',['-v','error','-select_streams','v:0',
-     '-count_frames','-show_entries','stream=nb_frames,nb_read_frames,duration:packet=pos',
+     '-count_frames','-show_entries','stream=nb_frames,nb_read_frames,duration:packet=pos,flags',
      '-of','json',file],{encoding:'utf8',timeout:30000});
    assert.equal(result.status,0,result.stderr);
    return JSON.parse(result.stdout);
@@ -61,4 +61,27 @@ try{
    )),pair.stdout);
  }
  console.log('Packet-boundary truncation (11/30 frames) rejected in all three strict modes.');
+
+ // A lossless cut between keyframes keeps decoder pre-roll. These packets
+ // belong to the MP4 sample table but the edit list excludes them from display.
+ const source=join(d,'long-gop.mp4'), trimmed=join(d,'trimmed.mp4');
+ for(const args of [
+   ['-f','lavfi','-i','testsrc2=s=160x90:r=30:d=3','-c:v','libx264','-g','90',
+     '-bf','0','-pix_fmt','yuv420p','-movflags','+faststart',source],
+   ['-ss','0.5','-i',source,'-t','1','-c','copy','-movflags','+faststart',trimmed],
+ ]){
+   const cut=spawnSync('ffmpeg',['-v','error',...args],{encoding:'utf8',timeout:30000});
+   assert.equal(cut.status,0,cut.stderr);
+ }
+ const edit=inspect(trimmed), stream=edit.streams[0];
+ const discarded=edit.packets.filter(packet=>packet.flags.includes('D')).length;
+ assert.equal(Number(stream.duration),1);
+ assert.equal(Number(stream.nb_read_frames),30);
+ assert.ok(discarded>0);
+ assert.equal(edit.packets.length,Number(stream.nb_frames));
+ assert.equal(edit.packets.length-discarded,30);
+ const edited=pre(['--strict-decode',p,trimmed]);
+ assert.equal(edited.status,0,edited.stderr+edited.stdout);
+ assert.equal(JSON.parse(edited.stdout).passed,true);
+ console.log('Valid MP4 edit-list pre-roll is not counted as missing video.');
 }finally{rmSync(d,{recursive:true,force:true});}

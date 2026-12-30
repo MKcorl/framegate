@@ -1,5 +1,11 @@
 # scan_gray across MoonBit backends
 
+**Version guide.** The full table below describes the original scanner at commit \`48d3b60\`. The current source uses cached pixels and a branch-free distance calculation. Read the [paired implementation comparison](comparison.md), [current raw observations](optimized.json) and [decoded video A/B](real.md). Run \`python -B bench/verify.py bench/optimized.json --sources\` on the new revision. To check the original source hashes, extract commit \`48d3b60\` separately and use its copy of the verifier and windows-x64.json.
+
+In the second run the current native scanner took 3.793, 3.646 and 2.785 ms median on still, local and noise, respectively. The corresponding Node reference took 4.358, 4.248 and 3.559 ms. This is 13.0%, 14.2% and 21.7% less time. The JS target is slower than handwritten JS in every synthetic case. The change improves the JS noise case and the three measured video inputs, at a small cost on still, local and native workloads. Keep both runs to show that cost.
+
+## Original scanner
+
 On this Windows laptop, **the synchronous native build took 14–24% less median scan time than the handwritten Node reference**. It won all 20 paired blocks on each workload. The JS backend used by the current CLI was slower in every case. On noise, MoonBit JS took 5.84× the Node time, and Wasm-GC took 4.62×. The linear Wasm build also lost on all three inputs. Wasm-GC won 19 of 20 blocks on still and local motion.
 
 This comparison isolates concrete compiler, runtime and implementation choices for one algorithm. It cannot attribute the differences to language semantics alone, establish an advantage over C or Rust, or predict a batch speedup with video decoding. The demonstrated portability result is that **the same production scanner** yielded identical witnesses on all four backends with no per-backend algorithm code. Native required a toolchain workaround detailed below. Only this Windows machine was measured.

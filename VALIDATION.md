@@ -20,6 +20,8 @@ The second command verifies the result. The last command intentionally exits 2. 
 
 The [measured batch](bench/public.json) repeats this one file twice per invocation of scripts/preflight.mjs. The test alternates order, discards one warm-up pair, and retains ten runs per path. Milliseconds include Node, probing, decoding and reporting on Windows, with the JS build of the MoonBit core. Quick p50/p95 was 2487/2570 ms, scan p50/p95 was 1975/2944 ms. The scan path skips a separate frame-count pass. Its median was lower here, while the worst observed batch was slower. Ten samples give a coarse tail estimate. This comparison cannot establish a language speed advantage. The [same-algorithm backend comparison](bench/README.md) excludes decoding.
 
+The [optimized rerun](bench/public-optimized.json) retains the same protocol. Quick p50/p95 was 2486/2759 ms and scan p50/p95 was 2388/2509 ms. The smaller median gap and variation in the slow tail make a general end-to-end claim unwarranted. For timing inside the scanner alone, see the [decoded video check](bench/real.md).
+
 ## Private creator sample and ablation
 
 Two revisions of one 1080p motion graphic and 30 original 4K procedural exports were tested locally. Each has 300 frames. The 30 files were matched to previous render hashes. Source media, file identifiers and evidence remain private. All 32 met the metadata requirements. A separate FFprobe and NumPy workflow measured every frame before comparing the outputs. It used the same motion and seam formulas, area resizing and preset limits. This is a development set, with no independent human panel or held-out estimate.

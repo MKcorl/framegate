@@ -39,8 +39,12 @@ pub fn scan_gray(raw : Bytes, pixels : Int32) -> MotionWitness? {
     let mut same = true
     let base = index * pixels
     for offset in 0..<pixels {
-      sum = sum + (raw[base + offset].to_int() - raw[offset].to_int()).abs()
-      if same && raw[base + offset] != raw[base + offset - pixels] {
+      let pixel = raw[base + offset]
+      let diff = pixel.to_int() - raw[offset].to_int()
+      // Signed shift yields 0 or -1. The difference is bounded by 255.
+      let mask = diff >> 31
+      sum = sum + ((diff ^ mask) - mask)
+      if same && pixel != raw[base + offset - pixels] {
         same = false
       }
     }

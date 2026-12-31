@@ -12,6 +12,12 @@ Try a silent sample or drop a local clip. The page runs MoonBit in the browser. 
 
 This branch identifies itself as `0.5.0-alpha.1` and has not been published to Mooncakes. The install command below targets the stable release. The experimental [review API](review/README.md) only flags disagreement between two scales. It leaves the release verdict and v1/v2 evidence untouched. To reproduce the branch from source, run `moon test review --target js --release --deny-warn` and `python scripts/build-browser.py`. Open `dist/framegate-demo.html`. Sample sources, constraints and reconstruction commands are in [Sundial Bay](examples/browser/README.md).
 
+### Reproduce the experiments · 复算实验
+
+- [HD30 MP4](examples/hd30/README.md) exercises 11 controls from one CC0 recording. Check the container separately. Version 0.4.0 accepts three non-MP4 cases under this profile alone.
+- [Seam sensitivity](bench/scale/README.md) compares two resolutions against a fixed 640×360 measurement. Only the development set had disagreements. No human accuracy claim.
+- [Kernel timings and raw logs](bench/grid/README.md) include the failed grid specialization. Run `python -I -B -X utf8 bench/grid/verify.py` to replay 1,260 processes from saved measurements without timing them again. Four MoonBit targets agreed. The handwritten C and Node programs were faster on this workload.
+
 ## FrameGate 0.4.0
 
 FrameGate checks batches of short video deliveries against a profile. Version 0.4.0 corrects false rejections at the inclusive seam, motion and runner-up limits. It writes v2 evidence and replays existing v1 records with their original rules. Upgrade readers first and retain the original media and reports. See the [migration guide](MIGRATION.md) and [reproducible historical fixtures](scripts/seam-fixtures/README.md). Version 0.3.0 readers cannot replay v2.

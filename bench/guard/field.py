@@ -77,10 +77,18 @@ def original_gifs(exe, media, frozen):
         payload = b"".join(frame for w in (160, 320) for frame in scale.endpoints(path, identity, w))
         data = scale.run(exe, str(LIMIT), payload=payload).stdout
         result[name] = dict(review=json.loads(data))
+    test_probe(exe)
+    return result, {}
+
+
+def test_probe(exe):
+    raw = bytes(86400) + bytes([255]) * 57600
+    actual = json.loads(scale.run(exe,"0.015",payload=raw).stdout)
+    require(actual["at160"]["sad"] == 0 and actual["at320"]["sad"] == 14688000
+            and actual["direction"] == "above320_only", "native probe payload")
     for arg, size in (("0.015", 143999), ("0.015", 144001), ("NaN", 144000), ("-1", 144000)):
         bad = sp.run([exe, arg], input=bytes(size), capture_output=True, timeout=10)
         require(bad.returncode == 2 and json.loads(bad.stdout) is None, "malformed input")
-    return result, {}
 
 
 def main():
@@ -88,7 +96,10 @@ def main():
     for name in ("media", "reference", "measured", "exe", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--oracle", type=Path, default=HERE.parent / "loops/results/oracle.json")
+    parser.add_argument("--probe", type=Path)
     args = parser.parse_args()
+    if args.probe:
+        test_probe(args.probe.resolve())
     media = args.media.resolve()
     frozen, measured = read(args.reference), read(args.measured)
     require(measured["reference_sha256"] == digest(args.reference)

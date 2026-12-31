@@ -183,7 +183,18 @@ def suite(exe, folder):
                 [disabled, files['detail']], [invalid, files['detail']]]
     for args in bad_args:
         need(not command([exe, *GUARD, *args], 1).strip(), 'usage error emitted a decision')
+    # Missing endpoint measurements must preserve otherwise valid base refusals.
+    for key, options in [('one-frame', ['-frames:v', '1']),
+                         ('two-tracks', ['-map', '0:v:0', '-map', '0:v:0'])]:
+        path = files[key] = folder / (key + '.mkv')
+        command([*FF, '-n', '-i', files['allow loop'], *options, '-c', 'copy', path])
+        prior = batch(BASE, [key], 2)[key]
+        current = batch(GUARD, [key], 2)[key]
+        need(current['action'] == 'reject' and not current['passed'] and current.get('error')
+             and current.get('audit') == prior and 'review' not in current and
+             'collector.error' not in codes(prior) and not prior['passed'], key)
     return dict(controlled=True, actions=dict(Counter(r['action'] for r in guarded.values())),
+                preserved_refusals=['one-frame','two-tracks'],
                 directions=dict(directions), rows=len(guarded), usage_errors=len(bad_args),
                 batches=runs, cases=expected)
 

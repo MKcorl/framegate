@@ -102,16 +102,32 @@ async fn guard_batch(files : Array[String], profile : @lib.Profile) -> Int32 {
     }
     let action : @review.Handoff = try {
       let c = collect(file, true, true, true, guard_limit=profile.seam_max)
-      guard c.review is Some(r) else { fail("Missing scale comparison") }
       let audit = @lib.audit(c.probe, c.frames, profile)
       let base = keep(Json(audit), [
         "profile", "passed", "findings", "motion_delta", "seam_delta",
       ])
       base["file"] = Json(name)
-      base["scan"] = c.scan
+      if c.scan != @json.null {
+        base["scan"] = c.scan
+      }
       row["audit"] = Json::object(base)
-      row["review"] = Json(r)
-      r.handoff(audit.passed, audit.seam_delta, profile.seam_max)
+      if c.review is Some(r) {
+        row["review"] = Json(r)
+        let next = r.handoff(audit.passed, audit.seam_delta, profile.seam_max)
+        if next == Unassessed {
+          row["error"] = "Base decision and endpoint measurement are inconsistent"
+        }
+        next
+      } else {
+        row["error"] = Json(
+          c.review_error.unwrap_or("Missing scale comparison"),
+        )
+        if audit.passed {
+          Unassessed
+        } else {
+          Reject
+        }
+      }
     } catch {
       e => {
         row["error"] = match e {

@@ -233,6 +233,20 @@ struct Capture {
   frames : Json
   scan : Json
   review : @review.SeamReview?
+  review_error : String?
+}
+
+///|
+async fn strict_decode(file : String) -> Unit {
+  ignore(
+    run(
+      "ffmpeg",
+      [
+        "-v", "error", "-xerror", ..local_input, "-i", file, "-map", "0:v", "-map",
+        "0:a?", "-f", "null", "-",
+      ],
+    ),
+  )
 }
 
 ///|
@@ -250,15 +264,7 @@ async fn collect(
     [..flags, "-show_streams", "-show_format", "-print_format", "json", file],
   )
   if strict && guard_limit == 0.0 {
-    ignore(
-      run(
-        "ffmpeg",
-        [
-          "-v", "error", "-xerror", ..local_input, "-i", file, "-map", "0:v", "-map",
-          "0:a?", "-f", "null", "-",
-        ],
-      ),
-    )
+    strict_decode(file)
   }
   guard get(raw, "streams") is Array(tracks) else {
     fail("Missing stream list")
@@ -277,21 +283,32 @@ async fn collect(
     ([], @json.null)
   }
   let scanned = get(scan, "count")
-  let review = if guard_limit > 0.0 {
-    guard strict &&
-      motion &&
-      full &&
-      index >= 0 &&
+  let mut review = None
+  let mut review_error = None
+  if guard_limit > 0.0 {
+    guard strict && motion && full else { fail("Expected a full strict scan") }
+    if index >= 0 &&
       get(tracks[index], "index") == Json(index) &&
       scanned is Number(n, ..) &&
       safe_integer(n) &&
       n >= 3 &&
-      n <= 2330 else {
-      fail("Guard requires a unique video track and a complete scan")
+      n <= 2330 {
+      try {
+        review = Some(
+          strict_endpoints(file, index, n.to_int(), frames, guard_limit),
+        )
+      } catch {
+        Failure(msg) => review_error = Some(msg)
+        e => raise e
+      }
+    } else {
+      review_error = Some("Expected a unique video track and a complete scan")
     }
-    Some(strict_endpoints(file, index, n.to_int(), frames, guard_limit))
-  } else {
-    None
+    // An unavailable second view must not erase a reproducible base refusal.
+    // Recover only the original strict audit. A missing review can never pass.
+    if review is None {
+      strict_decode(file)
+    }
   }
   let streams = []
   for i, t in tracks {
@@ -313,5 +330,5 @@ async fn collect(
   if number(scanned).unwrap_or(0.0) >= 4 {
     probe["second_delta"] = get(scan, "second_delta")
   }
-  { probe: Json::object(probe), frames, scan, review, }
+  { probe: Json::object(probe), frames, scan, review, review_error, }
 }

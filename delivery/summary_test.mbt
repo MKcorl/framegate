@@ -9,6 +9,8 @@ fn sample() -> Json {
     "action": "allow",
     "audit": {
       "file": "A.mp4",
+      "profile": "loop",
+      "scan": { "count": 10 },
       "passed": true,
       "findings": [],
       "seam_delta": 0.015,
@@ -54,6 +56,7 @@ fn refused() -> Json {
   m["passed"] = false
   m["audit"] = {
     "file": "A.mp4",
+    "profile": "loop",
     "passed": false,
     "motion_delta": 0.001,
     "seam_delta": 0.015,
@@ -159,6 +162,16 @@ test "reject malformed JSON, duplicate keys and ambiguous envelope values" {
 
 ///|
 test "exact integer seam measurement and strict review disposition" {
+  for key in ["profile", "scan"] {
+    let partial = sample()
+    fields(fields(partial)["audit"]).remove(key)
+    assert_true(@delivery.disposition(partial) is None)
+  }
+  let disabled = sample()
+  let review = fields(fields(disabled)["review"])
+  review["direction"] = "disabled"
+  review["seam_max"] = 0
+  assert_true(@delivery.disposition(disabled) is None)
   let row = held()
   let r = fields(fields(row)["review"])
   fields(r["at320"])["sad"] = 220320

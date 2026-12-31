@@ -20,6 +20,7 @@ test "only one JS artifact of the requested package is accepted" {
   let native = row.replace(old="\"js\"", new="\"native\"")
   let log = [other, native, row, ""].join("\r\n")
   assert_eq(@browser.js_artifact(log), "web build/预览.js")
+  assert_eq(@browser.js_artifact("\r\n" + log + "\r\n"), "web build/预览.js")
   for
     bad in [
       "",

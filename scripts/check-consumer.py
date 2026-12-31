@@ -60,6 +60,8 @@ def unpack(archive, dest):
 
 
 def verify(tmp, archive_out):
+    require(not (ROOT / "bench").exists() and not any((ROOT / "scripts").glob("holdout_*.py")),
+            "use a clean product checkout before restoring historical validation files")
     package = tmp / "package"
     run(ROOT, "moon", "package", "--frozen", "--target-dir", str(package))
     archive, = (package / "publish").glob("*.zip")

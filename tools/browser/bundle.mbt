@@ -13,7 +13,7 @@ pub(all) struct Examples {
 /// The caller checks its resolved path against the fresh build directory.
 pub fn js_artifact(messages : String) -> String raise {
   let mut found = None
-  for line in messages.split("\n") {
+  for line in lf(messages).split("\n") {
     if line.is_empty() {
       continue
     }

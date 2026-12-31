@@ -42,6 +42,8 @@ def check(exe, root):
     # Always read the CLI's actual bytes. The summary must also work off PATH.
     summary = root / 'guard.jsonl'
     for mode in ('--guard-seam', '--guard-motion'):
+        # The library's disabled seam direction cannot be written in guard mode.
+        assert not run(mode, 'vertical-ad-1080p', demo/'loop.mp4', code=1)
         raw = run(mode, demo/'demo.json', demo/'loop.mp4', demo/'still.mp4', code=2)
         passed, failed = raw.splitlines()
         summary.write_bytes(passed)
@@ -52,7 +54,7 @@ def check(exe, root):
         for bad in (b'', raw+b'\n', raw+b'{', raw+b'\xff', b'{"strict":true,'+passed[1:],
                     proof.read_bytes(), b' '*12000001):
             summary.write_bytes(bad)
-            assert not run('--summarize-guard', summary, code=2, offline=True)
+            assert not run('--summarize-guard', summary, code=1, offline=True)
     run('kv-loop-1080p', demo / 'loop.mp4', code=2, offline=True)
     src = root / 'files'
     src.mkdir()

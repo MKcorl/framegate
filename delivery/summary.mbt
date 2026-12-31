@@ -160,6 +160,8 @@ pub fn disposition(row : Json) -> Disposition? {
   }
   guard fields.get("audit") is Some(audit) &&
     prop(audit, "file") == Json(file) &&
+    prop(audit, "profile") is String(profile) &&
+    !profile.trim().is_empty() &&
     prop(audit, "passed") is (True | False) &&
     prop(audit, "findings") is Array(findings) else {
     return None
@@ -187,6 +189,10 @@ pub fn disposition(row : Json) -> Disposition? {
     return if failed && action == Reject { Some(outcome) } else { None }
   }
   guard fields.get("review") is Some(check) &&
+    prop(prop(audit, "scan"), "count") is Number(count, ..) &&
+    count >= 3 &&
+    count <= 2330 &&
+    count.trunc() == count &&
     prop(check, "seam_max") is Number(limit, ..) &&
     limit > 0 &&
     limit <= 1 &&

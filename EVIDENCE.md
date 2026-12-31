@@ -61,7 +61,11 @@ Three fixed rejection cases test wall time, output identity and peak memory
 for a short batch. A is 0.5.0 and B is this checkout. After warm-up each gets
 six runs in alternating order. The nearest-rank p95 is the maximum. Windows
 reports CLI peak working set. Unix wait4 may also reflect child processes.
-Compare within a host. These measurements include decoding and cannot establish
+Compare within a host. CI matches the two checkout commits and cross-checks
+the new binary's digest in the separate field tests. Outside CI a source
+archive has no Git identity. Rebuild both tools before running the test.
+Offline verification checks the receipt's arithmetic and cannot attest to
+the binaries or the machine that ran them. These measurements include decoding and cannot establish
 a language speedup. [CI](.github/workflows/stable_check.yml) also runs the
 full 29-clip checks, activity and clock challenges, both writers, replay and
 the historical comparisons. Check the commit on each run before citing it.

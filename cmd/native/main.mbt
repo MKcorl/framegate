@@ -295,14 +295,14 @@ async fn execute(args : ArrayView[String]) -> Int32 {
       totals = next
     }) catch {
       _ => {
-        let index = totals.total + 1
+        let index = totals.total.to_int64() + 1L
         @stdio.stderr.write(@utf8.encode("Cannot read guard record \{index}\n"))
-        return 2
+        return 1
       }
     }
     guard totals.total > 0 else {
       @stdio.stderr.write(@utf8.encode("Empty guard report\n"))
-      return 2
+      return 1
     }
     @stdio.stdout.write(@utf8.encode(Json(totals).stringify() + "\n"))
     return if totals.total == totals.allow { 0 } else { 2 }

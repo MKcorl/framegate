@@ -11,10 +11,11 @@ import platform
 from statistics import median
 import subprocess as sp
 import sys
-from tempfile import TemporaryFile
+from tempfile import TemporaryDirectory, TemporaryFile
 from time import perf_counter_ns
 
 PLAN = [(i, arm) for i in range(7) for arm in ('BA' if i % 2 else 'AB')]
+BASE = '6517a5feee1d19ae74f0c0eced2df6831df0f4b3'
 MANIFEST = 'b427a8a69d101a35cdefb19d1a5c83ffb0a43f41a529fbd83a6b1276746b4fed'
 PROFILE = '5933c3e1322d04083e3bef07ed2c304106efae0d46ae919336a36c9f2007a30e'
 CLIPS = {
@@ -78,6 +79,21 @@ def compare(a, b, media):
     builds = {k: (p.with_suffix('.exe') if os.name == 'nt' and not p.exists() else p).resolve()
               for k, p in zip('AB', (a, b))}
     need(not builds['A'].samefile(builds['B']), 'same executable')
+    revisions = {}
+    for arm, binary in builds.items():
+        root = binary.parents[1]
+        version = '0.5.0' if arm == 'A' else '0.5.1'
+        need(f'version = "{version}"' in (root/'moon.mod').read_text('utf8').splitlines(), 'version')
+        if (root/'.git').exists():
+            revisions[arm] = sp.check_output(['git', '-C', root, 'rev-parse', 'HEAD']).decode().strip()
+        else:
+            revisions[arm] = None  # Extracted sources have no repository identity.
+    need(revisions['A'] in (None, BASE) and revisions['B'] != BASE, 'wrong checkout')
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        need(revisions == {'A': BASE, 'B': os.environ['GITHUB_SHA']}, 'CI checkout')
+    for arm, binary in builds.items():
+        help_text = sp.check_output([binary, '--help'], timeout=20)
+        need((b'--summarize-guard' in help_text) == (arm == 'B'), 'wrong CLI generation')
     bench = builds['A'].parents[1] / 'bench'
     manifest, profile = bench/'loops/manifest.json', bench/'paired/results/profile.json'
     need(digest(manifest) == MANIFEST and digest(profile) == PROFILE, 'baseline fixtures')
@@ -103,7 +119,13 @@ def compare(a, b, media):
         need(raw == reference, 'different stdout bytes')
         rows.append(dict(pair=pair, arm=arm, stdout_sha256=sha256(raw).hexdigest(), **row))
     verify_inputs()
-    return dict(os=platform.system(), arch=platform.machine(), builds=hashes, profile=PROFILE,
+    with TemporaryDirectory() as folder:
+        report = Path(folder)/'guard.jsonl'
+        report.write_bytes(reference)
+        result = sp.run([builds['B'], '--summarize-guard', report], capture_output=True, timeout=20)
+        need(result.returncode == 2 and not result.stderr and json.loads(result.stdout) == dict(
+            total=3, allow=0, reject=3, review=0, restored=0, unassessed=0, errors=0), 'offline summary')
+    return dict(os=platform.system(), arch=platform.machine(), builds=hashes, profile=PROFILE, revisions=revisions,
                 clips={p.name: roster[p.name]['sha256'] for p in clips},
                 memory='CLI PeakWorkingSetSize' if os.name == 'nt' else 'wait4 max RSS, may include descendants',
                 rows=rows, summary=summarize(rows))
@@ -114,6 +136,7 @@ if __name__ == '__main__':
         if len(sys.argv) == 3 and sys.argv[1] == '--verify':
             data = json.loads(Path(sys.argv[2]).read_bytes())
             hashes = data['builds']
+            need(data['revisions']['A'] in (None, BASE) and data['revisions']['B'] != BASE, 'revisions')
             need(data['clips'] == CLIPS and data['profile'] == PROFILE and
                  hashes['A'] != hashes['B'] and set(hashes) == {'A', 'B'} and
                  all(len(h) == 64 and bytes.fromhex(h).hex() == h for h in hashes.values()), 'identity')

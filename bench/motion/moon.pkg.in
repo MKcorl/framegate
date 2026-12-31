@@ -1,0 +1,12 @@
+import {
+  "MKcorl/framegate/review" @review,
+  "moonbitlang/core/bench",
+  "moonbitlang/core/env",
+}
+
+#cfg(target="native")
+import {
+  "moonbitlang/core/async/fs",
+}
+
+pkgtype(kind: "executable")

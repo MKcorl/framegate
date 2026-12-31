@@ -238,3 +238,4 @@ jobs:
           python -I -B -X utf8 bench/grid/verify.py
           python -I -B -X utf8 bench/paired-alloc/verify.py
           python -I -B -X utf8 bench/verify_grid_pair.py
+          python -I -B -X utf8 bench/motion/verify.py

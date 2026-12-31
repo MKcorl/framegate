@@ -84,7 +84,13 @@ The motion example scans five gray planes with a bright middle section. Frame ze
 ```moonbit nocheck
 ///|
 test "motion confirmation" {
-  let raw = Bytes::makei(5 * 57600, i => if i >= 57600 && i < 4 * 57600 { b'\xff' } else { b'\x00' })
+  let raw = Bytes::makei(5 * 57600, i => {
+    if i >= 57600 && i < 4 * 57600 {
+      b'\xff'
+    } else {
+      b'\x00'
+    }
+  })
   let run = @review.motion320(raw, 0.05).unwrap()
   assert_eq(run.longest, 3)
   assert_eq(run.start, 1)

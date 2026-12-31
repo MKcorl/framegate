@@ -1,0 +1,660 @@
+{
+  "build": {
+    "arms": {
+      "c-online": {
+        "build": [
+          "cl",
+          "/nologo",
+          "/std:c11",
+          "/O2",
+          "/MT",
+          "/DSIMD=0",
+          "/DTRACE=0",
+          "/FA",
+          "/Fac-online.asm",
+          "/Fe:c-online.exe",
+          "reference.c"
+        ],
+        "bytes": 158720,
+        "file": "c-online.exe",
+        "psadbw": 2,
+        "sha256": "615fee62eefd78f75f4387dd7f9b2a219620e901fd4b8fe398bb6089ca347508"
+      },
+      "c-trace": {
+        "build": [
+          "cl",
+          "/nologo",
+          "/std:c11",
+          "/O2",
+          "/MT",
+          "/DSIMD=0",
+          "/DTRACE=1",
+          "/FA",
+          "/Fac-trace.asm",
+          "/Fe:c-trace.exe",
+          "reference.c"
+        ],
+        "bytes": 159232,
+        "file": "c-trace.exe",
+        "psadbw": 2,
+        "sha256": "8c75fef8b64f54501c2fa9de8e9afb4c8faba244e3dcd33b266600f0d337971a"
+      },
+      "js": {
+        "build": [
+          "moon",
+          "build",
+          "cmd/reduce",
+          "--target",
+          "js",
+          "--release",
+          "--deny-warn",
+          "--output-json",
+          "-j",
+          "1"
+        ],
+        "bytes": 40197,
+        "file": "_build/js/release/build/cmd/reduce/reduce.js",
+        "flags": [],
+        "sha256": "75131f4c95134c1ee443543a69cd4a2b3b0bbd272190784659d39f0bdb29862c"
+      },
+      "native": {
+        "build": [
+          "moon",
+          "build",
+          "cmd/reduce",
+          "--target",
+          "native",
+          "--release",
+          "--deny-warn",
+          "--output-json",
+          "-j",
+          "1"
+        ],
+        "bytes": 436736,
+        "file": "_build/native/release/build/cmd/reduce/reduce.exe",
+        "flags": [
+          "/std:c11",
+          "/O2",
+          "/MT"
+        ],
+        "sha256": "040653bebc222be3ea39a2311de0729e86bc8366f9b569d8a933586c5e703d7a"
+      },
+      "node-online": {
+        "build": [
+          "node",
+          "reference.mjs",
+          "online"
+        ],
+        "bytes": 2467,
+        "file": "reference.mjs",
+        "sha256": "9ae9cad697f322d614f126c556deaf45995b2e0a94a1074594fb89a56f0ff1d7"
+      },
+      "node-trace": {
+        "build": [
+          "node",
+          "reference.mjs",
+          "trace"
+        ],
+        "bytes": 2467,
+        "file": "reference.mjs",
+        "sha256": "9ae9cad697f322d614f126c556deaf45995b2e0a94a1074594fb89a56f0ff1d7"
+      },
+      "sse2-online": {
+        "build": [
+          "cl",
+          "/nologo",
+          "/std:c11",
+          "/O2",
+          "/MT",
+          "/DSIMD=1",
+          "/DTRACE=0",
+          "/FA",
+          "/Fasse2-online.asm",
+          "/Fe:sse2-online.exe",
+          "reference.c"
+        ],
+        "bytes": 158720,
+        "file": "sse2-online.exe",
+        "psadbw": 8,
+        "sha256": "fe55483d261cc84e51d8808dd0cce2377d453416ef2622585fe0f7467fb3caa1"
+      },
+      "sse2-trace": {
+        "build": [
+          "cl",
+          "/nologo",
+          "/std:c11",
+          "/O2",
+          "/MT",
+          "/DSIMD=1",
+          "/DTRACE=1",
+          "/FA",
+          "/Fasse2-trace.asm",
+          "/Fe:sse2-trace.exe",
+          "reference.c"
+        ],
+        "bytes": 159232,
+        "file": "sse2-trace.exe",
+        "psadbw": 8,
+        "sha256": "02abffac991fb4b804999b7978aa327ad75069d004b34e890bf7c91e806abefd"
+      },
+      "wasm": {
+        "build": [
+          "moon",
+          "build",
+          "cmd/reduce",
+          "--target",
+          "wasm",
+          "--release",
+          "--deny-warn",
+          "--output-json",
+          "-j",
+          "1"
+        ],
+        "bytes": 27818,
+        "file": "_build/wasm/release/build/cmd/reduce/reduce.wasm",
+        "flags": [],
+        "sha256": "9107ba2996cb71321fd320801a7c1cb3aae85931dfea793004c68eb124454d0f"
+      },
+      "wasm-gc": {
+        "build": [
+          "moon",
+          "build",
+          "cmd/reduce",
+          "--target",
+          "wasm-gc",
+          "--release",
+          "--deny-warn",
+          "--output-json",
+          "-j",
+          "1"
+        ],
+        "bytes": 20527,
+        "file": "_build/wasm-gc/release/build/cmd/reduce/reduce.wasm",
+        "flags": [],
+        "sha256": "b5abdf8cacc88de16ca618d2b58e1884248c6f3b9769707d7361404cf0328342"
+      }
+    },
+    "sources": {
+      "cmd/reduce/main.mbt": "6e231faf6b134a93483cc354f0ab4190aced52a8db2bd902de6c66f1447fcc66",
+      "cmd/reduce/moon.pkg": "1ea42c984b58680aa8123822c3e0b6d0dbf44870c84086a8ced63de6b45bb21b",
+      "moon.mod": "0d6d34d6a44ca60e79a08825392ac61cb1c00f08111ae6328ee05f5f83947759",
+      "moon.pkg": "abb8663cf1d7a6942966264a392c1ae1f3b3ecc7faf9ecc64d141f4e55f82b77",
+      "reference.c": "d71424a3e42d74e047a5c7339115797bbc2650da8712f8e311ed66ab9053b1ff",
+      "reference.mjs": "9ae9cad697f322d614f126c556deaf45995b2e0a94a1074594fb89a56f0ff1d7",
+      "review/moon.pkg": "961de0886342abec5324ade8c27ada56aa451d23ce905548b0978c885258581b",
+      "review/motion.mbt": "a6e88e75a8e54255d4ef55123679ade4ed2f6ce394ef9dfb295aee3e73700222"
+    }
+  },
+  "exact_outputs": 360,
+  "host": {
+    "arch": "AMD64",
+    "cc_driver": "cl.exe",
+    "clocks": [
+      "@bench.monotonic_clock_start/end",
+      "Node hrtime.bigint",
+      "C QueryPerformanceCounter"
+    ],
+    "compiler": "Microsoft (R) C/C++ Optimizing Compiler Version 19.44.35230 for x64",
+    "cpu": "Intel(R) Core(TM) Ultra X7 358H",
+    "logical": 16,
+    "memory": "PeakWorkingSetSize",
+    "moon": "moon 0.1.20261218 (6ec65ea 2026-12-18)",
+    "moonc": "v1.0.0-rc3+59b6157b9 (2026-12-22)",
+    "moonrun": "moonrun 0.1.20261218 (6ec65ea 2026-12-18)",
+    "node": "v26.8.1",
+    "numpy": "2.5.3",
+    "os": "Windows-11-10.0.29728-SP0",
+    "python": "3.12.9",
+    "scheduling": "serial, default affinity",
+    "v8": "14.6.202.34-node.28"
+  },
+  "inputs": {
+    "clips": {
+      "c121176867": {
+        "frames": 60,
+        "gray": "231ed90bec6a13fdd9fe3e92102520aa33f4d79e1824a20bad6276daeea7d284",
+        "result": [
+          513577,
+          513134,
+          316592,
+          18,
+          21
+        ],
+        "source": "d46f8346187ae9c06d14665b1190f7e5796be745ea978c3fd5d5c753f07ce7b2"
+      },
+      "c122305394": {
+        "frames": 60,
+        "gray": "57e652ee66f4e799e01ff1f353fd68ee297d7b442f32c71a224824cbfa71ba8d",
+        "result": [
+          645524,
+          638071,
+          595009,
+          41,
+          19
+        ],
+        "source": "f4856b3b3ef7e4b36d9a112e92160b9fb584ad6d9ca8eef160599399619b19db"
+      },
+      "c122305395": {
+        "frames": 60,
+        "gray": "41ba0a1bb9ab4bf258af2ef5822006c6092b543cb902c600c8aa0cfc7edcf1c2",
+        "result": [
+          805650,
+          804777,
+          408423,
+          52,
+          8
+        ],
+        "source": "9d2e7967af3bd231077cd2e50feadc1ed51322523a3cbb9a74e651cd193bdf43"
+      },
+      "c122305397": {
+        "frames": 60,
+        "gray": "59c62836d7552ef084a7610f4f8ac9595011d405bc292f3acf11efbec4d20d97",
+        "result": [
+          1124245,
+          1123895,
+          1096018,
+          43,
+          17
+        ],
+        "source": "9aa73e1d1c3b2fb4ddb93939d7a890a05e76a7e221d0a49b636384424e226f68"
+      },
+      "c122305402": {
+        "frames": 60,
+        "gray": "fb20942ebf78469dfe64b1b5182b88aeae5cd28a380091ae6b7a32e5294aa9e3",
+        "result": [
+          718111,
+          716402,
+          709599,
+          37,
+          23
+        ],
+        "source": "9eb0c074116e421326988d8853b443b2a646519c7cfc65c4f1144c2da0db9736"
+      },
+      "c122305403": {
+        "frames": 60,
+        "gray": "0f9644b84031a7fb88abdb7f0ba0ecb0b7eb4efb0f0209eeab171af28a0892e4",
+        "result": [
+          860068,
+          850527,
+          430428,
+          45,
+          15
+        ],
+        "source": "ace1172e6a9291eff46f29fe1092e6447060f35b5bf42e05bd52fadbea85290b"
+      },
+      "c124405261": {
+        "frames": 60,
+        "gray": "8c845331e038df7d49215cba62259b2b63a62f523a8bf4283b3d7bb58f2daa57",
+        "result": [
+          845810,
+          845508,
+          823388,
+          52,
+          8
+        ],
+        "source": "8cf84a3acf7ddfe4490959e444e64890926a2f7e688cb737570703f99aa33424"
+      },
+      "c132884868": {
+        "frames": 41,
+        "gray": "da26e2ca722305b592d5e0ec86cf89b01a0c2d23857017706ae74b1116edf3f8",
+        "result": [
+          1320780,
+          1319940,
+          1226529,
+          25,
+          16
+        ],
+        "source": "0ce9316f8044ba5000f2d57f35cbe4e9c424a7e1f88c4af0391a691f5d1f1cc4"
+      },
+      "c132884888": {
+        "frames": 41,
+        "gray": "9bb2e50e3cbe48fd49d3be9c651b61846026bb57a37d99966725b08e485c5783",
+        "result": [
+          2084017,
+          2080501,
+          1095379,
+          29,
+          12
+        ],
+        "source": "cefef5ecb628da9e13b2e6e557e906d73e78177a1a74c7889d1bad54ca811d88"
+      },
+      "c132886811": {
+        "frames": 41,
+        "gray": "9bbfe52e1d99601019b54b47c59806e937ac80fd84f46e62eb38985193b029fb",
+        "result": [
+          1550275,
+          1533203,
+          1179866,
+          22,
+          19
+        ],
+        "source": "c3f5ac2135d5b37bdb51bb6f21e579666755ddb4b5dff90535ce9e05bdf17e5b"
+      },
+      "c132886820": {
+        "frames": 40,
+        "gray": "c6bb6fc2730f2f7da904c0f3fc6a31e689e37f27e2f5fa2c72648b5e549f8841",
+        "result": [
+          1428358,
+          1329738,
+          507220,
+          28,
+          12
+        ],
+        "source": "f4b478e7e1efe0387e7659d5ce30771d7dbea025a2f5d9d97cb20eab1abfb321"
+      },
+      "c132901914": {
+        "frames": 90,
+        "gray": "e31647a6b04c1ae235e5d6bcbfa510ff8f6fac633899b2cb8c8a7d9e7ea2a837",
+        "result": [
+          1079736,
+          1079356,
+          261781,
+          34,
+          22
+        ],
+        "source": "651d8cca5c984c92d8202317cc7e302e75a34706f9e218b22b22eca599b9cb83"
+      },
+      "c132901915": {
+        "frames": 89,
+        "gray": "0441a0d06339065390c124d21c6b36db30e6126e504c62817bf08e560a272b10",
+        "result": [
+          901822,
+          897229,
+          175865,
+          34,
+          17
+        ],
+        "source": "ae5063cead54f2b25b84244003f97c74df8f4b5fb8d73a7378c4193d96276665"
+      },
+      "c132901916": {
+        "frames": 90,
+        "gray": "1d04c0ba91e0afdf13d13ce1ab05e7142e1713da11a27a215b104b134e718b94",
+        "result": [
+          1202796,
+          1200143,
+          152434,
+          32,
+          27
+        ],
+        "source": "53a810b6a1d31e9d65e80923f624b9ae3c0be5d0437c5d6e5629ca7d0d12701c"
+      },
+      "c132901918": {
+        "frames": 90,
+        "gray": "598700d4e167861a25162e2d336a5ead25869316beedf5e635183492cb11816a",
+        "result": [
+          857363,
+          856570,
+          145100,
+          30,
+          28
+        ],
+        "source": "a7cfaef761c146bf75c0b46446bcc08585c27870de2ac4b1c2a45e57feb022cb"
+      },
+      "c142119384": {
+        "frames": 88,
+        "gray": "cc6e6bdce236a38d1df5e2e5502a4a542947692b23265aa869852aa24935e85a",
+        "result": [
+          362397,
+          361996,
+          225996,
+          0,
+          0
+        ],
+        "source": "33392ab9879a0970da586b222a8fc058af15a9d29ea0b8a5ad0b0a1eed540274"
+      },
+      "c142119385": {
+        "frames": 88,
+        "gray": "8ee03cd04f3261add7533a81214b6a2b631befbb23a15b6a76660066177701fb",
+        "result": [
+          347174,
+          345697,
+          247769,
+          0,
+          0
+        ],
+        "source": "85eea1401801c5553a0a3471658a708cc1879b1208a717315833797760d65185"
+      },
+      "c144638471": {
+        "frames": 90,
+        "gray": "6d89c71599c72a3b1c79b92a89c792dcdeb6acbf17d6532155b72324fcfbf414",
+        "result": [
+          1024291,
+          1023576,
+          231509,
+          48,
+          22
+        ],
+        "source": "dc118c54b1ee83d1920179a08c151ae3388e3c6c63c6308dae90e0546c02ff30"
+      },
+      "c144646776": {
+        "frames": 88,
+        "gray": "3cd3eaa47ef8bb47bb4e96e5cd29857effc499a50b3608a17408e0ac3a3140f4",
+        "result": [
+          878556,
+          870455,
+          171958,
+          46,
+          13
+        ],
+        "source": "5e5d3339293245bce666985e9cf2d2e01ead6e7da1a954e02124018c18397544"
+      },
+      "c144646777": {
+        "frames": 88,
+        "gray": "a1085bae0304af9dcc6e2b77e813cb0b9e83ae25d7d2f7f74a693745bba8475c",
+        "result": [
+          797203,
+          795152,
+          231842,
+          50,
+          15
+        ],
+        "source": "6c05101aa28b9626e46019d2f1e391387920428d7bbc3990efdcec2eedcd17e4"
+      },
+      "c144646778": {
+        "frames": 88,
+        "gray": "f0eb268b5152c8b6658403781cfe896db4b1f31be23e2aa6a6d0219ea5fe6a26",
+        "result": [
+          931428,
+          930669,
+          277155,
+          48,
+          22
+        ],
+        "source": "a8e3a53bfa368eb877275fd21879ba8ca312e0fa08cafa3621710a15a53fc4e6"
+      },
+      "c144886402": {
+        "frames": 42,
+        "gray": "44a96b49063cb714b5577c56817857d7c5bf91dc00ecdb15ebe4a39e4a10b4bf",
+        "result": [
+          3257870,
+          3245937,
+          2951675,
+          41,
+          1
+        ],
+        "source": "10a345cad5fd41d6f31a0baa8a135028bd36300b0d8a9d8ad165307cdb52c0ee"
+      },
+      "c152957000": {
+        "frames": 239,
+        "gray": "8ca6f4a2e8c871f87a386ad4b4c98647f9f59e35156424daa261f4e8ce78bd81",
+        "result": [
+          5372992,
+          5167556,
+          1202964,
+          231,
+          8
+        ],
+        "source": "d11f0e2a20c16ab339a3c4b265d5cd2ae45b527d70649780d3d996a1f8969377"
+      },
+      "c153640294": {
+        "frames": 60,
+        "gray": "45152e4afd3174c12cca1ebabec93bef9660b508e79238fd76a3c0be80f3e3ce",
+        "result": [
+          1270446,
+          1268481,
+          1251093,
+          58,
+          2
+        ],
+        "source": "2ac2afe19f845ff225411a8e6e2306f2a8c00e7517cf280170c770487110c551"
+      },
+      "c178901852": {
+        "frames": 365,
+        "gray": "efd2b6d5bf9519ddd1aa0f00acdd09c28779a0ff3da2399772f3ce6180ddcfb9",
+        "result": [
+          2199016,
+          2193074,
+          1573356,
+          364,
+          1
+        ],
+        "source": "53784b1872b47891be553d07e1fde8c23405c587b5d781ea0d63dcd98cfb99d0"
+      },
+      "c194175803": {
+        "frames": 92,
+        "gray": "8c42aeb0f41a814ef700eab38a96bb1954bbeb10940f0c57377a4c0b0860d4fe",
+        "result": [
+          1368280,
+          1358406,
+          1199651,
+          90,
+          2
+        ],
+        "source": "f528e4b4db4ee459ad7881e1a62ed8bd8f73ca8c0d6af311b1b34976a577ab56"
+      },
+      "c43188451": {
+        "frames": 167,
+        "gray": "228c2ab6e4eead956094eff363c4c2ec8afa14351fb9a90948111229cc0815dc",
+        "result": [
+          2001763,
+          2001624,
+          1528484,
+          166,
+          1
+        ],
+        "source": "864666c85351409cd0121f22adbac3785d46f40e7c6d11c252d2f545f244800f"
+      },
+      "c43188669": {
+        "frames": 91,
+        "gray": "7e004a9b3860a10e8ad82204f8d5d2b08107291539b0fe97ed1c502e44fd8f09",
+        "result": [
+          1062493,
+          1057916,
+          1039845,
+          90,
+          1
+        ],
+        "source": "2293bb78adf813915a7f2da2cdf48524aac5eacd7184b51bdb73fef1ea7ad6cc"
+      },
+      "c43372966": {
+        "frames": 162,
+        "gray": "64561b3d2b1897593c762c5909a3b4edf647cac1eee33a6cd700c983cfb31399",
+        "result": [
+          1632220,
+          1602121,
+          1465278,
+          161,
+          1
+        ],
+        "source": "c6656365c0d380908c336fe4aeb72f35cf4b51b9d1821e3d30be0f0d84e8bdb2"
+      }
+    },
+    "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "numpy": "2.5.3",
+    "options": [
+      "-v",
+      "error",
+      "-nostdin",
+      "-xerror",
+      "-threads:v",
+      "1",
+      "-filter_threads",
+      "1",
+      "-protocol_whitelist",
+      "file,pipe",
+      "-format_whitelist",
+      "matroska",
+      "-noautorotate",
+      "-i",
+      "INPUT",
+      "-map",
+      "0:v:0",
+      "-vf",
+      "scale=320:180:flags=area,format=gray",
+      "-fps_mode",
+      "passthrough",
+      "-frames:v",
+      "2331",
+      "-f",
+      "rawvideo",
+      "-pix_fmt",
+      "gray",
+      "-"
+    ]
+  },
+  "scripts": {
+    "PROTOCOL.md": "9ceb0a4cb3cc941a22d09469407797b72f7466671ce2729a2a6e53ad1a0e3319",
+    "bench/grid/analysis.py": "d28f88556d7328e273770eadf501076fbbf5bb6b1b0678aec72e6c761ba273cf",
+    "bench/grid/trial.py": "22532c9f29d64a01954e71ab1b14200bae8a232e5a5eeec5b9d470bb35dd6490",
+    "bench/loops/manifest.json": "b427a8a69d101a35cdefb19d1a5c83ffb0a43f41a529fbd83a6b1276746b4fed",
+    "bench/loops/results/oracle.json": "710f57cfd671a91303a8350bcdc8268698b60d57d0258e2f08b2542d931f9672",
+    "bench/run.py": "cfd0b0ad7cd5f9d6f89edacf8c069e07cc33ba4e1afe3b4f7db60f3ccf118489",
+    "build.py": "516547698e927a31412472202f9ddf49af3763ae465da126901ac475e964a0ab",
+    "check.py": "53ffa2d810100eec2303e8fc914375b9fbe4ca4a337931ee5dca5f31123d7d05",
+    "prepare.py": "e81428c544dc8cf2db405f29157b94b69475a0539a75a29dc1cc1aa904f3be5a",
+    "time_motion.py": "52203b664b6e99825e9fa51657c4c347e96b110f7300b7c2dca1c2c7dcc54a89"
+  },
+  "seed": 2932018,
+  "started": "2026-12-31T07:17:42.763438+00:00",
+  "synthetic": {
+    "below": [
+      367199,
+      367199,
+      0,
+      0,
+      0
+    ],
+    "last_byte": [
+      255,
+      0,
+      255,
+      0,
+      0
+    ],
+    "later": [
+      14688000,
+      14688000,
+      0,
+      3,
+      3
+    ],
+    "single_last": [
+      367200,
+      0,
+      367200,
+      1,
+      3
+    ],
+    "still": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tie_start": [
+      367201,
+      367200,
+      367200,
+      2,
+      1
+    ],
+    "whole": [
+      14688000,
+      14688000,
+      14688000,
+      3,
+      1
+    ]
+  }
+}

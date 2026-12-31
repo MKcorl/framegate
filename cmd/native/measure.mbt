@@ -168,7 +168,19 @@ async fn project(
 }
 
 ///|
-async fn sample(file : String, track : Json, full : Bool) -> (Json, Json) {
+/// Keep every video and audio stream in the strict decode, including audio
+/// after the last picture. The null muxer writes no bytes to the raw pipe.
+let all_tracks_null : ReadOnlyArray[String] = [
+  "-map", "0:v", "-map", "0:a?", "-f", "null", "-",
+]
+
+///|
+async fn sample(
+  file : String,
+  track : Json,
+  full : Bool,
+  share_strict~ : Bool,
+) -> (Json, Json) {
   let stream = "0:" + get(track, "index").stringify()
   let indices : Array[Int32] = []
   let filter = if full {
@@ -191,11 +203,19 @@ async fn sample(file : String, track : Json, full : Bool) -> (Json, Json) {
     ",scale=32:18,format=gray"
   }
   let extra = if full { ["-xerror"] } else { [] }
+  let strict_output : ReadOnlyArray[String] = if share_strict {
+    all_tracks_null
+  } else {
+    []
+  }
+  // run() also waits for the child: a complete gray pipe is not proof that
+  // the other streams decoded to EOF. Never retry a failed combined decode.
   let raw = run(
     "ffmpeg",
     [
-      "-v", "error", ..extra, ..local_input, "-i", file, "-map", stream, "-vf", filter,
-      "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "gray", "-",
+      "-v", "error", ..extra, ..local_input, "-i", file, ..strict_output, "-map",
+      stream, "-vf", filter, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt",
+      "gray", "-",
     ],
     limit=if full { 33554432 } else { 16777216 },
   )
@@ -241,10 +261,7 @@ async fn strict_decode(file : String) -> Unit {
   ignore(
     run(
       "ffmpeg",
-      [
-        "-v", "error", "-xerror", ..local_input, "-i", file, "-map", "0:v", "-map",
-        "0:a?", "-f", "null", "-",
-      ],
+      ["-v", "error", "-xerror", ..local_input, "-i", file, ..all_tracks_null],
     ),
   )
 }
@@ -263,9 +280,6 @@ async fn collect(
   let raw = probe_json(
     [..flags, "-show_streams", "-show_format", "-print_format", "json", file],
   )
-  if strict && guard_limit == 0.0 {
-    strict_decode(file)
-  }
   guard get(raw, "streams") is Array(tracks) else {
     fail("Missing stream list")
   }
@@ -277,8 +291,17 @@ async fn collect(
     }
   }
   let index = if video.length() == 1 { video[0] } else { -1 }
+  let ordinary_strict = strict && guard_limit == 0.0
+  let share_strict = ordinary_strict &&
+    motion &&
+    full &&
+    index >= 0 &&
+    get(tracks[index], "index") == Json(index)
+  if ordinary_strict && !share_strict {
+    strict_decode(file)
+  }
   let (frames, scan) : (Json, Json) = if motion && index >= 0 {
-    sample(file, tracks[index], full)
+    sample(file, tracks[index], full, share_strict~)
   } else {
     ([], @json.null)
   }

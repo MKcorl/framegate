@@ -2,25 +2,32 @@
 
 [中文使用指南](CREATORS.md) · [Validation and limits](VALIDATION.md) · [Backend benchmarks](bench/README.md) · [Mooncakes](https://mooncakes.io/docs/MKcorl/framegate)
 
-## Preview branch · 实验分支
+**Batch delivery checks for motion graphics, AI video and short loops.** 交付前批量检查视频时长、静帧、跳缝和轨道属性，保留原报告与复核证据。
 
-[**在线体验 · Live demo**](https://mkcorl.github.io/framegate/) · [Stable 0.4.0 source](https://github.com/MKcorl/framegate/tree/v0.4.0) · [双尺度复核实验](review/README.md)
+[**在线体验 · Live demo**](https://mkcorl.github.io/framegate/) · [中文原生用法](NATIVE.md) · [Review API](review/README.md) · [Controlled motion checks](bench/motion/CONFIRMATION.md) · [Same-kernel benchmark](bench/motion/README.md)
 
-选择“循环”“静止”或“断缝”即可运行同一套 MoonBit 画面检查。也可拖入自己的视频。文件在当前浏览器解码，页面不上传视频或发送遥测。30 点抽样只检查画面运动和首尾差。正式交付请用 CLI 读取元数据、扫描全帧和严格解码，并连播复看。
+选择循环、静止或断缝样片，或拖入自己的视频。网页只在本地抽样 30 帧，可能遗漏短暂跳变。完整的音视频解码与交付核对请使用 CLI。
 
-Try a silent sample or drop a local clip. The page runs MoonBit in the browser. Video stays on the device. The downloadable JSON describes 30 sampled frames. Use the CLI for full scans, metadata, strict decoding and replayable evidence.
+Try a silent sample or drop a local clip. The page uses MoonBit on 30 browser samples. Files stay on the device. Use the CLI for full scans, metadata, strict decoding and replayable evidence. Build the offline demo with `python scripts/build-browser.py`, then open `dist/framegate-demo.html`. See [sample sources](examples/browser/README.md).
 
-This branch identifies itself as `0.5.0-alpha.1` and has not been published to Mooncakes. The install command below targets the stable release. The experimental [review API](review/README.md) only flags disagreement between two scales. It leaves the release verdict and v1/v2 evidence untouched. To reproduce the branch from source, run `moon test review --target js --release --deny-warn` and `python scripts/build-browser.py`. Open `dist/framegate-demo.html`. Sample sources, constraints and reconstruction commands are in [Sundial Bay](examples/browser/README.md).
+## What changed in 0.5.0
+
+The native strict full scan can share a single FFmpeg decode across all mapped video and audio checks and grayscale output. It waits for the process to complete, including audio after the last picture. The [paired comparison](bench/guard/README.md) measures this CLI change with the same scalar MoonBit kernel. No experimental SIMD dependency is needed.
+
+Two optional native JSONL modes retain the original verdict in `audit`. Read the **top-level** `passed` and `action`. Only `allow` permits automatic handoff. `review` requests human inspection. `reject` and `unassessed` also block automatic delivery. These additional reports cannot be replayed as ordinary v1/v2 evidence.
+
+- `--guard-seam` adds a 320×180 endpoint check to the original 160×90 strict full scan. A formerly passing file that fails the second ceiling goes to review.
+- `--guard-motion` also rechecks a motion-only refusal. Both finer scales (320×180 and 640×360) must meet the unchanged motion floor on the same three consecutive frames relative to frame zero. All seam checks must pass. A recovered pass includes `motion.confirmed` and retains `audit.passed: false`. The input must remain unchanged through all passes. Noise, flicker or brightness shifts can mimic motion. Review playback for final acceptance.
 
 ### Reproduce the experiments · 复算实验
 
 - [HD30 MP4](examples/hd30/README.md) exercises 11 controls from one CC0 recording. Check the container separately. Version 0.4.0 accepts three non-MP4 cases under this profile alone.
-- [Seam sensitivity](bench/scale/README.md) compares two resolutions against a fixed 640×360 measurement. Only the development set had disagreements. No human accuracy claim.
+- [Earlier seam study](bench/scale/README.md) compares two resolutions against a fixed 640×360 measurement. Only the development set had disagreements in that study. The [new H10 group](bench/guard/README.md) adds a held-out disagreement. No human accuracy claim.
 - [Kernel timings and raw logs](bench/grid/README.md) include the failed grid specialization. Run `python -I -B -X utf8 bench/grid/verify.py` to replay 1,260 processes from saved measurements without timing them again. Four MoonBit targets agreed. The handwritten C and Node programs were faster on this workload.
 
 - [Matched process order and C allocation](bench/paired-alloc/README.md) covers another 510 processes. See [what the comparison measures](bench/ALLOCATION.md), including timing drift.
 
-## FrameGate 0.4.0
+## FrameGate 0.5.0
 
 FrameGate checks batches of short video deliveries against a profile. Version 0.4.0 corrects false rejections at the inclusive seam, motion and runner-up limits. It writes v2 evidence and replays existing v1 records with their original rules. Upgrade readers first and retain the original media and reports. See the [migration guide](MIGRATION.md) and [reproducible historical fixtures](scripts/seam-fixtures/README.md). Version 0.3.0 readers cannot replay v2.
 
@@ -35,11 +42,12 @@ The [MoonBit CLI](NATIVE.md) runs without Node or Python after compilation. FFmp
 ```sh
 python scripts/build-native.py
 ./dist/framegate --demo
-./dist/framegate --out review --evidence review/proof.jsonl kv-loop-1080p "./exports"
-./dist/framegate --replay review/proof.jsonl
+./dist/framegate --guard-motion examples/browser/profile.json examples/browser/loop.mp4
+./dist/framegate --out pending-qc --evidence pending-qc/proof.jsonl kv-loop-1080p "./exports"
+./dist/framegate --replay pending-qc/proof.jsonl
 ```
 
-Use `dist\framegate.exe` on Windows. The demo generates three videos. The other commands expect your own input directory and a fresh output directory. See [end-to-end results and reproduction](bench/e2e.md). Build the native CLI from the 0.4.0 sources. The Mooncakes package does not include a precompiled executable.
+Use `dist\framegate.exe` on Windows. The demo generates three videos. The other commands expect your own input directory and a fresh output directory. See [end-to-end results and reproduction](bench/e2e.md). Build the native CLI from the 0.5.0 sources. The Mooncakes package does not include a precompiled executable.
 
 ## Quick start for creators (Node)
 
@@ -59,7 +67,7 @@ Version 0.4.0 adds `analyze_gray(raw, width, height)`. It returns the same witne
 
 To test the library offline, run `python -I -B -X utf8 scripts/check-consumer.py` from this checkout. It tests an extracted package in an independent workspace. See the [consumer tests](scripts/consumer/api_test.mbt.in) for `audit_motion`, `analyze_gray` and version-aware replay.
 
-In your MoonBit project, run `moon add MKcorl/framegate@0.4.0`. In moon.pkg import `"MKcorl/framegate" @fg` inside the import block. This black-box test uses the public core without Node or FFmpeg.
+In your MoonBit project, run `moon add MKcorl/framegate@0.5.0`. Add `"MKcorl/framegate" @fg,` and `"MKcorl/framegate/review" @review,` inside the import block of moon.pkg. Put these tests in a file ending in `_test.mbt` and run `moon test`. Neither example needs FFmpeg.
 
 ```moonbit nocheck
 ///|
@@ -68,6 +76,19 @@ test "motion witness" {
   assert_eq(samples.count, 3)
   assert_eq(samples.interior_index, 1)
   assert_eq(samples.frames, [[65], [66], [65]])
+}
+```
+
+The motion example scans five gray planes with a bright middle section. Frame zero is the reference. The longest run starts at frame one, and the last plane returns to the initial brightness. The full guard also requires matching 640-wide confirmation and the rest of the contract.
+
+```moonbit nocheck
+///|
+test "motion confirmation" {
+  let raw = Bytes::makei(5 * 57600, i => if i >= 57600 && i < 4 * 57600 { b'\xff' } else { b'\x00' })
+  let run = @review.motion320(raw, 0.05).unwrap()
+  assert_eq(run.longest, 3)
+  assert_eq(run.start, 1)
+  assert_eq(run.seam, 0)
 }
 ```
 

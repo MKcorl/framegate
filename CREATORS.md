@@ -1,6 +1,8 @@
 # FrameGate 使用指南
 
-FrameGate 0.4.0 提供 [MoonBit 原生版](https://github.com/MKcorl/framegate/blob/v0.4.0/NATIVE.md)。编译后运行 `framegate --demo` 即可体验。原生版保留 FFmpeg 和 ffprobe 依赖。下文介绍 Node 入口。0.4.0 写入 v2 证据，请先升级读取器并[保留历史记录](https://github.com/MKcorl/framegate/blob/v0.4.0/MIGRATION.md)。
+下文介绍 Node 入口。也可使用 [0.4.0 的 MoonBit 原生版](https://github.com/MKcorl/framegate/blob/v0.4.0/NATIVE.md)，两种入口都需要另装 FFmpeg 和 ffprobe。自 0.4.0 起，普通检查写入 v2 证据，仍可读取 v1。升级前请[保留历史记录](https://github.com/MKcorl/framegate/blob/v0.4.0/MIGRATION.md)。
+
+0.5.0 的 `--guard-seam` 和 `--guard-motion` 仅供原生版单独运行，见对应源码中的 `NATIVE.md`。Node 的参数和判定保持不变。
 
 先把待检查的文件复制到一个工作目录，或直接选择原文件所在目录。程序只读视频，报告写入启动时的工作目录。目录模式只读取第一层的常见视频扩展名。子目录、链接和其他后缀不自动加入。单独指定文件时仍会尝试检查。
 
@@ -39,7 +41,7 @@ node framegate.mjs --quick examples/profile.json "./drafts"
 
 - report.txt 逐项列出通过、拒绝和无法完成检查的文件。results.jsonl 每行对应一个输入。顺序与 inputs.local.jsonl 中的编号一致，同名文件用编号区分。后者有本地绝对路径，请勿外发。
 - `frame.motion` 提示全画面变化低。若画面只有一个小图标在动，请看局部变化提示。扫描至少四帧时，至少两帧要达到运动下限。只有一帧达标会触发 `frame.isolated`。五帧抽查和没有次高差值的旧证据仍沿用原规则。请回看连续画面。
-- `frame.seam` 提示首尾差过大。匀速循环时首尾可能相差一个正常步长，请结合普通邻帧差和实际回放判断。复核提示不会自动改写合同结果。
+- `frame.seam` 提示首尾差过大。匀速循环时首尾可能相差一个正常步长，请结合普通邻帧差和实际回放判断。Node 的提示不会自动改写合同结果。
 - `video.frame_count` 提示声明与实际帧数不一致。请先在源工程重新导出，再运行严格解码。未声明总帧数时，严格模式与逐帧扫描改用视频包时间跨度核对时长，无法排除中途缺帧。
 - `--evidence` 额外保存 evidence.jsonl，内有可能识别画面内容的灰度图。只在需要时开启。用 `node scripts/replay.mjs "报告目录/evidence.jsonl"` 校验决策。回放只重算已保存的帧与元数据，无法重做采集、还原整片或证明来源。采集失败的文件没有回放记录。
 

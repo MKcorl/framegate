@@ -4,6 +4,8 @@
 
 0.3.0 写入第 1 版证据。0.4.0 写入第 2 版，可以读取两个版本。先升级所有读取器，再切换写入端。模块版本、证据版本和 Git 提交各自标识不同的对象。
 
+0.5.0 延续 0.4.0 的普通证据格式和回放规则，无需转换。新增[原生复核](NATIVE.md)输出的 `framegate.guard.v1`、`framegate.motion.v1` 是独立的 JSONL 结果，不能交给证据读取器。请分开保存，复核时保留原片和合同。
+
 ## 谁能读哪一份报告
 
 | 写入端 | 记录中的 version | 旧读取器 | 0.4.0 Native 或 Node 读取器 |
@@ -16,9 +18,9 @@
 3. 确认接收方均可读取新版后再切换写入端。用原视频和原合同重新检查，输出到新目录。旧报告不会被修订。不要改写 version、修改旧分数或把旧摘要附在新报告上。没有原片时，只能复现历史结论。
 
 ```sh
-./dist/framegate --strict-decode --scan-motion --out review-v2 --evidence review-v2/proof.jsonl kv-loop-1080p ./exports
-./dist/framegate --replay review-v2/proof.jsonl
-node scripts/replay.mjs review-v2/proof.jsonl
+./dist/framegate --strict-decode --out pending-qc-v2 --evidence pending-qc-v2/proof.jsonl kv-loop-1080p ./exports
+./dist/framegate --replay pending-qc-v2/proof.jsonl
+node scripts/replay.mjs pending-qc-v2/proof.jsonl
 ```
 
 上例要求已建好原生与 JS 两个程序，输入目录已有媒体，输出目录尚不存在。生产中应保持原检查选项一致。发生回滚时重新使用旧程序写入 v1，将新记录交由保留的 v2 读取器核验。旧程序不能直接读取新版，也没有从 v2 降级的无损转换。用不同版本的解码器重采样可能得到不同字节，已有记录的回放无需 FFmpeg。

@@ -93,3 +93,60 @@ test "motion preview rejects an isolated flash even with a perfect seam" {
 test "truncated raw planes produce no analysis" {
   assert_true(@fg.analyze_gray(Bytes::make(121, b'\x00'), 8, 5) is None)
 }
+
+///|
+test "review counts the inclusive motion floor in the original frame order" {
+  // 1,440 white pixels give exactly 0.025 of 320 * 180 * 255.
+  let raw = Bytes::makei(57600 * 5, fn(i) {
+    let n = i / 57600
+    if n == 3 || (n == 2 && i % 57600 < 1440) {
+      b'\xff'
+    } else {
+      b'\x00'
+    }
+  })
+  let r = @review.motion320(raw, 0.025).unwrap()
+  assert_eq(r.peak, 14688000)
+  assert_eq(r.second, 367200)
+  assert_eq(r.seam, 0)
+  assert_eq(r.longest, 2)
+  assert_eq(r.start, 2)
+  assert_true(@review.motion320(Bytes::make(172799, b'\x00'), 0.025) is None)
+}
+
+///|
+test "pair measurements and seam review are available to external callers" {
+  let low = Bytes::make(14400, b'\x00')
+  let black = Bytes::make(57600, b'\x00')
+  let white = Bytes::make(57600, b'\xff')
+  assert_eq(@review.motion_sad(black, white), Some(14688000))
+  assert_eq(
+    @review.motion_sad(Bytes::make(230400, b'\xff'), Bytes::make(230400, b'\x00')),
+    Some(58752000),
+  )
+  assert_true(@review.motion_sad(low, white) is None)
+  let s = @review.review_seam(low, low, black, white, 0.015).unwrap()
+  assert_true(s.disagree)
+  assert_true(s.handoff(true, Some(0.0), 0.015) == @review.Review)
+  assert_true(s.handoff(false, Some(0.0), 0.015) == @review.Reject)
+  let aligned = @review.review_seam(low, low, black, black, 0.015).unwrap()
+  let a = [367200, 367200, 367200, 0]
+  let b = [1468800, 1468800, 1468800, 0]
+  let both = aligned.confirm_motion(a, b, 0.025).unwrap()
+  assert_true(both.confirmed)
+  assert_eq(both.joint_start, 1)
+  assert_eq(both.joint_longest, 3)
+  assert_true(s.confirm_motion(a, b, 0.025) is None)
+  assert_false(
+    aligned.confirm_motion(a, [1468800, 1468799, 1468800, 0], 0.025).unwrap().confirmed,
+  )
+  let shifted = aligned.confirm_motion(
+    [367200, 367200, 367200, 0, 0],
+    [0, 1468800, 1468800, 1468800, 0],
+    0.025,
+  ).unwrap()
+  assert_eq(shifted.at320.longest, 3)
+  assert_eq(shifted.at640.longest, 3)
+  assert_eq(shifted.joint_longest, 2)
+  assert_false(shifted.confirmed)
+}

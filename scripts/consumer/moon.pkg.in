@@ -1,3 +1,4 @@
 import {
   "MKcorl/framegate" @fg,
+  "MKcorl/framegate/review" @review,
 } for "test"

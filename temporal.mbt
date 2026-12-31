@@ -124,20 +124,30 @@ fn[T : FrameObserver] measure_gray(
     let base = frame * pixels
     let mut total = 0
     let mut from_start = 0
-    for tile_y in 0..<5 {
-      for tile_x in 0..<8 {
-        let mut tile_sum = 0
-        for dy in 0..<tile_height {
-          let start = (tile_y * tile_height + dy) * width + tile_x * tile_width
-          for x in start..<(start + tile_width) {
-            let value = raw[base + x].to_int()
-            total = total + (value - raw[base + x - pixels].to_int()).abs()
-            tile_sum = tile_sum + (value - raw[x].to_int()).abs()
+    if USE_LANES && width == 160 && height == 90 {
+      let (step, origin, peak) = delivery_sums(raw, frame)
+      total = step
+      from_start = origin
+      if peak > largest {
+        largest = peak
+      }
+    } else {
+      for tile_y in 0..<5 {
+        for tile_x in 0..<8 {
+          let mut tile_sum = 0
+          for dy in 0..<tile_height {
+            let start = (tile_y * tile_height + dy) * width +
+              tile_x * tile_width
+            for x in start..<(start + tile_width) {
+              let value = raw[base + x].to_int()
+              total = total + (value - raw[base + x - pixels].to_int()).abs()
+              tile_sum = tile_sum + (value - raw[x].to_int()).abs()
+            }
           }
-        }
-        from_start = from_start + tile_sum
-        if tile_sum > largest {
-          largest = tile_sum
+          from_start = from_start + tile_sum
+          if tile_sum > largest {
+            largest = tile_sum
+          }
         }
       }
     }

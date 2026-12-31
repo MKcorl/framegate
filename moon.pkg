@@ -2,3 +2,12 @@ import {
   "moonbitlang/core/json",
   "moonbitlang/core/string",
 }
+
+#cfg(target="native")
+import {
+  "moonbitlang/core/simd",
+}
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/simd" ],
+)

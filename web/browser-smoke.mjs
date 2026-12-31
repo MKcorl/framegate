@@ -103,8 +103,31 @@ async function checkReport(kind) {
 
 async function checkPlayback() {
   const before = await evaluate('document.querySelector("#reportJSON").textContent');
+  assert.equal(await evaluate(`(() => {
+    const transfer = new DataTransfer();
+    transfer.setData('text/plain', 'plain text');
+    for (const type of ['dragover', 'drop']) {
+      const event = new DragEvent(type, { dataTransfer: transfer, bubbles: true, cancelable: true });
+      document.querySelector('#dropzone').dispatchEvent(event);
+      if (event.defaultPrevented) return false;
+    }
+    return true;
+  })()`), true);
+  assert.equal(await evaluate('document.querySelector("#reportJSON").textContent'), before);
+  record.textDropIgnored = true;
+  // Simulate denied playback after successful decoding and verify a real retry.
+  await evaluate(`(() => {
+    const video = document.querySelector('#playback');
+    video.play = () => Promise.reject(new DOMException('Denied', 'NotAllowedError'));
+    document.querySelector('#play').click();
+    delete video.play;
+  })()`);
+  await wait('document.querySelector("#notice").textContent && document.querySelector("#playback").hidden');
+  assert.equal(await evaluate('document.querySelector("#reportJSON").textContent'), before);
+  record.playbackFailurePreserved = true;
   await evaluate('document.querySelector("#play").click()');
   await wait('document.querySelector("#playback").currentTime > 0');
+  assert.equal(await evaluate('document.querySelector("#notice").textContent'), '');
   assert.equal(await evaluate(`(() => {
     const video = document.querySelector('#playback');
     return !video.hidden && video.loop && video.muted && video.playsInline &&

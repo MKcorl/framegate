@@ -8,6 +8,8 @@ Open the built `dist/framegate-demo.html` and select **English**. Drop a single 
 python -I -B -X utf8 scripts/build-browser.py
 ```
 
+首轮验证环境使用 moon 0.1.20261218、moonc v1.0.0-rc3+59b6157b9。换用其他工具链可能改变内联脚本的字节和校验值。托管时原样提供生成的 HTML，避免改写换行、自动压缩源码或插入脚本导致内容安全策略阻止运行。浏览器若拒绝原片连播，采样结果和报告仍可使用。
+
 ## 试用
 
 - **内置短片**。点选[日晷湾](../examples/browser/README.md)的三条原创无声 MP4。预期“循环”通过，“静止”因变化不足被拒绝，“断缝”因首尾差过大被拒绝。三段都经过浏览器解码、取样及 MoonBit 判定。短片只演示画面规则，不计入实拍或人工标注。

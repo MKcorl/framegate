@@ -59,7 +59,7 @@
     examples: ['内置短片', 'Sample'], pattern: ['合成边界示例', 'Synthetic boundary pattern'],
     play: ['静音连播', 'Loop playback'], pause: ['暂停', 'Pause'], resume: ['继续连播', 'Resume loop'],
     original: ['静音原片，选择缩略图返回采样画面', 'Muted original. Choose a thumbnail to return to the sample.'],
-    playbackFailed: ['浏览器无法连播原片，请重新选择兼容视频。', 'Loop playback failed. Choose a compatible video.'],
+    playbackFailed: ['原片连播失败，已保留采样画面和报告。', 'Playback failed. The samples and report are still available.'],
     samples: ['30 点采样', '30 samples'], index: ['样本', 'Sample'],
     goal: ['目标时间', 'Seek target'],
     copied: ['报告已复制，不含文件名和画面。', 'Report copied without filename or images.'],
@@ -215,6 +215,12 @@
     syncPlayback();
   }
 
+  function playbackFailed() {
+    releasePlayback();
+    status = { key: 'playbackFailed' };
+    refreshStatus();
+  }
+
   async function togglePlayback() {
     if (!current?.file) return;
     if (current.playURL && !player.paused) {
@@ -223,6 +229,8 @@
       return;
     }
     const item = current;
+    status = null;
+    refreshStatus();
     if (!item.playURL) {
       item.playURL = URL.createObjectURL(item.file);
       player.muted = true;
@@ -234,7 +242,7 @@
       await player.play();
     } catch (err) {
       if (item === current && item.playURL === url && err.name !== 'AbortError') {
-        reset({ key: 'playbackFailed', error: true });
+        playbackFailed();
       }
     }
   }
@@ -473,7 +481,7 @@
       refreshStatus();
     } finally {
       link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
     }
   }
 
@@ -488,7 +496,7 @@
   $('play').onclick = togglePlayback;
   player.onplay = player.onpause = syncPlayback;
   player.onerror = () => {
-    if (current?.playURL && player.error) reset({ key: 'playbackFailed', error: true });
+    if (current?.playURL && player.error) playbackFailed();
   };
   $('gray').onclick = () => {
     if (!current) return;
@@ -505,6 +513,7 @@
   };
   const zone = $('dropzone');
   document.addEventListener('dragover', event => {
+    if (!event.dataTransfer?.types.includes('Files')) return;
     event.preventDefault();
     zone.dataset.drag = 'true';
   });
@@ -512,8 +521,9 @@
     if (!event.relatedTarget) delete zone.dataset.drag;
   });
   document.addEventListener('drop', event => {
-    event.preventDefault();
     delete zone.dataset.drag;
+    if (!event.dataTransfer?.types.includes('Files')) return;
+    event.preventDefault();
     return selectFiles(event.dataTransfer.files);
   });
   window.addEventListener('pagehide', () => reset({ key: 'empty' }));

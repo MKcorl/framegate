@@ -42,7 +42,22 @@ jobs:
       - run: moon build --target js --deny-warn
       - run: moon run tools/build/cli --target native --release --deny-warn
       - name: Consume the local package in a new workspace
-        run: moon run tools/consume/cli --target native --release --deny-warn -- local
+        shell: bash
+        run: |
+          folder="$RUNNER_TEMP"
+          if [[ "$RUNNER_OS" == macOS ]]; then folder=$(mktemp -d /tmp/fg-check.XXXXXXXX); fi
+          verify() {
+            moon run tools/consume/cli --target native --release --deny-warn -- "$@"
+          }
+          verify local --output "$folder/receipt.json" --archive "$folder/package.zip"
+          archive="$folder/package.zip"
+          if [[ "$RUNNER_OS" == Windows ]]; then archive="$folder/PACKAGE.zip"; fi
+          verify archive --zip "$archive" --expected "$folder/receipt.json"
+          if [[ "$RUNNER_OS" != Windows ]]; then
+            ln -s package.zip "$folder/link.zip"
+            if verify archive --zip "$folder/link.zip" --expected "$folder/receipt.json" 2> "$folder/refusal"; then exit 1; fi
+            grep -q 'Expected a regular archive file' "$folder/refusal"
+          fi
       - name: Install 0.4.0 in a clean Moon home
         run: moon run tools/consume/cli --target native --release --deny-warn -- published --release 0.4.0
       - name: Install 0.5.0 in a second clean Moon home

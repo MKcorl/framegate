@@ -123,6 +123,17 @@ test "plans cover only installed library files, one step per requested target" {
     #|moonc build-package ./local/review/confirm.mbt ./local/review/motion.mbt -pkg MKcorl/framegate/review -target native
     #|moonc build-package ./local/delivery/summary.mbt -pkg MKcorl/framegate/delivery -target native
   check_plan(plan, pkg, "./local", "native")
+  let windows = plan
+    .replace_all(old="./local/", new=".\\local\\")
+    .replace_all(old="\n", new="\r\n") +
+    "\r\n"
+  check_plan(windows, pkg, "./local", "native")
+  check_plan(
+    windows.replace(old=".\\local\\root.mbt", new="\".\\local\\root.mbt\""),
+    pkg,
+    "./local",
+    "native",
+  )
   for
     bad in [
       "",
@@ -130,6 +141,10 @@ test "plans cover only installed library files, one step per requested target" {
       plan.replace(old="native", new="js"),
       plan.replace(old="./local/root", new="./checkout/root"),
       plan.replace(old="./local/review/confirm.mbt", new=""),
+      plan.replace(
+        old="./local/root.mbt",
+        new="./local/root.mbt \"./other/injected.mbt\"",
+      ),
       plan.replace(
         old="./local/root.mbt",
         new="./local/root.mbt ./local/root_test.mbt",
@@ -150,6 +165,10 @@ test "README version, unique named example, exact API and documentation counts" 
     fence
   let doc = label + example
   assert_true(readme_tests(doc, "0.4.0").contains("@fg.scan_gray"))
+  assert_eq(
+    readme_tests(doc.replace_all(old="\n", new="\r\n"), "0.4.0"),
+    readme_tests(doc, "0.4.0"),
+  )
   for
     bad in [
       doc + example,

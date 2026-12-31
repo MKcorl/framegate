@@ -15,7 +15,7 @@
 
 项目另外限定 yuv420p、单可播放视频轨、无有效旋转、已声明像素比为 1:1，并检查解码及显式帧数。Rec.709 是页面偏好，未设硬门槛。示例关闭运动与接缝检测，适用于非循环视频。本示例排除 25 fps、29.97 fps、MOV 和其他尺寸，这些选项中的多种也在官方清单中。
 
-## 在 FrameGate 0.4.0 下运行
+## 在当前候选版本下运行
 
 从已构建的项目根目录执行。示例文件位于 examples/hd30/。换成自己的两个输入文件，每次选择未使用过的证据文件名。
 
@@ -41,13 +41,13 @@ Windows 请使用 dist/framegate.exe。出现拒绝项时批次返回 2，检查
 moon run tools/mp4/cli --target native --release --deny-warn -- first.mp4 second.mp4
 ~~~
 
-FrameGate 0.4.0 的 profile 不含容器字段。改扩展名无法改变容器，单独查看 FFprobe 的 format_name 也可能将 MOV 与 MP4 归入同一族。独立复核可先运行下列命令查看格式族和主品牌。
+当前 profile 不含容器字段。改扩展名无法改变容器，单独查看 FFprobe 的 format_name 也可能将 MOV 与 MP4 归入同一族。独立复核可先运行下列命令查看格式族和主品牌。
 
 ~~~sh
 ffprobe -v error -show_entries format=format_name:format_tags=major_brand -of json first.mp4
 ~~~
 
-本地实验进一步要求 .mp4 后缀、MP4 格式族、文件头 ftyp 主品牌与 FFprobe 一致，并把主品牌限定为 isom、iso2 至 iso9、mp41、mp42 或 avc1。这是保守的项目筛选范围，可能排除其他合规 MP4，也无法证明文件整体合法。独立容器核查不包含在 0.4.0 的证据回放内。
+本地实验进一步要求 .mp4 后缀、MP4 格式族、文件头 ftyp 主品牌与 FFprobe 一致，并把主品牌限定为 isom、iso2 至 iso9、mp41、mp42 或 avc1。这是保守的项目筛选范围，可能排除其他合规 MP4，也无法证明文件整体合法。独立容器核查不包含在 CLI 的证据回放内。
 
 请对同一份只读副本执行两步检查，交付前复核文件摘要。两次读取之间更换文件会使结论失效。若 FFprobe 无法确认格式，程序报告 measurement_failed，此时损坏文件和工具故障都可能导致退出码 1。不能把未测出结果的输入算作通过。
 

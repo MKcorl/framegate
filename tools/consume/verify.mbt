@@ -93,7 +93,7 @@ pub fn check_index(
 /// Use exactly the examples shipped in this version, including old releases.
 pub fn readme_tests(readme : String, version : String) -> String raise {
   let (_, _, count) = suite(version)
-  let doc = readme.replace(old="\r\n", new="\n")
+  let doc = readme.replace_all(old="\r\n", new="\n")
   guard doc.contains("\u0060moon add \{module_name}@\{version}\u0060") else {
     fail("Wrong README install command")
   }
@@ -142,7 +142,11 @@ pub fn check_plan(
   backend : String,
 ) -> Unit raise {
   let (packages, _, _) = suite(pkg.version)
-  let lines = plan.replace(old="\\", new="/").split("\n").to_array()
+  let lines = plan
+    .replace_all(old="\r\n", new="\n")
+    .replace_all(old="\\", new="/")
+    .split("\n")
+    .to_array()
   for subdir in packages {
     let dir = if subdir == "" { "" } else { subdir + "/" }
     let name = if subdir == "" {
@@ -167,11 +171,15 @@ pub fn check_plan(
       (line.to_owned() + " ").contains(" -target \{backend} ") else {
       fail("\{backend}: missing dependency build step for \{name}")
     }
-    let actual = line
-      .split(" ")
-      .filter(p => p.has_suffix(".mbt"))
-      .map(p => p.to_owned())
-      .to_array()
+    // Members have portable names without spaces. Match the full argument,
+    // including quoted SDK output, and count unexpected source paths too.
+    let actual = []
+    for token in line.split(" ") {
+      let arg = token.trim(chars="\"'")
+      if arg.has_suffix(".mbt") {
+        actual.push(arg.to_owned())
+      }
+    }
     actual.sort()
     expected.sort()
     guard actual == expected else {

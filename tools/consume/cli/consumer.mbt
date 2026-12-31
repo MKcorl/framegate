@@ -16,6 +16,9 @@ async fn command(
     env["MOON_HOME"] = dir
     env["NO_COLOR"] = "1"
   }
+  if @path.delimiter == ';' && @env.get_env_var("MOON_CC") is None {
+    env["MOON_CC"] = "cl.exe"
+  }
   let proc = @async.with_timeout(
     240000,
     error=Failure("Moon command timed out"),
@@ -43,6 +46,8 @@ async fn command(
         }
         fail("Failed: moon test \{file} --target \{backend}\{hint}")
       }
+      ["add", ..] =>
+        fail("Failed: moon add (check Git on PATH and registry connectivity)")
       _ => fail("Failed: \{program} \{args[0]}")
     }
   }

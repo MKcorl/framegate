@@ -14,7 +14,7 @@ runs:
         for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
         if not defined VSROOT exit /b 1
         call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
-        node -e "const fs=require('node:fs'),env=process.env,keys=['INCLUDE','LIB','LIBPATH','VCINSTALLDIR','WindowsSdkDir','WindowsSDKVersion','VCToolsInstallDir','VSCMD_ARG_TGT_ARCH']; for(const k of keys)if(!env[k])throw Error(k); fs.appendFileSync(env.GITHUB_ENV,['MOON_CC=cl.exe',...keys.map(k=>k+'='+env[k]),''].join('\n')); for(const exe of ['cl.exe','rc.exe'])fs.appendFileSync(env.GITHUB_PATH,require('node:path').dirname(require('node:child_process').execFileSync('where.exe',[exe],'utf8').split(/\r?\n/)[0])+'\n')"
+        node "%GITHUB_ACTION_PATH%\msvc.mjs"
     - name: Install FFmpeg (Ubuntu)
       if: runner.os == 'Linux'
       shell: bash

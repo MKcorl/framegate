@@ -74,7 +74,13 @@ async fn run(args : ArrayView[String]) -> Unit {
   } else if network {
     install(project, home, version)
   } else {
-    @path.Path(flags["--zip"]).resolve().to_string()
+    // macOS /tmp may be an alias of /private/tmp. Resolve the parent and the
+    // OS spelling of this file, but do not follow a symlink as the ZIP itself.
+    let input = @path.Path(flags["--zip"]).resolve().to_string()
+    guard @fs.kind(input, follow_symlink=false) == Regular else {
+      fail("Expected a regular archive file")
+    }
+    @fs.realpath(input)
   }
   regular(archive)
   guard @fs.file_size(archive) <= 33554432L else { fail("Oversized archive") }

@@ -90,7 +90,7 @@ Use `audit(probe, frames, profile)` for typed contracts or `audit_json(text)` fo
 
 The library runs on Native, JS, Wasm and Wasm-GC. The Node collector uses the JS target. The scanner benchmarks and full CLI timings measure different workloads. To create a local JS runtime ZIP from source, set MOON_HOME to the toolchain root containing lib/core, then run `moon run tools/build/cli --target native --release --deny-warn -- portable FrameGate.zip` with a fresh filename.
 
-The build and package tools use the experimental `moonbitlang/core/archive/zip` API in the tested toolchain. Run package tests only on trusted sources, as these compile and execute code. The [product workflow](.github/workflows/stable_check.yml) also checks fresh installations of 0.4.0 and 0.5.0.
+The build and package tools use the experimental `moonbitlang/core/archive/zip` API in the tested toolchain. Run package tests only on trusted sources, as these compile and execute code. The [product workflow](.github/workflows/stable_check.yml) also checks fresh installations of 0.4.0 and 0.5.0. To repeat the stable check with Git on PATH and network access, run `moon run tools/consume/cli --target native --release --deny-warn -- published --release 0.5.0`.
 
 The candidate also exports `"MKcorl/framegate/delivery" @delivery,`. Start with `@delivery.GuardSummary::empty()` and apply `add_line` once per JSONL record. Stop on `None`. Use the local consumer check above until this version ships. Only after publication will `moon add MKcorl/framegate@0.5.1` install the new API.
 

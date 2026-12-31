@@ -56,7 +56,10 @@ def run(media, observations, output):
             require(len(records) == len(names) and
                     all(r["version"] == 2 and r["strictDecode"] is True for r in records), "evidence")
             for reader, command in [("native", [exe, "--replay"]), ("node", ["node", "scripts/replay.mjs"])]:
-                require(same(call([*command, proof], 0), expected), f"{writer}/{reader}")
+                try:
+                    require(same(call([*command, proof], 0), expected), "replay differs")
+                except ValueError as error:
+                    raise ValueError(f"{writer} writer / {reader} reader: {error}") from error
                 counts[writer + "/" + reader] = len(expected)
     difference = drift(HERE/"results", observations)
     changed = [name for name, entry in difference.items() if entry["labels"] or entry["field_changed"]]

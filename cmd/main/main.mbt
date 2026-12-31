@@ -3,6 +3,31 @@ extern "js" fn read_stdin() -> String =
   #| () => process.getBuiltinModule("node:fs").readFileSync(0, "utf8")
 
 ///|
+/// A record can exceed pipe capacity. Consume it asynchronously and only
+/// verify on EOF, so partial writes do not become partial JSON documents.
+extern "js" fn receive_record(verify : (String) -> String) -> Unit =
+  #| verify => {
+  #|   const chunks = [];
+  #|   let bytes = 0;
+  #|   process.stdin.on("error", () => { process.exitCode = 2; });
+  #|   process.stdin.on("data", chunk => {
+  #|     bytes += chunk.length;
+  #|     if (bytes > 12000000) {
+  #|       process.exitCode = 2;
+  #|       process.stdin.destroy();
+  #|       return;
+  #|     }
+  #|     chunks.push(chunk);
+  #|   });
+  #|   process.stdin.once("end", () => {
+  #|     if (!process.exitCode) {
+  #|       const text = new TextDecoder("utf-8", {fatal:true, ignoreBOM:true}).decode(Buffer.concat(chunks));
+  #|       console.log(verify(text));
+  #|     }
+  #|   });
+  #| }
+
+///|
 extern "js" fn mode() -> String =
   #| () => process.argv[2] ?? ""
 
@@ -50,7 +75,7 @@ fn main {
     }
     println(envelope.stringify())
   } else if mode() == "--verify-report" {
-    println(replay_report(read_stdin()))
+    receive_record(replay_report)
   } else if mode() == "--summary" {
     match @lib.summarize_jsonl(read_stdin()) {
       Some(summary) => println(Json(summary).stringify())

@@ -1,0 +1,45 @@
+#include <emmintrin.h>
+#if !defined(_M_X64) && !defined(__SSE2__)
+#error SSE2 required
+#endif
+_Static_assert(TW == 20 && TH == 18 && PIXELS == 14400, "expected 160x90");
+_Static_assert(sizeof(int) == 4, "32-bit int required");
+
+/* Read exactly four tail bytes, including at the last pixel of the last row.
+   memcpy avoids alignment and aliasing assumptions. MOVD zeros all other bytes. */
+static inline __m128i load_tail(const uint8_t *p) {
+    int word;
+    memcpy(&word, p, sizeof word);
+    return _mm_cvtsi32_si128(word);
+}
+
+/* PSADBW produces one unsigned sum per half. Even the full frame fits in
+   32 bits (3,672,000), so add low dwords without overflow or saturation. */
+static inline int fold_sad(__m128i x) {
+    return _mm_cvtsi128_si32(_mm_add_epi32(x, _mm_srli_si128(x, 8)));
+}
+
+static void fused_sse2(const uint8_t *cur, const uint8_t *prev, const uint8_t *first,
+                       int *total, int *distance, int *largest) {
+    __m128i step16 = _mm_setzero_si128(), step4 = _mm_setzero_si128();
+    for (int y = 0; y < H; y += TH) {
+        for (int x = 0; x < W; x += TW) {
+            __m128i tile16 = _mm_setzero_si128(), tile4 = _mm_setzero_si128();
+            for (int dy = 0; dy < TH; ++dy) {
+                int p = (y + dy) * W + x;
+                __m128i a = _mm_loadu_si128((const __m128i *)(cur + p));
+                __m128i b = _mm_loadu_si128((const __m128i *)(prev + p));
+                __m128i c = _mm_loadu_si128((const __m128i *)(first + p));
+                step16 = _mm_add_epi32(step16, _mm_sad_epu8(a, b));
+                tile16 = _mm_add_epi32(tile16, _mm_sad_epu8(a, c));
+                __m128i tail = load_tail(cur + p + 16);
+                step4 = _mm_add_epi32(step4, _mm_sad_epu8(tail, load_tail(prev + p + 16)));
+                tile4 = _mm_add_epi32(tile4, _mm_sad_epu8(tail, load_tail(first + p + 16)));
+            }
+            int tile = fold_sad(_mm_add_epi32(tile16, tile4));
+            *distance += tile;
+            if (tile > *largest) *largest = tile;
+        }
+    }
+    *total = fold_sad(_mm_add_epi32(step16, step4));
+}

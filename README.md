@@ -4,6 +4,8 @@
 
 ## Preview branch · 实验分支
 
+[原生提速与交付复核 · Native handoff study](bench/guard/README.md) · 从本分支构建后可用 `dist/framegate --guard-seam PROFILE INPUT`。发生分歧时先复看，原报告保存在 `audit`。This optional strict JSONL entry is separate from evidence replay, the public demo and the published package.
+
 [**在线体验 · Live demo**](https://mkcorl.github.io/framegate/) · [Stable 0.4.0 source](https://github.com/MKcorl/framegate/tree/v0.4.0) · [双尺度复核实验](review/README.md)
 
 选择“循环”“静止”或“断缝”即可运行同一套 MoonBit 画面检查。也可拖入自己的视频。文件在当前浏览器解码，页面不上传视频或发送遥测。30 点抽样只检查画面运动和首尾差。正式交付请用 CLI 读取元数据、扫描全帧和严格解码，并连播复看。
@@ -15,7 +17,7 @@ This branch identifies itself as `0.5.0-alpha.1` and has not been published to M
 ### Reproduce the experiments · 复算实验
 
 - [HD30 MP4](examples/hd30/README.md) exercises 11 controls from one CC0 recording. Check the container separately. Version 0.4.0 accepts three non-MP4 cases under this profile alone.
-- [Seam sensitivity](bench/scale/README.md) compares two resolutions against a fixed 640×360 measurement. Only the development set had disagreements. No human accuracy claim.
+- [Earlier seam study](bench/scale/README.md) compares two resolutions against a fixed 640×360 measurement. Only the development set had disagreements in that study. The [new H10 group](bench/guard/README.md) adds a held-out disagreement. No human accuracy claim.
 - [Kernel timings and raw logs](bench/grid/README.md) include the failed grid specialization. Run `python -I -B -X utf8 bench/grid/verify.py` to replay 1,260 processes from saved measurements without timing them again. Four MoonBit targets agreed. The handwritten C and Node programs were faster on this workload.
 
 - [Matched process order and C allocation](bench/paired-alloc/README.md) covers another 510 processes. See [what the comparison measures](bench/ALLOCATION.md), including timing drift.

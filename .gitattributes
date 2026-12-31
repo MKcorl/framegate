@@ -10,6 +10,7 @@ bench/runner.mbt.in -text !eol
 bench/moon.pkg.in -text !eol
 bench/run.py -text !eol
 *.cmd text eol=crlf
+*.mp4 -text !eol
 examples/field-batch.json text eol=lf
 scripts/real_*.py text eol=lf
 scripts/native-links.py text eol=lf

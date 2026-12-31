@@ -1,0 +1,14 @@
+{
+  "name": "sundial-bay-4s",
+  "width": 640,
+  "height": 360,
+  "fps": 30,
+  "duration_min": 3.999,
+  "duration_max": 4.001,
+  "max_bytes": 180000,
+  "video_codec": "h264",
+  "pixel_format": "yuv420p",
+  "audio_policy": "forbid",
+  "motion_min": 0.05,
+  "seam_max": 0.015
+}

@@ -1,0 +1,61 @@
+name: Fresh public install on three platforms
+on:
+  push:
+    branches: [verification/v0.5.0]
+    paths:
+      - .github/workflows/public-install.yml
+permissions:
+  contents: read
+jobs:
+  registry:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v0.5.0
+          persist-credentials: false
+      - name: Require the audited release tag
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "6517a5feee1d19ae74f0c0eced2df6831df0f4b3"
+          git rev-parse HEAD
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up the MSVC x64 environment
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+          if not defined VSROOT exit /b 1
+          call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+          python -c "import os,pathlib,shutil; keys=['INCLUDE','LIB','LIBPATH','VCINSTALLDIR','WindowsSdkDir','WindowsSDKVersion','VCToolsInstallDir','VSCMD_ARG_TGT_ARCH']; pathlib.Path(os.environ['GITHUB_ENV']).open('a',encoding='utf8').write('MOON_CC=cl.exe\n'+''.join(k+'='+os.environ[k]+'\n' for k in keys));pathlib.Path(os.environ['GITHUB_PATH']).open('a',encoding='utf8').write(''.join(os.path.dirname(shutil.which(cmd))+'\n' for cmd in ('cl.exe','rc.exe')))"
+      - run: moon version --all
+      - name: Verify an independently packed tag in a clean consumer
+        shell: bash
+        run: python -I -B -X utf8 scripts/check-consumer.py --output "$RUNNER_TEMP/tag.json"
+      - name: Install the released package with an empty MOON_HOME and test all four targets
+        shell: bash
+        run: |
+          python -I -B -X utf8 scripts/check-published.py --expected "$RUNNER_TEMP/tag.json" --output "$RUNNER_TEMP/live.json"
+          python -I -B -X utf8 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"])
+          a, b = [json.loads((p / (key + ".json")).read_bytes()) for key in ("tag", "live")]
+          assert a["version"] == b["version"] == "0.5.0"
+          assert a["member_sha256"] == b["member_sha256"] and len(b["member_sha256"]) == 269
+          assert a["member_map_sha256"] == b["member_map_sha256"] == "32d83e930c8eeea799204faa4783429f1cae0be5e9014682bb8d62d34eb5b324"
+          assert b["archive_sha256"] == "eeff5fa20687751b7cff806e48195370a1fca7353518ce3ca2fe202c624097ba"
+          assert b["fresh_moon_home"] and b["public_install_verified"] and b["no_index_or_archive_at_add"]
+          assert a["release_deny_warn"] == b["release_deny_warn"]
+          PY

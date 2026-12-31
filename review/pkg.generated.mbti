@@ -1,0 +1,42 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate/review"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn review_seam(Bytes, Bytes, Bytes, Bytes, Double) -> SeamReview?
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum SeamDirection {
+  Disabled
+  BothWithin
+  BothAbove
+  Above160Only
+  Above320Only
+}
+pub impl @json.ToJson for SeamDirection
+
+#derive(@json.ToJson)
+pub struct SeamMeasure {
+  sad : Int32
+  denominator : Int32
+  delta : Double
+}
+
+#derive(@json.ToJson)
+pub struct SeamReview {
+  seam_max : Double
+  at160 : SeamMeasure
+  at320 : SeamMeasure
+  disagree : Bool
+  direction : SeamDirection
+}
+
+// Type aliases
+
+// Traits

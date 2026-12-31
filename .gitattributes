@@ -28,3 +28,6 @@ web/** text eol=lf
 bench/loops/** text eol=lf
 bench/grid/** text eol=lf
 bench/paired-alloc/** text eol=lf
+bench/guard/** text eol=lf
+# The Windows timing receipt hashes the original CRLF stream.
+bench/guard/windows01/timing.jsonl -text !eol whitespace=cr-at-eol

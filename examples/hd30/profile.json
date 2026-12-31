@@ -1,0 +1,14 @@
+{
+  "name": "silent-hd30-proxy",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_min": 5,
+  "duration_max": 60,
+  "max_bytes": 10000000000,
+  "video_codec": "h264",
+  "pixel_format": "yuv420p",
+  "audio_policy": "forbid",
+  "motion_min": 0,
+  "seam_max": 0
+}

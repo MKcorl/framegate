@@ -1,0 +1,87 @@
+{
+  "controlled_only": true,
+  "cases": [
+    {
+      "id": "D1801",
+      "cli_pass": false,
+      "with_external_mp4": false,
+      "errors": [
+        "format.duration",
+        "video.duration"
+      ]
+    },
+    {
+      "id": "D25",
+      "cli_pass": false,
+      "with_external_mp4": false,
+      "errors": [
+        "video.fps"
+      ]
+    },
+    {
+      "id": "D2997",
+      "cli_pass": false,
+      "with_external_mp4": false,
+      "errors": [
+        "video.fps"
+      ]
+    },
+    {
+      "id": "D149",
+      "cli_pass": false,
+      "with_external_mp4": false,
+      "errors": [
+        "format.duration",
+        "video.duration"
+      ]
+    },
+    {
+      "id": "D150",
+      "cli_pass": true,
+      "with_external_mp4": true,
+      "errors": []
+    },
+    {
+      "id": "D1800",
+      "cli_pass": true,
+      "with_external_mp4": true,
+      "errors": []
+    },
+    {
+      "id": "Dmov",
+      "cli_pass": true,
+      "with_external_mp4": false,
+      "errors": []
+    },
+    {
+      "id": "Dmasked",
+      "cli_pass": true,
+      "with_external_mp4": false,
+      "errors": []
+    },
+    {
+      "id": "Dmkv",
+      "cli_pass": true,
+      "with_external_mp4": false,
+      "errors": []
+    },
+    {
+      "id": "Dsilent",
+      "cli_pass": false,
+      "with_external_mp4": false,
+      "errors": [
+        "audio.forbidden"
+      ]
+    },
+    {
+      "id": "Dtail",
+      "cli_pass": false,
+      "with_external_mp4": false,
+      "errors": [
+        "audio.forbidden",
+        "video.duration"
+      ]
+    }
+  ],
+  "replayed": 44
+}

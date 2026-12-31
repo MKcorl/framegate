@@ -154,6 +154,20 @@ jobs:
           python -m pip install --only-binary=:all: numpy==2.5.3
           python -I -B -X utf8 bench/loops/prepare.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements"
           python -I -B -X utf8 bench/loops/cli.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements" "$RUNNER_TEMP/observed"
+      - name: Verify 11 HD30 controls including a renamed MOV and audio beyond video
+        if: needs.recordings.result == 'success'
+        shell: bash
+        run: |
+          python -I -B -X utf8 examples/hd30/public_controls.py "$RUNNER_TEMP/loop-media/c43188451.webm" > "$RUNNER_TEMP/hd30.json"
+          python -I -B -X utf8 - <<'PY'
+          from pathlib import Path
+          import json, os
+          observed = Path(os.environ["RUNNER_TEMP"]) / "hd30.json"
+          expected = Path("examples/hd30/controls-run.json")
+          if json.loads(observed.read_bytes()) != json.loads(expected.read_bytes()):
+              raise SystemExit("Unexpected HD30 decisions or replay count")
+          print("HD30 11 controls, 22 checks, 44 replays matched")
+          PY
       - name: Compare the experimental seam measurements with a frozen 640 reference
         if: needs.recordings.result == 'success'
         shell: bash

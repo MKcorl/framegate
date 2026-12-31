@@ -1,6 +1,6 @@
 # FrameGate 原生命令行
 
-[实拍验证和消融实验](bench/paired/README.md)分别记录了算法耗时、整批耗时和判定偏差。0.4.0 在全帧扫描时用 MoonBit 的 `analyze_gray` 同时提取证据和时序统计，沿用原来的阈值。首尾差超限时请实际连播复核，尤其是流水、浪花等持续变化的纹理。
+[实拍验证和消融实验](https://github.com/MKcorl/framegate/blob/6517a5feee1d19ae74f0c0eced2df6831df0f4b3/bench/paired/README.md)分别记录了算法耗时、整批耗时和判定偏差。0.4.0 在全帧扫描时用 MoonBit 的 `analyze_gray` 同时提取证据和时序统计，沿用原来的阈值。首尾差超限时请实际连播复核，尤其是流水、浪花等持续变化的纹理。
 
 [跨平台实拍批次与符号链接验证](FIELD.md) 使用四段可溯源的 CC0 实拍原片，和五条从原片制作的 1080p 交付对照。Windows 验证必须创建真实文件、目录符号链接。
 
@@ -36,7 +36,7 @@
 
 ## 对循环片追加复核
 
-从 0.5.0 源码构建后，在仓库根目录任选一条运行。两种模式自带逐帧扫描和严格音视频解码，直接向标准输出写 JSONL。开关必须放在首位，后接合同和文件或目录，不能与任何其他选项组合。Node 和 0.4.0 原生版均不提供这两个开关。
+从 0.5.0 或当前候选源码构建后，在仓库根目录任选一条运行。两种模式自带逐帧扫描和严格音视频解码，直接向标准输出写 JSONL。开关必须放在首位，后接合同和文件或目录，不能与任何其他选项组合。Node 和 0.4.0 原生版均不提供这两个开关。
 
 ```powershell
 .\dist\framegate.exe --guard-seam examples/browser/profile.json examples/browser
@@ -76,4 +76,18 @@ moon build --target js
 python scripts/native-parity.py ./dist/framegate
 ```
 
-[原生入口](cmd/native/main.mbt) 负责批次和报告，[进程适配器](cmd/native/process.mbt) 使用 MoonBit 标准库传递独立参数，关闭交互输入，限制输出并处理超时。[测量层](cmd/native/measure.mbt) 用 ffprobe 读取轨道和包时间戳，用 FFmpeg 解码和缩放。两种入口复用 [合同和规则](framegate.mbt)、[选帧](scan.mbt)、[时间统计](temporal.mbt) 与 [报告](summary.mbt)。[计时方法和原始数据](bench/e2e.md) 单列进程启动与解码的影响。外部工具不随程序分发。
+[原生入口](cmd/native/main.mbt) 负责批次和报告，[进程适配器](cmd/native/process.mbt) 使用 MoonBit 标准库传递独立参数，关闭交互输入，限制输出并处理超时。[测量层](cmd/native/measure.mbt) 用 ffprobe 读取轨道和包时间戳，用 FFmpeg 解码和缩放。两种入口复用 [合同和规则](framegate.mbt)、[选帧](scan.mbt)、[时间统计](temporal.mbt) 与 [报告](summary.mbt)。[计时方法和原始数据](https://github.com/MKcorl/framegate/blob/6517a5feee1d19ae74f0c0eced2df6831df0f4b3/bench/e2e.md) 单列进程启动与解码的影响。外部工具不随程序分发。
+
+
+## 离线汇总复核结果（0.5.1 候选）
+
+在 Bash、cmd 或 PowerShell 7.4 及以上版本执行。Windows 把程序名换成 `.\dist\framegate.exe`。使用新文件名，重定向会覆盖同名文件。
+
+```sh
+./dist/framegate --guard-motion examples/browser/profile.json examples/browser > batch.jsonl
+./dist/framegate --summarize-guard batch.jsonl
+```
+
+两条命令预期均退出 2。三条记录中 `allow` 为 1、`reject` 为 2。单独运行第二条不需要视频或 FFmpeg。全放行退出 0。遇到空文件、非法 UTF-8、重复键、超限行或矛盾的交接字段时退出 2，错误写入 stderr，不输出部分汇总。每行最多 1200 万字节、400 万个 UTF-16 代码单元，末尾换行可省。
+
+`review` 是待复看，`unassessed` 是未能完成检查。`restored` 已包含在放行数内，`errors` 与拒绝或未完成有重叠。工具对每行计一次，不去重，不检查报告是否完整，无法验证原片或重做判定。请对照输入文件数。普通证据仍使用 `--replay`。

@@ -1,7 +1,7 @@
 name: check
 on:
   push:
-    branches: [main, feature/native-cli, fix/versioned-seam, research/scale-and-demo, research/strict-shared, candidate/v0.5.0]
+    branches: [main, feature/native-cli, fix/versioned-seam, research/scale-and-demo, research/strict-shared, candidate/v0.5.0, feature/moonbit-tools-0.5.1]
   pull_request:
 permissions:
   contents: read
@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 6517a5feee1d19ae74f0c0eced2df6831df0f4b3
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -74,6 +75,10 @@ jobs:
             moon test . --target "$target" --release --deny-warn
             moon test review --target "$target"
             moon test review --target "$target" --release --deny-warn
+            for pkg in delivery tools/browser; do
+              moon test "$pkg" --target "$target" --deny-warn
+              moon test "$pkg" --target "$target" --release --deny-warn
+            done
           done
       - run: moon build --target js
       - run: python scripts/build-native.py
@@ -81,10 +86,21 @@ jobs:
         run: python -I -B -X utf8 scripts/check-consumer.py
       - name: Independently install the public 0.4.0 release and exercise the README
         run: python -I -B -X utf8 scripts/check-published.py
+      - name: Check the pinned 0.5.0 package in another empty MOON_HOME
+        run: python -I -B -X utf8 scripts/check-published.py --release 0.5.0
       - name: Compile and check the offline browser entry
         run: |
           python -I -B -X utf8 scripts/build-browser.py
           node web/check.mjs
+      # Only restore research inputs after packaging the clean candidate.
+      - uses: actions/checkout@v4
+        with:
+          ref: 6517a5feee1d19ae74f0c0eced2df6831df0f4b3
+          path: .pinned
+          persist-credentials: false
+      - name: Load the frozen test harness beside the current build
+        shell: bash
+        run: bash scripts/restore-validation.sh .pinned
       - name: Recompute published CLI trials and Windows memory medians
         run: python bench/verify_e2e.py bench/e2e-windows.json --only tiny batch scan strict cc kv stock --rounds 21 --kv-count 2 --stock-count 1 --memory bench/e2e-memory-windows.json
       - name: CLI and profile error contracts
@@ -192,6 +208,9 @@ jobs:
       - name: Measure repeated native batches on this runner
         shell: bash
         run: |
+          python .pinned/scripts/build-native.py
+          python -I -B -X utf8 scripts/compare-release.py .pinned/dist/framegate dist/framegate "$RUNNER_TEMP/loop-media" > "$RUNNER_TEMP/guard-release.json"
+          python -I -B -X utf8 scripts/compare-release.py --verify "$RUNNER_TEMP/guard-release.json"
           python guard-baseline/scripts/build-native.py
           ext=""
           if [[ "$RUNNER_OS" == Windows ]]; then ext=".exe"; fi
@@ -223,6 +242,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 6517a5feee1d19ae74f0c0eced2df6831df0f4b3
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -242,4 +262,4 @@ jobs:
           python -I -B -X utf8 bench/grid/verify.py
           python -I -B -X utf8 bench/paired-alloc/verify.py
           python -I -B -X utf8 bench/verify_grid_pair.py
-          python -I -B -X utf8 bench/motion/verify.py
+          python -I -B -X utf8 bench/motion/verify.py --strict-source

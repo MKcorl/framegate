@@ -2,7 +2,7 @@
 
 0.5.0 提供独立的 MoonBit 子包，0.4.0 没有这个导入路径。只想检查视频可直接运行[原生命令](../NATIVE.md)。库接收灰度平面或差值序列，不负责解码。原生版另用 FFmpeg 和 ffprobe 采集。
 
-[双尺度接缝实验](../bench/guard/README.md)只对照首尾帧。`--guard-seam` 保留原有拒绝，`--guard-motion` 在此基础上允许重新核实运动不足的片段。两种复核都保留原判，另给本次结果，不改写普通检查的 v1/v2 证据。
+[双尺度接缝实验](https://github.com/MKcorl/framegate/blob/6517a5feee1d19ae74f0c0eced2df6831df0f4b3/bench/guard/README.md)只对照首尾帧。`--guard-seam` 保留原有拒绝，`--guard-motion` 在此基础上允许重新核实运动不足的片段。两种复核都保留原判，另给本次结果，不改写普通检查的 v1/v2 证据。
 
 ## 接缝比较
 
@@ -40,7 +40,7 @@ let result = @review.review_seam(
 | `above160_only` | 仅 160×90 超限 | true |
 | `above320_only` | 仅 320×180 超限 | true |
 
-例如[已有实拍记录](../bench/loops/results/summary.json)中的 `c144638471.webm`，首尾差分别为 54,442 / 3,672,000 和 231,509 / 14,688,000。上限为 1.5% 时只有 320×180 超限。这条已知分歧用于回归验证。两个尺寸都没有独立的感知真值，不能据此估算新素材的误放率或替代真人盲评。
+例如[已有实拍记录](https://github.com/MKcorl/framegate/blob/6517a5feee1d19ae74f0c0eced2df6831df0f4b3/bench/loops/results/summary.json)中的 `c144638471.webm`，首尾差分别为 54,442 / 3,672,000 和 231,509 / 14,688,000。上限为 1.5% 时只有 320×180 超限。这条已知分歧用于回归验证。两个尺寸都没有独立的感知真值，不能据此估算新素材的误放率或替代真人盲评。
 
 调用 `pair.handoff(audit.passed, audit.seam_delta, profile.seam_max)` 时，`pair` 是上一步返回的 `SeamReview`。合同上限必须启用且相同，原首尾差须与 160×90 读数完全一致，否则返回 `Unassessed`。一致时，原拒绝仍为 `Reject`。原通过且两档均合格时返回 `Allow`，仅高分辨率超限时返回 `Review`，其余矛盾情况返回 `Unassessed`。
 
@@ -56,7 +56,7 @@ let result = @review.review_seam(
 
 `at320` 和 `at640` 中的 `peak`、`second`、`seam` 是原始整数和，归一化时分母分别为 14,688,000 和 58,752,000。`longest` 和 `start` 是单档最长达标段的长度及起点，`joint_longest` 和 `joint_start` 对应两档同时达标的区间。帧号从 0 开始，并列取最早，没有达标帧时长度和起点均为 0。单档 `@review.motion320(raw, motion_min)` 可直接从连续的 320×180 灰度帧计算统计。
 
-这些量比较的是各帧与首帧的差。一次跳变后保持静止也可能连续达标。交付前仍请连播检查。参阅[运动复核验证方案](../bench/motion/PROTOCOL.md)。
+这些量比较的是各帧与首帧的差。一次跳变后保持静止也可能连续达标。交付前仍请连播检查。参阅[运动复核验证方案](https://github.com/MKcorl/framegate/blob/6517a5feee1d19ae74f0c0eced2df6831df0f4b3/bench/motion/PROTOCOL.md)。
 
 ## 本地核对
 
@@ -81,7 +81,7 @@ assert row["at320"]["sad"] == 14688000
 assert row["direction"] == "above320_only" and row["disagree"]
 ```
 
-这组极端值只校验接口和整数边界，未模拟同一原片的实际缩放关系。要检查运动复核分支，按[原生构建步骤](../NATIVE.md)准备好可执行文件、Python 3.10+ 和支持 FFV1 的 FFmpeg、ffprobe，再运行以下命令。脚本临时生成受控短片，比较普通严格扫描、接缝复核及运动复核的输出和退出码。
+这组极端值只校验接口和整数边界，未模拟同一原片的实际缩放关系。要检查运动复核分支，按[原生构建步骤](../NATIVE.md)准备好可执行文件、Python 3.10+ 和支持 FFV1 的 FFmpeg、ffprobe，先按[说明](../EVIDENCE.md)在临时副本恢复验证材料，再运行以下命令。脚本临时生成受控短片，比较普通严格扫描、接缝复核及运动复核的输出和退出码。
 
 ```sh
 python -I -B -X utf8 bench/motion/controls.py

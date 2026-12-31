@@ -1,6 +1,6 @@
 # 0.4.0 的规则与证据迁移
 
-[原生命令](NATIVE.md) · [历史样例与复跑](scripts/seam-fixtures/README.md) · [完整实拍对照](bench/loops/README.md) · [本机浏览器预检](web/README.md)
+[原生命令](NATIVE.md) · [历史样例与复跑](scripts/seam-fixtures/README.md) · [完整实拍对照](https://github.com/MKcorl/framegate/blob/6517a5feee1d19ae74f0c0eced2df6831df0f4b3/bench/loops/README.md) · [本机浏览器预检](web/README.md)
 
 0.3.0 写入第 1 版证据。0.4.0 写入第 2 版，可以读取两个版本。先升级所有读取器，再切换写入端。模块版本、证据版本和 Git 提交各自标识不同的对象。
 
@@ -56,7 +56,6 @@ moon build --target js
 python scripts/build-native.py
 python -I -B -X utf8 scripts/seam-test.py
 python -I -B -X utf8 scripts/check-consumer.py
-python -I -B -X utf8 bench/loops/verify.py
 ```
 
-使用 Python 3.12、Node 22.3+、MoonBit 1.0.0-rc3、原生编译器及支持 FFV1 的 FFmpeg 和 FFprobe。Windows 使用 MSVC x64 开发者环境。第三条检查九个临界探针和一个三帧短片、相邻浮点阈值、历史和混合版本回放、重算摘要但不一致的记录。第四条用 `moon package --frozen` 打包并逐文件核对，解压到空目录，建立独立消费者并检查编译器解析路径，四个目标均用 release 和 deny-warn。这项离线测试只使用本地构建的包。最后一条可独立离线复算已保存的实拍对照。
+使用 Python 3.12、Node 22.3+、MoonBit 1.0.0-rc3、原生编译器及支持 FFV1 的 FFmpeg 和 FFprobe。Windows 使用 MSVC x64 开发者环境。第三条检查九个临界探针和一个三帧短片、相邻浮点阈值、历史和混合版本回放、重算摘要但不一致的记录。第四条用 `moon package --frozen` 打包并逐文件核对，解压到空目录，建立独立消费者并检查编译器解析路径，四个目标均用 release 和 deny-warn。这项离线测试只使用本地构建的包。复算历史实拍记录请按[固定归档说明](EVIDENCE.md)执行。

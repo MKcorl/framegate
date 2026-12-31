@@ -1,0 +1,16 @@
+{
+  "A": {
+    "generated_c_sha256": "c07c96821e62addc05be6b922fe805fd6526a027776ec4f8bb55c7f95544a9fe",
+    "fixed_geometry_literals": []
+  },
+  "B": {
+    "generated_c_sha256": "a756e052a63f900b61b52f56c83a3cb14240990847cee7194a12250e54df886b",
+    "fixed_geometry_literals": [
+      "_M0L5widthS6392 = 160;",
+      "_M0L6heightS6394 = 90;",
+      "_M0L5widthS6426 = 160;",
+      "_M0L6heightS6428 = 90;"
+    ]
+  },
+  "session_start_utc": "2026-12-31T03:09:21.764779+00:00"
+}

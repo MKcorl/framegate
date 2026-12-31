@@ -26,3 +26,4 @@ scripts/check-consumer.py text eol=lf
 scripts/build-browser.py text eol=lf
 web/** text eol=lf
 bench/loops/** text eol=lf
+bench/grid/** text eol=lf

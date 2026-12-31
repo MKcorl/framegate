@@ -204,3 +204,4 @@ jobs:
           python -I -B -X utf8 .paired-baseline/bench/paired/check_results.py
           python -I -B -X utf8 bench/loops/test_review.py
           python -I -B -X utf8 bench/loops/verify.py
+          python -I -B -X utf8 bench/grid/verify.py

@@ -1,0 +1,51 @@
+  if width == SAMPLE_WIDTH && height == SAMPLE_HEIGHT {
+    measure_valid(raw, (), observer, n)
+  } else {
+    measure_valid(raw, (width, height), observer, n)
+  }
+}
+
+///|
+const SAMPLE_WIDTH : Int32 = 160
+
+///|
+const SAMPLE_HEIGHT : Int32 = 90
+
+///|
+// Specialize the delivery size without maintaining two pixel traversals.
+priv trait PlaneSize {
+  fn width(Self) -> Int32
+  fn height(Self) -> Int32
+}
+
+///|
+impl PlaneSize for Unit with fn width(_) {
+  SAMPLE_WIDTH
+}
+
+///|
+impl PlaneSize for Unit with fn height(_) {
+  SAMPLE_HEIGHT
+}
+
+///|
+impl PlaneSize for (Int32, Int32) with fn width(self) {
+  self.0
+}
+
+///|
+impl PlaneSize for (Int32, Int32) with fn height(self) {
+  self.1
+}
+
+///|
+fn[T : FrameObserver, G : PlaneSize] measure_valid(
+  raw : Bytes,
+  grid : G,
+  observer : T,
+  n : Int32,
+) -> TemporalStats? {
+  let width = grid.width()
+  let height = grid.height()
+  let pixels = width * height
+  let tile_width = width / 8

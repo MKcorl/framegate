@@ -1,0 +1,4 @@
+import {
+  "MKcorl/framegate" @lib,
+  "MKcorl/framegate/vision" @signals,
+}

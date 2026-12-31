@@ -8,6 +8,7 @@ let help =
   #|  framegate --summarize-guard REPORT.jsonl (count recorded actions, no media or replay)
   #|  framegate --guard-seam PROFILE FILE_OR_DIR ... (strict JSONL, no replay)
   #|  framegate --guard-motion PROFILE FILE_OR_DIR ... (strict JSONL, confirm motion-only failures at 320 and 640, no replay)
+  #|  framegate --inspect-vision PROFILE FILE_OR_DIR ... (strict JSONL, 3-900 frames at 160x90, diagnostic only, no replay)
   #|Profiles: kv-loop-1080p, stock-loop-4k, vertical-ad-1080p, or a custom .json
   #|Text mode scans motion by default. JSONL matches preflight.mjs (sampled by default).
   #|Exit: 0 passed, 1 usage/setup, 2 rejected, incomplete or invalid evidence.
@@ -268,6 +269,13 @@ async fn inspect_batch(
 
 ///|
 async fn execute(args : ArrayView[String]) -> Int32 {
+  if args.length() > 0 && args[0] == "--inspect-vision" {
+    guard args.length() >= 3 && !args[1:].any(a => a.has_prefix("--")) else {
+      raise Failure(help)
+    }
+    let (_, profile) = contract(args[1])
+    return vision_batch(args[2:], profile)
+  }
   if args.length() > 0 && args[0] is ("--guard-seam" | "--guard-motion") {
     let motion = args[0] == "--guard-motion"
     guard args.length() >= 3 && !args[1:].any(a => a.has_prefix("--")) else {

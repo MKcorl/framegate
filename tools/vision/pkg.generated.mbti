@@ -1,0 +1,17 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate/tools/vision"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn compare(Bytes) -> @json.Json?
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -180,7 +180,8 @@ async fn sample(
   track : Json,
   full : Bool,
   share_strict~ : Bool,
-) -> (Json, Json) {
+  retain_gray~ : Bool,
+) -> (Json, Json, Bytes?) {
   let stream = "0:" + get(track, "index").stringify()
   let indices : Array[Int32] = []
   let filter = if full {
@@ -190,7 +191,7 @@ async fn sample(
       safe_integer(n) &&
       n >= 3 &&
       n < 100000000 else {
-      return ([], @json.null)
+      return ([], @json.null, None)
     }
     for k in 0..<5 {
       let i = k * (n.to_int() - 1) / 4
@@ -217,11 +218,17 @@ async fn sample(
       stream, "-vf", filter, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt",
       "gray", "-",
     ],
-    limit=if full { 33554432 } else { 16777216 },
+    limit=if retain_gray {
+      vision_bytes
+    } else if full {
+      33554432
+    } else {
+      16777216
+    },
   )
   if full {
     guard @lib.analyze_gray(raw, 160, 90) is Some((w, stats)) else {
-      return ([], @json.null)
+      return ([], @json.null, None)
     }
     let scan : Json = {
       "count": Json(w.count),
@@ -236,15 +243,15 @@ async fn sample(
       "peak_tile": Json(stats.peak_tile),
       "second_delta": Json(stats.second_delta),
     }
-    return (Json(w.frames), scan)
+    return (Json(w.frames), scan, if retain_gray { Some(raw) } else { None })
   }
   if raw.length() != 576 * indices.length() {
-    return ([], @json.null)
+    return ([], @json.null, None)
   }
   let frames = Array::makei(indices.length(), i => {
     Array::makei(576, j => raw[i * 576 + j].to_int())
   })
-  (Json(frames), @json.null)
+  (Json(frames), @json.null, None)
 }
 
 ///|
@@ -252,6 +259,7 @@ struct Capture {
   probe : Json
   frames : Json
   scan : Json
+  gray : Bytes?
   review : VerifiedEndpoints?
   review_error : String?
 }
@@ -273,6 +281,7 @@ async fn collect(
   full : Bool,
   strict : Bool,
   guard_limit~ : Double = 0.0,
+  retain_gray~ : Bool = false,
 ) -> Capture {
   guard @fs.kind(file) == Regular else { fail("Expected a regular file") }
   let count = (motion || strict) && !(motion && full)
@@ -297,13 +306,16 @@ async fn collect(
     full &&
     index >= 0 &&
     get(tracks[index], "index") == Json(index)
+  if retain_gray && !share_strict {
+    raise Failure("Expected a unique video track for strict inspection")
+  }
   if ordinary_strict && !share_strict {
     strict_decode(file)
   }
-  let (frames, scan) : (Json, Json) = if motion && index >= 0 {
-    sample(file, tracks[index], full, share_strict~)
+  let (frames, scan, gray) : (Json, Json, Bytes?) = if motion && index >= 0 {
+    sample(file, tracks[index], full, share_strict~, retain_gray~)
   } else {
-    ([], @json.null)
+    ([], @json.null, None)
   }
   let scanned = get(scan, "count")
   let mut review = None
@@ -353,5 +365,5 @@ async fn collect(
   if number(scanned).unwrap_or(0.0) >= 4 {
     probe["second_delta"] = get(scan, "second_delta")
   }
-  { probe: Json::object(probe), frames, scan, review, review_error, }
+  { probe: Json::object(probe), frames, scan, gray, review, review_error, }
 }

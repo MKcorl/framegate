@@ -1,0 +1,66 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate/vision"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn analyze_light(Bytes) -> LightEvidence?
+
+pub fn analyze_motion(Bytes) -> MotionEvidence?
+
+pub fn analyze_shape(Bytes) -> ShapeEvidence?
+
+pub fn inspect(Bytes) -> Inspection?
+
+// Errors
+
+// Types and methods
+#derive(@json.ToJson)
+pub struct Inspection {
+  light : LightEvidence
+  shape : ShapeEvidence
+  motion : MotionEvidence
+}
+
+#derive(@json.ToJson)
+pub struct LightEvidence {
+  frames : Int32
+  peak_offset : Double
+  peak_residual : Double
+  second_residual : Double
+  seam_offset : Double
+  seam_residual : Double
+  peak_step : Double
+  light_steps : Int32
+  flicker_reversals : Int32
+  flicker_peak : Double
+}
+
+#derive(@json.ToJson)
+pub struct MotionEvidence {
+  frames : Int32
+  steps : Int32
+  active_blocks : Int32
+  matched_blocks : Int32
+  matched_steps : Int32
+  coherent_steps : Int32
+  longest_chain : Int32
+  cut_like_steps : Int32
+  sustained_local_motion : Bool
+}
+
+#derive(@json.ToJson)
+pub struct ShapeEvidence {
+  suspect : Bool
+  seam : Double
+  neighbor : Double
+  support : Int32
+  tile : Int32
+  steps : Int32
+}
+
+// Type aliases
+
+// Traits

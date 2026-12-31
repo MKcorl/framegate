@@ -91,15 +91,27 @@ def test_probe(exe):
         require(bad.returncode == 2 and json.loads(bad.stdout) is None, "malformed input")
 
 
+def build_probe():
+    # The target filename can have an .exe suffix even on POSIX.
+    lines = sp.check_output(["moon", "build", "review/probe", "--target", "native",
+                             "--release", "--deny-warn", "--output-json"], cwd=ROOT, timeout=180)
+    messages = [json.loads(line) for line in lines.splitlines() if line.strip()]
+    binary, = [Path(r["path"]) for r in messages if r.get("$message_type") == "artifact"
+               and r.get("target_backend") == "native" and r.get("package") == "MKcorl/framegate/review/probe"]
+    exe = (ROOT / binary).resolve(strict=True)
+    require(exe.is_file() and exe.is_relative_to(ROOT / "_build"), "unexpected native probe artifact")
+    return exe
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("media", "reference", "measured", "exe", "output"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--oracle", type=Path, default=HERE.parent / "loops/results/oracle.json")
-    parser.add_argument("--probe", type=Path)
+    parser.add_argument("--check-probe", action="store_true")
     args = parser.parse_args()
-    if args.probe:
-        test_probe(args.probe.resolve())
+    if args.check_probe:
+        test_probe(build_probe())
     media = args.media.resolve()
     frozen, measured = read(args.reference), read(args.measured)
     require(measured["reference_sha256"] == digest(args.reference)
@@ -110,6 +122,8 @@ def main():
     if frozen["group"] == "D29":
         rows, summary = recordings(args.exe.resolve(), media, frozen, args.oracle)
     else:
+        if args.exe == Path("auto"):
+            args.exe = build_probe()
         rows, summary = original_gifs(args.exe.resolve(), media, frozen)
     seam = []
     for name, row in rows.items():

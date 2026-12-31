@@ -39,13 +39,12 @@ Use clean output paths. Obtain the ten unchanged originals using the licensed [s
 
 ```sh
 moon build review/probe --target js --release --deny-warn
-moon build review/probe --target native --release --deny-warn
 python -I -B -X utf8 bench/scale/measure.py H10 ref.json --group H
 python -I -B -X utf8 bench/scale/measure.py H10 ref.json --program _build/js/release/build/review/probe/probe.js --output js.json
-python -I -B -X utf8 bench/guard/field.py H10 ref.json js.json _build/native/release/build/review/probe/probe native.json
+python -I -B -X utf8 bench/guard/field.py H10 ref.json js.json auto native.json
 ```
 
-On Windows append .exe to the native probe. Frozen [640 reference](holdout/h10-ref640.json), [original JS measurements](holdout/h10-measured.json) and [native probe](holdout/h10-native.json) include executable fingerprints. The JS run preceded the shared probe refactor. Compare the measurements, not build IDs. D29 runs via the [three-platform CI](../../.github/workflows/stable_check.yml) which also validates the real native entry against each host's full oracle and unchanged audits.
+The `auto` argument builds the native probe and reads its artifact path from MoonBit. Frozen [640 reference](holdout/h10-ref640.json), [original JS measurements](holdout/h10-measured.json) and [native probe](holdout/h10-native.json) include executable fingerprints. The JS run preceded the shared probe refactor. Compare measurements across builds. D29 runs via the [three-platform CI](../../.github/workflows/stable_check.yml) which also validates the real native entry against each host's full oracle and unchanged audits.
 
 ## Post-decode timing
 

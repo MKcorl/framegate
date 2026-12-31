@@ -175,11 +175,10 @@ jobs:
       - name: Check guard CLI, threshold neighbours and all 29 strict audits
         shell: bash
         run: |
-          moon build review/probe --target native --release --deny-warn
           ext=""
           if [[ "$RUNNER_OS" == Windows ]]; then ext=".exe"; fi
           python -I -B -X utf8 bench/guard/controls.py > "$RUNNER_TEMP/guard-controls.json"
-          python -I -B -X utf8 bench/guard/field.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" "$RUNNER_TEMP/scale-review.json" "dist/framegate$ext" "$RUNNER_TEMP/guard-field.json" --oracle "$RUNNER_TEMP/measurements/oracle.json" --probe "_build/native/release/build/review/probe/probe$ext"
+          python -I -B -X utf8 bench/guard/field.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" "$RUNNER_TEMP/scale-review.json" "dist/framegate$ext" "$RUNNER_TEMP/guard-field.json" --oracle "$RUNNER_TEMP/measurements/oracle.json" --check-probe
       - name: Reproduce native scalar, vector and matching C controls after decoding
         shell: bash
         run: python -I -B -X utf8 bench/guard/replicate.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/guard-replication.json"

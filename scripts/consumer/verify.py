@@ -6,6 +6,13 @@ import re
 
 MODULE = "MKcorl/framegate"
 TARGETS = ("native", "js", "wasm", "wasm-gc")
+CANDIDATE = "0.5.1"
+# Package paths and exact test counts are pinned, never inferred from a ZIP.
+SUITES = {
+    "0.4.0": (("",), 5, 1),
+    "0.5.0": (("", "review"), 7, 2),
+    CANDIDATE: (("", "review", "delivery"), 8, 2),
+}
 
 
 def require(ok, message):
@@ -56,8 +63,7 @@ def check_installed(dep, expected):
     require(installed == expected, "installed files differ from module ZIP")
 
 
-def check_plan(plan, members, path, backend, review):
-    packages = ["", "review"] if review else [""]
+def check_plan(plan, members, path, backend, packages):
     for subdir in packages:
         name = MODULE + ("/" + subdir if subdir else "")
         expected = {f"{path}/{n}" for n in members if Path(n).parent == Path(subdir)
@@ -69,16 +75,18 @@ def check_plan(plan, members, path, backend, review):
                 f"{backend} compiler did not resolve the extracted {name} sources")
 
 
-def exercise(project, dep, members, version, prefix, moon, *, review):
+def exercise(project, dep, members, version, prefix, moon):
     """Use only the installed module's own examples, templates and sources."""
+    packages, api_count, readme_count = SUITES[version]
     check_installed(dep, members)
     for name in ("moon.pkg", "api_test.mbt"):
         (project / name).write_bytes((dep / "scripts/consumer" / (name + ".in")).read_bytes())
     readme = (dep / "README.mbt.md").read_text("utf-8")
     require(members["README.md"] == members["README.mbt.md"], "README files differ")
-    require(f"moon add {MODULE}@{version}" in readme, "wrong README install command")
+    pin = re.escape(f"moon add {MODULE}@{version}")
+    require(re.search(pin + r"(?![\w.+-])", readme), "wrong README install command")
     examples = [("motion witness", "@fg.scan_gray")]
-    if review:
+    if "review" in packages:
         examples.append(("motion confirmation", "@review.motion320"))
     tests = []
     for label, call in examples:
@@ -87,15 +95,15 @@ def exercise(project, dep, members, version, prefix, moon, *, review):
         require(len(matches) == 1 and call in matches[0], f"missing README example {label}")
         tests.append(matches[0])
     (project / "readme_test.mbt").write_bytes(("\n\n".join(tests) + "\n").encode())
-    api_count = 7 if review else 5
+    require(len(tests) == readme_count, "wrong README test count")
     suites = {}
     for backend in TARGETS:
         flags = ("--target", backend, "--release", "--deny-warn", "--frozen")
-        check_plan(moon("--dry-run", "test", ".", *flags), members, prefix, backend, review)
-        for case, count in (("api_test.mbt", api_count), ("readme_test.mbt", len(tests))):
+        check_plan(moon("--dry-run", "test", ".", *flags), members, prefix, backend, packages)
+        for case, count in (("api_test.mbt", api_count), ("readme_test.mbt", readme_count)):
             log = moon("test", case, *flags)
             totals = re.findall(r"Total tests: (\d+), passed: (\d+), failed: (\d+)", log)
             require(totals == [(str(count), str(count), "0")], f"{backend} {case} test totals")
-        suites[backend] = dict(consumer_passed=api_count, readme_passed=len(tests), failed=0)
+        suites[backend] = dict(consumer_passed=api_count, readme_passed=readme_count, failed=0)
     check_installed(dep, members)
     return suites

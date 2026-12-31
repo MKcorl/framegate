@@ -164,3 +164,27 @@ test "pair measurements and seam review are available to external callers" {
   assert_eq(shifted.joint_longest, 2)
   assert_false(shifted.confirmed)
 }
+
+///|
+test "delivery keeps unassessed inputs separate from rejections" {
+  let missing : Json = {
+    "schema": "framegate.motion.v1",
+    "file": "missing.mp4",
+    "strict": true,
+    "replayable": false,
+    "action": "unassessed",
+    "passed": false,
+    "error": "cannot decode",
+  }
+  let item = @delivery.disposition(missing).unwrap()
+  assert_true(item.action == @review.Unassessed)
+  assert_true(item.has_error)
+  let start = @delivery.GuardSummary::empty()
+  let totals = start.add_line(missing.stringify()).unwrap()
+  assert_eq(totals.total, 1)
+  assert_eq(totals.unassessed, 1)
+  assert_eq(totals.errors, 1)
+  assert_eq(totals.allow + totals.review + totals.reject + totals.restored, 0)
+  let duplicate = "{\"passed\":true," + missing.stringify()[1:].to_owned()
+  assert_true(totals.add_line(duplicate) is None)
+}

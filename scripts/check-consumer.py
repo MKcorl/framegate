@@ -14,7 +14,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts" / "consumer"))
-from verify import MODULE, check_destinations, digest, exercise, keep_archive, require, write_receipt
+from verify import (CANDIDATE, MODULE, check_destinations, digest, exercise,
+                    keep_archive, require, write_receipt)
 
 
 def run(cwd, *args):
@@ -47,10 +48,11 @@ def unpack(archive, dest):
             with local.open("xb") as f:
                 f.write(payload)
             hashes[name] = digest(payload)
-    sources = {f.relative_to(ROOT).as_posix() for pkg in (ROOT, ROOT / "review")
+    sources = {f.relative_to(ROOT).as_posix() for pkg in (ROOT, ROOT / "review", ROOT / "delivery")
                for f in pkg.glob("*.mbt") if not f.name.endswith("test.mbt")}
     required = sources | {"moon.mod", "moon.pkg", "LICENSE", "README.mbt.md", "README.md",
                           "review/moon.pkg", "review/motion.mbt", "review/confirm.mbt",
+                          "delivery/moon.pkg", "delivery/summary.mbt",
                           "scripts/consumer/moon.pkg.in",
                           "scripts/consumer/api_test.mbt.in", "scripts/consumer/verify.py"}
     require(required <= hashes.keys(), "missing library, manifest, license or readme")
@@ -69,6 +71,7 @@ def verify(tmp, archive_out):
     fields = dict(re.findall(r'^(\w+)\s*=\s*"([^"]+)"', mod, re.M))
     require(fields["name"] == MODULE, "wrong module")
     version = fields["version"]
+    require(version == CANDIDATE, "update the candidate version and exact consumer test counts")
     require(archive.name == f"MKcorl-framegate-{version}.zip", "archive version mismatch")
     consumer.mkdir()
     (consumer / "moon.mod").write_text(
@@ -76,7 +79,7 @@ def verify(tmp, archive_out):
         f'import {{\n  "{MODULE}@{version}",\n}}\n', encoding="utf-8")
     run(ws, "moon", "work", "init", "consumer", "local")
     suites = exercise(consumer, local, hashes, version, "./local",
-                      lambda *args: run(consumer, "moon", *args), review=True)
+                      lambda *args: run(consumer, "moon", *args))
     checksum = digest(archive.read_bytes())
     keep_archive(archive, archive_out, checksum)
     return {

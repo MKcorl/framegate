@@ -2,6 +2,16 @@
 
 [中文使用指南](CREATORS.md) · [Validation and limits](VALIDATION.md) · [Backend benchmarks](bench/README.md) · [Mooncakes](https://mooncakes.io/docs/MKcorl/framegate)
 
+## Preview branch · 实验分支
+
+[**在线体验 · Live demo**](https://mkcorl.github.io/framegate/) · [Stable 0.4.0 source](https://github.com/MKcorl/framegate/tree/v0.4.0) · [双尺度复核实验](review/README.md)
+
+选择“循环”“静止”或“断缝”即可运行同一套 MoonBit 画面检查。也可拖入自己的视频。文件在当前浏览器解码，页面不上传视频或发送遥测。30 点抽样只检查画面运动和首尾差。正式交付请用 CLI 读取元数据、扫描全帧和严格解码，并连播复看。
+
+Try a silent sample or drop a local clip. The page runs MoonBit in the browser. Video stays on the device. The downloadable JSON describes 30 sampled frames. Use the CLI for full scans, metadata, strict decoding and replayable evidence.
+
+This branch identifies itself as `0.5.0-alpha.1` and has not been published to Mooncakes. The install command below targets the stable release. The experimental [review API](review/README.md) only flags disagreement between two scales. It leaves the release verdict and v1/v2 evidence untouched. To reproduce the branch from source, run `moon test review --target js --release --deny-warn` and `python scripts/build-browser.py`. Open `dist/framegate-demo.html`. Sample sources, constraints and reconstruction commands are in [Sundial Bay](examples/browser/README.md).
+
 ## FrameGate 0.4.0
 
 FrameGate checks batches of short video deliveries against a profile. Version 0.4.0 corrects false rejections at the inclusive seam, motion and runner-up limits. It writes v2 evidence and replays existing v1 records with their original rules. Upgrade readers first and retain the original media and reports. See the [migration guide](MIGRATION.md) and [reproducible historical fixtures](scripts/seam-fixtures/README.md). Version 0.3.0 readers cannot replay v2.

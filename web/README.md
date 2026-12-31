@@ -1,4 +1,6 @@
-# 离线循环接缝预检
+# 循环视频预检 · Offline loop preview
+
+Open the built `dist/framegate-demo.html` and select **English**. Drop a single local video onto the page or choose **Loop**, **Still** or **Hard cut**. Select **Loop playback** to review the muted original and any thumbnail to return to the measured samples. Reports contain seek targets and measured values, with no local filename or images. Use the CLI for full-stream and delivery checks.
 
 在仓库根目录运行以下命令，使用当前 MoonBit 工具链与 Python 3.10+。双击生成的 `dist/framegate-demo.html` 即可使用。可以只复制这个文件到另一台电脑。无需本地服务器、网络、Node 或 FFmpeg。
 
@@ -6,7 +8,12 @@
 python -I -B -X utf8 scripts/build-browser.py
 ```
 
-首屏显示一段**合成灰度测试图**。在“试试临界值”中切换三组样本，观察首尾差和判定。每个相邻案例只改变末帧一个像素的一个灰度级。分母为 160 × 90 × 255，接缝上限沿用循环合同的 1.5%，包含等号。
+## 试用
+
+- **内置短片**。点选[日晷湾](../examples/browser/README.md)的三条原创无声 MP4。预期“循环”通过，“静止”因变化不足被拒绝，“断缝”因首尾差过大被拒绝。三段都经过浏览器解码、取样及 MoonBit 判定。短片只演示画面规则，不计入实拍或人工标注。
+- **本机视频**。拖入一个文件或点“选择视频”，等待 30 个定位点读取完毕。点选下方三张缩略图，放大查看开头、相对开头变化最大的中间样本和结尾。时间是定位目标，单位为秒。点“灰度”查看用于计算的亮度平面。更换视频会中断未完成的读取。
+- **人工复看**。点主图的“静音连播”播放原片，点同一按钮暂停或继续。选择任一缩略图会停止原片播放，回到已测量的画面。播放不会改变报告。浏览器自身的循环延迟也可能造成停顿。
+- **临界值**。首次打开时显示程序生成的测试图，以样本编号代替视频时间。点选下方三个数字观察判定变化。相邻案例只改变末帧一个像素的一级灰度。分母为 160 × 90 × 255，接缝上限为 1.5%，包含等号。
 
 | 首尾差总和 | 预期画面判定 |
 | ---: | --- |
@@ -14,7 +21,21 @@ python -I -B -X utf8 scripts/build-browser.py
 | 55,080 | 通过 |
 | 55,081 | 未通过 |
 
-选择本机视频即可换用实际画面。下方三个按钮分别显示第一个样本、相对第一个样本变化最大的中间样本和最后一个样本。索引从 0 开始。网页不会上传文件、持久化检查记录或代填主观标注。页面的内容安全策略仅允许执行内嵌的已校验代码，禁用网络连接，视频通过临时 Blob URL 提供。完成读取或取消后释放该 URL。
+构建时以 [SHA256SUMS](../examples/browser/SHA256SUMS) 核实三片原始字节，再嵌入单文件。没有任何样片时仍可构建，页面隐藏短片按钮。缺少部分样片、摘要不符、单片超过 180,000 字节或 HTML 超过 1 MiB 时构建中止。
+
+## 报告与隐私
+
+“复制报告”和“下载 JSON”导出相同的 `framegate.browser-preview.v1` 结构。浏览器拒绝写剪贴板时，页面展开并选中 JSON，供手动复制。
+
+| 字段 | 含义 |
+|---|---|
+| `source.kind` | `synthetic` 为边界图，`bundled-video` 为内置短片，`local-video` 为本机视频 |
+| `sampling.frame_indices` | 三张缩略图在 30 个样本中的序号，从 0 开始 |
+| `sampling.seek_targets_seconds` | 视频的 30 个定位目标时间，合成测试图省略该字段 |
+| `result` | 原始 MoonBit 输出，包含 `report.passed`、`report.findings`、阈值和统计量 |
+| `cli_replay` | 固定为 `false`，不含 CLI 回放所需证据 |
+
+网页不上传文件或保存检查历史。内容安全策略按哈希限制内嵌代码并禁止页面脚本联网。只有主动点页尾的源码链接才会另开 GitHub。取样的临时 Blob URL 在完成、取消或解码失败后释放。当前视频保留在页面会话中，主动连播时创建独立的播放 URL，切回缩略图时释放。点“清空”、更换文件、读取失败或离开页面时，停止播放、释放播放 URL、清除旧文件名、画布和报告。已经复制到系统剪贴板或下载的内容仍由你管理。报告不含本地文件名和图像，但包含时长及画面测量值。
 
 ## 哪些结论可以使用
 
@@ -31,10 +52,10 @@ python -I -B -X utf8 scripts/build-browser.py
 node web/check.mjs
 ```
 
-第二项可选检查需要本机 Edge 或 Chromium，以及至少一个浏览器支持的短视频。将路径换成本机实际文件。下例使用[公开原片](../examples/holdout.json)中的 waves.webm。
+第二项可选检查需要本机 Edge 或 Chromium，以及至少一个浏览器支持的短视频。内置短片需要 H.264 支持。
 
 ```powershell
-node web/browser-smoke.mjs "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" ".\media\waves.webm"
+node web/browser-smoke.mjs "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" "examples/browser/loop.mp4"
 ```
 
-脚本使用独立的临时配置和本机进程管道直接打开已生成的文件。它检查三个合成判定、四个视口宽度、无效输入是否清除旧判定、文件选择、灰度帧切换和页面网络请求。标准输出包含浏览器版本、网页与成功输入的 SHA-256、文件名及实测结果。若个别文件无法解码，它会列出失败项并返回非零退出码。公开回执前请确认文件名与摘要可披露。
+脚本使用独立的临时配置和本机进程管道直接打开已生成的文件，检查中英文界面、三组临界值、内置短片、取消读取、文件选择、静音播放与暂停、返回采样图、报告字段、帧时间、无效拖放恢复、清空及页面网络请求。四个宽度由桌面浏览器模拟，手机触控、相册选片和移动浏览器解码仍需真机复核。脚本的标准输出包含浏览器版本、网页与成功输入的 SHA-256、文件名及实测结果。公开回执前请确认文件名与摘要可披露。

@@ -1,0 +1,173 @@
+{
+  "os": "Windows-11-10.0.29728-SP0",
+  "arch": "AMD64",
+  "machine": "Intel64 Family 6 Model 204 Stepping 2, GenuineIntel",
+  "moon": "moon 0.1.20261218 (6ec65ea 2026-12-18)",
+  "moonc": "v1.0.0-rc3+59b6157b9 (2026-12-22)",
+  "ffmpeg": "ffmpeg version 9.0.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": "ffprobe version 9.0.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers",
+  "profile": "5933c3e1322d04083e3bef07ed2c304106efae0d46ae919336a36c9f2007a30e",
+  "baseline": "5bb68d0c72c39c2ddc86f497a3f2344765175ed6",
+  "builds": {
+    "A": {
+      "size": 993792,
+      "sha256": "7e74915ea2a9374eed9a22c15a734cd0e0c69fe386e7d86288444e56f1f56ed4"
+    },
+    "B": {
+      "size": 1022976,
+      "sha256": "71d4a8e985538555a8fc8c01a948b1f7314790046e5d1bc45eb162147494caa8"
+    }
+  },
+  "count": 29,
+  "input_manifest": "4c40a7e25b13a9dfbbaaabf1f5e37dd75299e8e5bfff65fc9eba0802baadb43d",
+  "audit": "d135a3ef346aef10f38ff95e970b6b1b556d183dfe487386765fa793ef9e0611",
+  "guard": "966834946c50fbeb4e354a2d9aec0ac6ea754ab81ebb76f028d445f5fbe83b2b",
+  "rows": [
+    {
+      "block": 0,
+      "mode": "A",
+      "ms": 15084.8961,
+      "peak_bytes": 24809472
+    },
+    {
+      "block": 0,
+      "mode": "B",
+      "ms": 14752.5411,
+      "peak_bytes": 25329664
+    },
+    {
+      "block": 0,
+      "mode": "G",
+      "ms": 15130.2865,
+      "peak_bytes": 25346048
+    },
+    {
+      "block": 1,
+      "mode": "A",
+      "ms": 14760.1319,
+      "peak_bytes": 24887296
+    },
+    {
+      "block": 1,
+      "mode": "B",
+      "ms": 14565.7382,
+      "peak_bytes": 24834048
+    },
+    {
+      "block": 1,
+      "mode": "G",
+      "ms": 15115.9414,
+      "peak_bytes": 24903680
+    },
+    {
+      "block": 2,
+      "mode": "A",
+      "ms": 14750.6467,
+      "peak_bytes": 24891392
+    },
+    {
+      "block": 2,
+      "mode": "G",
+      "ms": 15162.0214,
+      "peak_bytes": 24875008
+    },
+    {
+      "block": 2,
+      "mode": "B",
+      "ms": 14571.6937,
+      "peak_bytes": 25370624
+    },
+    {
+      "block": 3,
+      "mode": "B",
+      "ms": 14395.9127,
+      "peak_bytes": 25083904
+    },
+    {
+      "block": 3,
+      "mode": "A",
+      "ms": 14706.4188,
+      "peak_bytes": 24928256
+    },
+    {
+      "block": 3,
+      "mode": "G",
+      "ms": 15162.0411,
+      "peak_bytes": 25231360
+    },
+    {
+      "block": 4,
+      "mode": "B",
+      "ms": 14482.4149,
+      "peak_bytes": 24870912
+    },
+    {
+      "block": 4,
+      "mode": "G",
+      "ms": 15118.8698,
+      "peak_bytes": 24793088
+    },
+    {
+      "block": 4,
+      "mode": "A",
+      "ms": 14792.9534,
+      "peak_bytes": 25505792
+    },
+    {
+      "block": 5,
+      "mode": "G",
+      "ms": 15169.8372,
+      "peak_bytes": 24764416
+    },
+    {
+      "block": 5,
+      "mode": "A",
+      "ms": 14795.1504,
+      "peak_bytes": 25456640
+    },
+    {
+      "block": 5,
+      "mode": "B",
+      "ms": 15013.9891,
+      "peak_bytes": 24788992
+    },
+    {
+      "block": 6,
+      "mode": "G",
+      "ms": 15150.4962,
+      "peak_bytes": 24780800
+    },
+    {
+      "block": 6,
+      "mode": "B",
+      "ms": 14566.2803,
+      "peak_bytes": 24764416
+    },
+    {
+      "block": 6,
+      "mode": "A",
+      "ms": 14685.0311,
+      "peak_bytes": 24829952
+    }
+  ],
+  "summary": {
+    "A": {
+      "p50_ms": 14755.389299999999,
+      "p95_ms": 14795.1504,
+      "median_files_s": 1.965383793426339,
+      "peak_bytes": 25505792
+    },
+    "B": {
+      "p50_ms": 14566.00925,
+      "p95_ms": 15013.9891,
+      "median_files_s": 1.9909365367210579,
+      "peak_bytes": 25370624
+    },
+    "G": {
+      "p50_ms": 15156.2588,
+      "p95_ms": 15169.8372,
+      "median_files_s": 1.913401227503901,
+      "peak_bytes": 25231360
+    }
+  }
+}

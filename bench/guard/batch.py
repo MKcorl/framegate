@@ -1,4 +1,4 @@
-"""Fresh CLI processes on all 29 local CC0 originals. Wall includes FFmpeg, RSS does not."""
+"""Fresh CLI processes on all 29 local CC0 originals. Wall includes FFmpeg."""
 import argparse
 import ctypes
 from hashlib import sha256
@@ -64,6 +64,9 @@ def main():
     exe = "framegate.exe" if os.name == "nt" else "framegate"
     paths = {"A": a.baseline.resolve() / "dist" / exe, "B": ROOT / "dist" / exe}
     builds = {k: dict(size=p.stat().st_size, sha256=digest(p)) for k, p in paths.items()}
+    need(builds["A"]["sha256"] != builds["B"]["sha256"], "identical CLI executables")
+    need(not git(ROOT,"diff","HEAD","--name-only","--","*.mbt","moon.pkg","moon.mod",
+                 "cmd/native/moon.pkg","scripts/build-native.py"), "uncommitted CLI changes")
     roster = json.loads((HERE.parent / "loops/manifest.json").read_bytes())["sources"]
     files = [a.media.resolve() / name for name in sorted(roster)]
     def verify():
@@ -103,7 +106,11 @@ def main():
     data = dict(os=platform.platform(), arch=platform.machine(), machine=platform.processor(),
                 moon=version(["moon", "version"]), moonc=version(["moonc", "-v"]),
                 ffmpeg=version(["ffmpeg", "-version"]), ffprobe=version(["ffprobe", "-version"]),
-                profile=digest(profile), baseline=BASE, builds=builds, count=len(files),
+                profile=digest(profile), baseline=BASE, candidate=git(ROOT,"rev-parse","HEAD"),
+                build_recipe="python scripts/build-native.py in each checkout",
+                memory_method=("PeakWorkingSetSize of the CLI" if os.name == "nt" else
+                               "wait4 ru_maxrss in bytes, may include descendant high-water marks"),
+                builds=builds, count=len(files),
                 input_manifest=fingerprint(roster), audit=fingerprint(reference), guard=fingerprint(hold),
                 rows=rows, summary=summary)
     with a.output.open("x", newline="\n", encoding="utf8") as out:

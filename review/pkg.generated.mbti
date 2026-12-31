@@ -2,10 +2,15 @@
 package "MKcorl/framegate/review"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/json",
 }
 
 // Values
+pub fn motion320(Bytes, Double) -> MotionRun?
+
+pub fn motion_sad(Bytes, Bytes) -> Int32?
+
 pub fn review_seam(Bytes, Bytes, Bytes, Bytes, Double) -> SeamReview?
 
 // Errors
@@ -19,6 +24,26 @@ pub(all) enum Handoff {
   Unassessed
 }
 pub impl @json.ToJson for Handoff
+
+#derive(@json.ToJson)
+pub struct MotionConfirmation {
+  frames : Int32
+  motion_min : Double
+  at320 : MotionRun
+  at640 : MotionRun
+  joint_longest : Int32
+  joint_start : Int32
+  confirmed : Bool
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct MotionRun {
+  peak : Int32
+  second : Int32
+  seam : Int32
+  longest : Int32
+  start : Int32
+}
 
 #derive(Eq)
 pub(all) enum SeamDirection {
@@ -45,6 +70,7 @@ pub struct SeamReview {
   disagree : Bool
   direction : SeamDirection
 }
+pub fn SeamReview::confirm_motion(Self, Array[Int32], Array[Int32], Double) -> MotionConfirmation?
 pub fn SeamReview::handoff(Self, Bool, Double?, Double) -> Handoff
 
 // Type aliases

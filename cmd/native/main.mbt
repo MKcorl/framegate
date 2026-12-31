@@ -5,7 +5,8 @@ let help =
   #|  framegate [--out NEW_DIR [--manifest]] [--strict-decode] [--evidence NEW.jsonl] [--quick] PROFILE FILE_OR_DIR ...
   #|  framegate --jsonl [--scan-motion] [--strict-decode] [--evidence NEW.jsonl] PROFILE FILE_OR_DIR ...
   #|  framegate --replay EVIDENCE.jsonl
-  #|  framegate --guard-seam PROFILE FILE_OR_DIR ... (strict JSONL, experimental, no replay)
+  #|  framegate --guard-seam PROFILE FILE_OR_DIR ... (strict JSONL, no replay)
+  #|  framegate --guard-motion PROFILE FILE_OR_DIR ... (strict JSONL, confirm motion-only failures at 320 and 640, no replay)
   #|Profiles: kv-loop-1080p, stock-loop-4k, vertical-ad-1080p, or a custom .json
   #|Text mode scans motion by default. JSONL matches preflight.mjs (sampled by default).
   #|Exit: 0 passed, 1 usage/setup, 2 rejected, incomplete or invalid evidence.
@@ -266,7 +267,8 @@ async fn inspect_batch(
 
 ///|
 async fn execute(args : ArrayView[String]) -> Int32 {
-  if args.length() > 0 && args[0] == "--guard-seam" {
+  if args.length() > 0 && args[0] is ("--guard-seam" | "--guard-motion") {
+    let motion = args[0] == "--guard-motion"
     guard args.length() >= 3 && !args[1:].any(a => a.has_prefix("--")) else {
       raise Failure(help)
     }
@@ -274,7 +276,10 @@ async fn execute(args : ArrayView[String]) -> Int32 {
     guard profile.seam_max > 0.0 else {
       raise Failure("Guard requires a positive seam_max")
     }
-    return guard_batch(expand(args[2:]), profile)
+    guard !motion || profile.motion_min > 0.0 else {
+      raise Failure("Motion confirmation requires a positive motion_min")
+    }
+    return guard_batch(expand(args[2:]), profile, motion~)
   }
   if args is ["--demo"] {
     return demo()

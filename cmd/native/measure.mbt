@@ -252,7 +252,7 @@ struct Capture {
   probe : Json
   frames : Json
   scan : Json
-  review : @review.SeamReview?
+  review : VerifiedEndpoints?
   review_error : String?
 }
 

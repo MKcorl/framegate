@@ -42,11 +42,13 @@ async fn run(
   args : Array[String],
   limit~ : Int32 = 16777216,
   timeout_ms~ : Int32 = 180000,
+  consume? : (BytesView) -> Unit raise,
 ) -> Bytes {
   guard !args.any(arg => arg.contains_char('\u0000')) else {
     raise Failure("NUL in argument")
   }
   let output = Buffer()
+  let mut remaining = limit
   try
     @async.with_timeout(timeout_ms, error=Failure("\{bin} timed out")) <| () => {
       let tool = find_tool(bin)
@@ -63,10 +65,14 @@ async fn run(
         )
         defer child.stdout.close()
         while child.stdout.peek() is Some(chunk) {
-          guard chunk.length() <= limit - output.length() else {
+          guard chunk.length() <= remaining else {
             raise Failure("\{bin} output exceeds \{limit} bytes")
           }
-          output.write_bytesview(chunk)
+          remaining -= chunk.length()
+          match consume {
+            Some(accept) => accept(chunk)
+            None => output.write_bytesview(chunk)
+          }
           child.stdout.drop_exactly(chunk.length())
         }
         let code = child.wait()

@@ -18,6 +18,15 @@ fn checked_plane(data : Bytes, base : Int32, witness : Json) -> Bytes raise {
 }
 
 ///|
+struct VerifiedEndpoints {
+  index : Int32
+  count : Int32
+  first : Bytes
+  last : Bytes
+  comparison : @review.SeamReview
+}
+
+///|
 /// Share the strict all-video/all-audio null pass. Send only two endpoint
 /// pairs to stdout. A short pass fails the length check and excess frames
 /// selected by gte() overflow the bounded pipe. No seeking or looping.
@@ -27,7 +36,7 @@ async fn strict_endpoints(
   count : Int32,
   frames : Json,
   ceiling : Double,
-) -> @review.SeamReview {
+) -> VerifiedEndpoints {
   let filter = "select=eq(n\\,0)+gte(n\\,\{count - 1}),split=2[lo][hi];" +
     "[lo]scale=160:90:flags=area,format=gray,pad=320:90:0:0," +
     "drawbox=x=192:y=0:w=16:h=16:c=white:t=fill:enable=eq(n\\,0)[small];" +
@@ -56,7 +65,14 @@ async fn strict_endpoints(
     ],
     limit=172800,
   )
-  check_endpoints(data, frames, ceiling)
+  let comparison = check_endpoints(data, frames, ceiling)
+  {
+    index,
+    count,
+    first: data[28800:86400].to_owned(),
+    last: data[115200:].to_owned(),
+    comparison,
+  }
 }
 
 ///|
@@ -84,12 +100,20 @@ fn check_endpoints(
 }
 
 ///|
-async fn guard_batch(files : Array[String], profile : @lib.Profile) -> Int32 {
+async fn guard_batch(
+  files : Array[String],
+  profile : @lib.Profile,
+  motion~ : Bool,
+) -> Int32 {
   let mut code = 0
   for file in files {
     let name = @path.Path(file).basename().to_owned()
     let row : Map[String, Json] = {
-      "schema": "framegate.guard.v1",
+      "schema": if motion {
+        "framegate.motion.v1"
+      } else {
+        "framegate.guard.v1"
+      },
       "file": Json(name),
       "strict": true,
       "replayable": false,
@@ -105,13 +129,38 @@ async fn guard_batch(files : Array[String], profile : @lib.Profile) -> Int32 {
         base["scan"] = c.scan
       }
       row["audit"] = Json::object(base)
-      if c.review is Some(r) {
+      if c.review is Some(pair) {
+        let r = pair.comparison
         row["review"] = Json(r)
         let next = r.handoff(audit.passed, audit.seam_delta, profile.seam_max)
         if next == Unassessed {
           row["error"] = "Base decision and endpoint measurement are inconsistent"
         }
-        next
+        if motion &&
+          next == Reject &&
+          r.direction == BothWithin &&
+          motion_only(audit) &&
+          audit.seam_delta == Some(r.at160.delta) {
+          try {
+            let proof = confirm_file(file, pair, profile.motion_min)
+            row["motion"] = Json(proof)
+            if proof.confirmed {
+              Allow
+            } else {
+              Reject
+            }
+          } catch {
+            e => {
+              row["error"] = match e {
+                Failure(msg) => Json(msg)
+                _ => "Motion confirmation unavailable"
+              }
+              Reject
+            }
+          }
+        } else {
+          next
+        }
       } else {
         row["error"] = Json(
           c.review_error.unwrap_or("Missing scale comparison"),

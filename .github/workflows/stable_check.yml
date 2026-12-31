@@ -1,7 +1,7 @@
 name: check
 on:
   push:
-    branches: [main, feature/native-cli, fix/versioned-seam]
+    branches: [main, feature/native-cli, fix/versioned-seam, research/scale-and-demo]
   pull_request:
 permissions:
   contents: read
@@ -35,7 +35,7 @@ jobs:
   check:
     needs: recordings
     if: "!cancelled()"
-    timeout-minutes: 35
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -73,11 +73,15 @@ jobs:
             moon check --target "$target" --deny-warn
             moon test . --target "$target"
             moon test . --target "$target" --release --deny-warn
+            moon test review --target "$target"
+            moon test review --target "$target" --release --deny-warn
           done
       - run: moon build --target js
       - run: python scripts/build-native.py
       - name: Consume the packaged library in a new offline workspace
         run: python -I -B -X utf8 scripts/check-consumer.py
+      - name: Independently install the public 0.4.0 release and exercise the README
+        run: python -I -B -X utf8 scripts/check-published.py
       - name: Compile and check the offline browser entry
         run: |
           python -I -B -X utf8 scripts/build-browser.py
@@ -95,6 +99,8 @@ jobs:
       - name: Install FFmpeg (macOS)
         if: runner.os == 'macOS'
         run: brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+      - name: Verify bundled silent clips and expected visual outcomes
+        run: python -I -B -X utf8 examples/browser/verify.py
       - name: Encoded fixtures, local media, audio, durations and frame scans
         shell: bash
         run: |
@@ -148,6 +154,22 @@ jobs:
           python -m pip install --only-binary=:all: numpy==2.5.3
           python -I -B -X utf8 bench/loops/prepare.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements"
           python -I -B -X utf8 bench/loops/cli.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements" "$RUNNER_TEMP/observed"
+      - name: Compare the experimental seam measurements with a frozen 640 reference
+        if: needs.recordings.result == 'success'
+        shell: bash
+        run: |
+          moon build review/probe --target js --release --deny-warn
+          python -I -B -X utf8 bench/scale/measure.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" --group D29
+          python -I -B -X utf8 bench/scale/measure.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" --program _build/js/release/build/review/probe/probe.js --oracle "$RUNNER_TEMP/measurements/oracle.json" --output "$RUNNER_TEMP/scale-review.json"
+      - uses: actions/upload-artifact@v7
+        if: needs.recordings.result == 'success'
+        with:
+          name: scale-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/reference640.json
+            ${{ runner.temp }}/scale-review.json
+          retention-days: 14
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         if: needs.recordings.result == 'success'
         with:

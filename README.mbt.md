@@ -1,10 +1,12 @@
 # FrameGate · Video delivery checks
 
-[Live demo · 在线试用](https://mkcorl.github.io/framegate/) · [原生 CLI](NATIVE.md) · [Creator guide](CREATORS.md) · [Mooncakes](https://mooncakes.io/docs/MKcorl/framegate) · [Reproduce the evidence](EVIDENCE.md)
+[Live demo · 在线试用](https://mkcorl.github.io/framegate/) · [0.5.1 release](https://github.com/MKcorl/framegate/releases/tag/v0.5.1) · [Mooncakes](https://mooncakes.io/docs/MKcorl/framegate) · [原生 CLI](NATIVE.md) · [Creator guide](CREATORS.md) · [Reproduce the evidence](EVIDENCE.md)
 
 Check short videos, AI animation and looping artwork before delivery. FrameGate flags short picture tracks, nearly static shots, visible end-to-start changes and profile mismatches. Files stay on your device. Try the three silent examples in the browser. Its 30 samples can miss brief defects. Use the native CLI for full scans.
 
-**This branch is the 0.5.1 candidate.** The [published 0.5.0 release](https://github.com/MKcorl/framegate/tree/v0.5.0) remains available. The candidate adds offline guard summaries and builds the [offline viewer](web/README.md) in MoonBit. The decision rules and v1/v2 replay formats are unchanged.
+**FrameGate 0.5.1 is released.** To add the library to a MoonBit project, run `moon add MKcorl/framegate@0.5.1`. For the CLI, use the [source for v0.5.1](https://github.com/MKcorl/framegate/tree/v0.5.1) and the commands below.
+
+The [product checks](https://github.com/MKcorl/framegate/actions/runs/52966282417) and [research workflow](https://github.com/MKcorl/framegate/actions/runs/52966282508) passed on Windows, Linux and macOS for release commit `5a820c6` on main. All three systems tested a local package built from that commit. After publication, a clean Windows installation from Mooncakes verified all 149 files, ran both README examples and eight API tests on each of four targets, and built the native CLI from the downloaded ZIP.
 
 ## Native CLI
 
@@ -55,7 +57,7 @@ The library includes `analyze_gray(raw, width, height)`. It returns the same wit
 
 To test the library offline with Node 22.3+ available for the JS target, run `moon run tools/consume/cli --target native --release --deny-warn -- local` from this checkout. It tests an extracted package in an independent workspace. See the [consumer tests](scripts/consumer/api_test.mbt.in) for `audit_motion`, `analyze_gray` and version-aware replay.
 
-For the stable library, run `moon add MKcorl/framegate@0.5.0`. Add `"MKcorl/framegate" @fg,` and `"MKcorl/framegate/review" @review,` inside the import block of moon.pkg. Put these tests in a file ending in `_test.mbt` and run `moon test`. Neither example needs FFmpeg.
+After installing 0.5.1, add `"MKcorl/framegate" @fg,` and `"MKcorl/framegate/review" @review,` inside the import block of moon.pkg. Put these tests in a file ending in `_test.mbt` and run `moon test`. Neither example needs FFmpeg.
 
 ```moonbit nocheck
 ///|
@@ -90,9 +92,20 @@ Use `audit(probe, frames, profile)` for typed contracts or `audit_json(text)` fo
 
 The library runs on Native, JS, Wasm and Wasm-GC. The Node collector uses the JS target. The scanner benchmarks and full CLI timings measure different workloads. To create a local JS runtime ZIP from source, set MOON_HOME to the toolchain root containing lib/core, then run `moon run tools/build/cli --target native --release --deny-warn -- portable FrameGate.zip` with a fresh filename.
 
-The build and package tools use the experimental `moonbitlang/core/archive/zip` API in the tested toolchain. Run package tests only on trusted sources, as these compile and execute code. The [product workflow](.github/workflows/stable_check.yml) also checks fresh installations of 0.4.0 and 0.5.0. To repeat the stable check with Git on PATH and network access, run `moon run tools/consume/cli --target native --release --deny-warn -- published --release 0.5.0`.
+Version 0.5.1 adds offline guard summaries. Import `"MKcorl/framegate/delivery" @delivery,`, start with `@delivery.GuardSummary::empty()` and apply `add_line` once per JSONL record. Stop on `None`. This release also builds the [offline viewer](web/README.md) with MoonBit. The decision rules and v1/v2 replay formats are unchanged.
 
-The candidate also exports `"MKcorl/framegate/delivery" @delivery,`. Start with `@delivery.GuardSummary::empty()` and apply `add_line` once per JSONL record. Stop on `None`. Use the local consumer check above until this version ships. Only after publication will `moon add MKcorl/framegate@0.5.1` install the new API.
+### Verify the published package
+
+Start in a clean copy of [tag v0.5.1](https://github.com/MKcorl/framegate/tree/v0.5.1). The tag and the registry ZIP retain their original README text. This corrected guide on main changes the file hashes, so generate the expected receipt **from the tag**. Use a fresh output path, Node 22.3+ for the JS target, Git and network access for the second command. Run package tests only on trusted sources. The build and package tools use the experimental `moonbitlang/core/archive/zip` API.
+
+```sh
+moon run tools/consume/cli --target native --release --deny-warn -- local --output ../v051-receipt.json
+moon run tools/consume/cli --target native --release --deny-warn -- published --expected ../v051-receipt.json
+```
+
+The second command installs 0.5.1 in a fresh `MOON_HOME`, compares the package members with the receipt and runs the tests on Native, JS, Wasm and Wasm-GC.
+
+**Historical checks.** The [product workflow](.github/workflows/stable_check.yml) also tests installations of 0.4.0 and 0.5.0. See the [0.5.0 three-platform installation run](https://github.com/MKcorl/framegate/actions/runs/52937510941). To repeat that older check, run `moon run tools/consume/cli --target native --release --deny-warn -- published --release 0.5.0`.
 
 ## Scope
 

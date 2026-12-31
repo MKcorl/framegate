@@ -3,6 +3,41 @@
 let vision_bytes : Int32 = 900 * 160 * 90
 
 ///|
+/// Flag disagreements, never override the profile or mutate its findings.
+/// A short pulse may supply *two* large first-relative differences, enough
+/// to satisfy the historical motion test without any supported translation.
+fn vision_review(
+  result : @vision.Inspection,
+  profile : @lib.Profile,
+  audit : @lib.Report,
+) -> Array[String] {
+  let reasons = []
+  if profile.motion_min > 0.0 && audit.motion_delta is Some(peak) {
+    let below = audit.findings.any(f => {
+      f.code == "frame.motion" || f.code == "frame.isolated"
+    })
+    let moves = result.motion.sustained_local_motion
+    if below && moves {
+      reasons.push("subthreshold_translation")
+    } else if !below &&
+      !moves &&
+      peak >= profile.motion_min &&
+      result.light.peak_offset >= profile.motion_min &&
+      result.light.second_residual < profile.motion_min &&
+      result.light.light_steps > 0 {
+      reasons.push("possible_light_only")
+    }
+  }
+  if profile.seam_max > 0.0 &&
+    audit.seam_delta is Some(delta) &&
+    delta <= profile.seam_max &&
+    result.shape.suspect {
+    reasons.push("local_seam")
+  }
+  reasons
+}
+
+///|
 /// Use the very same gray buffer as the strict motion scan. Diagnostics never
 /// replace a contract decision or grant a second chance to a rejected file.
 fn vision_decision(
@@ -35,6 +70,7 @@ fn vision_decision(
     raise Failure("Vision inspection unavailable")
   }
   row["vision"] = Json(result)
+  row["review_reasons"] = Json(vision_review(result, profile, audit))
   if audit.passed {
     Allow
   } else {
@@ -60,6 +96,7 @@ async fn vision_batch(
         "replayable": false,
         "audit": @json.null,
         "vision": @json.null,
+        "review_reasons": @json.null,
       }
       let action : @review.Handoff = try {
         guard !expanded.is_empty() else {

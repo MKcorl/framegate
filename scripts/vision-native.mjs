@@ -21,11 +21,13 @@ function verify(exe, root) {
       check(r.schema === 'framegate.vision.v1' && r.strict === true && r.replayable === false &&
             r.file === basename(r.file) && r.passed === (r.action === 'allow'), 'vision envelope');
       if (r.action === 'unassessed') {
+        same(r.review_reasons, null, 'unavailable media cannot be cleared for review');
         check(r.vision === null && typeof r.error === 'string' && r.error.length &&
               !r.error.includes(basename(root)), 'missing or private media error');
         continue;
       }
       check(r.passed === r.audit.passed && r.file === r.audit.file && !('error' in r), 'audit disagreement');
+      check(Array.isArray(r.review_reasons), 'missing review list');
       const {light, shape, motion} = r.vision;
       check(light.frames === motion.frames && motion.steps === motion.frames-1 &&
             shape.steps === Math.min(motion.steps, 6) &&
@@ -49,6 +51,7 @@ function verify(exe, root) {
   const [advisory] = inspect(off, [cutFile], ['allow']);
   same(advisory.audit, original(off, [cutFile], 0)[0], 'disabled visual rules');
   same(advisory.vision, cut.vision, 'diagnostic depends on profile');
+  same(advisory.review_reasons, [], 'disabled checks raised concerns');
 
   // The native MPEG-4 encoder avoids any dependency on an external codec library.
   const custom = file('clips.json');
@@ -74,6 +77,31 @@ function verify(exe, root) {
   same([boundaries[1].audit, boundaries[2].audit, boundaries[4].audit],
        [prior[0], prior[1], prior[3]], 'changed full scans');
   same(prior[2].scan.count, 901, 'vision cap leaked into existing CLI');
+
+  // The legacy motion rule can admit two bright frames and miss small,
+  // sustained translation. Preserve decisions while exposing the conflict.
+  function control(name, paint) {
+    const data = Buffer.alloc(12*14400, 40);
+    for (let t=0; t<12; t++) paint(data.subarray(14400*t, 14400*(t+1)), t);
+    return encode(name+'.mp4',
+      ['-f','rawvideo','-s','160x90','-pix_fmt','gray','-r','30','-i','-'], data);
+  }
+  const controls = [
+    control('double-light', (frame,t) => { if (t===4 || t===5) frame.fill(96); }),
+    control('translate', (frame,t) => {
+      const left = 36 + Math.min(t,11-t);
+      for(let y=24; y<36; y++) frame.fill(190,y*160+left,y*160+left+12);
+    }),
+    control('tile-cut', (frame,t) => {
+      if(t>=6) for(let y=15; y<25; y++) frame.fill(190,y*160+8,y*160+18);
+    }),
+  ];
+  const checked = inspect(custom, controls, ['allow','reject','reject']);
+  same(checked.map(r=>r.review_reasons),
+    [['possible_light_only'],['subthreshold_translation'],['local_seam']], 'review hints');
+  same(checked.map(r=>r.audit),original(custom, controls, 2),'review changed contract');
+  same(inspect(off, controls, ['reject','reject','reject']).map(r=>r.review_reasons),
+    [[],[],[]],'disabled signals raised concerns');
 
   // Early EOF can be a decoder failure or a successful decode of a truncated track.
   const {packets} = JSON.parse(run(['ffprobe','-v','error','-show_entries','packet=pos',

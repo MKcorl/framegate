@@ -21,9 +21,13 @@ Use the [reproduction guide](vision.md). Each entry below is **false alarms / ne
 
 **Portability.** On Windows, native, JS, Wasm and Wasm GC release builds matched on every input hash and output value (38 + 24 + 105 rows). The product workflow checks the two synthetic suites against pinned result digests. The research workflow records host-specific FFmpeg hashes because different decoders or scalers may produce different samples. Neither experiment measures a language advantage.
 
+## Encoded conflicts
+
+The native integration test encodes three additional cases. A uniform two-frame brightening passes the old motion check and gets `possible_light_only`. A small translating square still fails and gets `subthreshold_translation`. A small local cut below the global seam threshold gets `local_seam`. The tests compare every audit with strict scan output and check that disabled rules raise no flags. This identifies reasons for human inspection. It does not repair automatic false passes or false rejections.
+
 ## End-to-end cost
 
-Windows x64, moonc 1.0.0-rc3, MSVC release. One excluded warm-up per arm and workload. Twelve timed repetitions on the bundled samples use balanced order. Values in milliseconds are p50 / nearest-rank p95, including CLI launch, file I/O and external processes. The help command excludes FFmpeg.
+Local measurements below refer to [8000d78](https://github.com/MKcorl/framegate/commit/8000d788613feef8c4ad199bf182d96538f001b4), before adding the CLI review list. For the current revision use the per-host `vision-*` workflow artifacts. Windows x64, moonc 1.0.0-rc3, MSVC release. One excluded warm-up per arm and workload. Twelve timed repetitions on the bundled samples use balanced order. Values in milliseconds are p50 / nearest-rank p95, including CLI launch, file I/O and external processes. The help command excludes FFmpeg.
 
 | Task | Released 0.5.1 | Candidate, unchanged entry | Candidate, added diagnostics |
 | --- | ---: | ---: | ---: |

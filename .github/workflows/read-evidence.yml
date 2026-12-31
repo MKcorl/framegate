@@ -1,0 +1,59 @@
+name: Compare evidence readers on macOS
+on:
+  push:
+    branches: [verification/v0.5.0]
+    paths:
+      - verification/pipe.py
+      - verification/ready.cjs
+      - .github/workflows/read-evidence.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contrast:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: tests
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: a47be6e850c1a07b356267aafe373f0f2923361a
+          path: prior
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 6517a5feee1d19ae74f0c0eced2df6831df0f4b3
+          path: candidate
+      - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare both unmodified verifiers
+        run: |
+          node --version
+          moon version --all
+          (cd prior && git rev-parse HEAD && moon build --target js)
+          (cd candidate && git rev-parse HEAD && moon build --target js && python scripts/build-native.py)
+          brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg
+          python -m pip install --only-binary=:all: numpy==2.5.3
+      - uses: actions/download-artifact@v8
+        with:
+          name: cc0-loops
+          path: ${{ runner.temp }}/loop-media
+          run-id: 52929000618
+          github-token: ${{ github.token }}
+      - name: Recheck all hashes and two writers on the native v2 cohort
+        working-directory: candidate
+        run: |
+          python -I -B -X utf8 bench/loops/prepare.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements"
+          python -I -B -X utf8 bench/loops/cli.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements" "$RUNNER_TEMP/observed"
+          node scripts/replay-stream.mjs
+      - name: Actual CLI repeats and direct blocking or nonblocking input
+        run: python -I -B -X utf8 tests/verification/pipe.py "$RUNNER_TEMP/observed/evidence.jsonl" prior candidate

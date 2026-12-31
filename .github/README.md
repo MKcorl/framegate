@@ -4,6 +4,8 @@
 
 交付一批 AI 动效、循环海报或短视频前，先找出画面时长不足、疑似静帧、首尾跳变和格式不符的文件。FrameGate 读取本地素材，按交付配置生成报告。原生 CLI 可以逐帧扫描，普通模式还能导出可回放的 JSONL 证据。
 
+**当前分支试验**　[原生视觉复核与实测结果](../docs/vision.md) 包含全局亮度、局部结构接缝和持续运动分析。从本分支编译后使用 `--inspect-vision`。正式 0.5.1 和在线演示仍沿用原有功能。
+
 **0.5.1 已正式发布。** 在 MoonBit 项目中运行 `moon add MKcorl/framegate@0.5.1` 安装库。只想试用时，打开[在线演示](https://mkcorl.github.io/framegate/)，依次选择循环、静止和断缝，也可以拖入本地短片。网页只抽取 30 个时间点，可能漏掉闪帧或真实末帧。核对轨道、音频、时长与全片解码请使用 CLI。
 
 发布提交 `5a820c6` 的 [main 产品 CI](https://github.com/MKcorl/framegate/actions/runs/52966282417) 和[研究 CI](https://github.com/MKcorl/framegate/actions/runs/52966282508) 均已通过。Windows、Linux、macOS 测试了同一提交构建的本地包。发布后另在 Windows 上使用空的 `MOON_HOME` 从 Mooncakes 安装 0.5.1，核对全部 149 个文件，运行四后端 API 和文档示例，并从下载包编译原生 CLI。

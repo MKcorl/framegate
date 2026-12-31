@@ -8,6 +8,8 @@ Check short videos, AI animation and looping artwork before delivery. FrameGate 
 
 The [product checks](https://github.com/MKcorl/framegate/actions/runs/52966282417) and [research workflow](https://github.com/MKcorl/framegate/actions/runs/52966282508) passed on Windows, Linux and macOS for release commit `5a820c6` on main. All three systems tested a local package built from that commit. After publication, a clean Windows installation from Mooncakes verified all 149 files, ran both README examples and eight API tests on each of four targets, and built the native CLI from the downloaded ZIP.
 
+**Source branch preview.** See [visual diagnostics and measurements](docs/vision.md) for `--inspect-vision`. Build this checkout to try it. The published 0.5.1 package and online demo retain their original behavior.
+
 ## Native CLI
 
 Use moonc ≥ 1.0.0-rc3 with core/async and a C compiler. On Windows use an x64 MSVC developer prompt with the Windows SDK and replace `./dist/framegate` with `.\dist\framegate.exe`. At runtime the CLI needs FFmpeg with libx264 and ffprobe on PATH. The native build and CLI need neither Python nor Node. The product checks use Node for interoperability. Only the [separate research workflow](EVIDENCE.md) needs Python and NumPy.

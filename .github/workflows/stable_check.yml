@@ -1,7 +1,7 @@
 name: check
 on:
   push:
-    branches: [main, feature/zero-python-0.5.1]
+    branches: [main, feature/zero-python-0.5.1, feature/vision-0.5.2]
   pull_request:
 permissions:
   contents: read
@@ -34,7 +34,7 @@ jobs:
         run: |
           for target in native js wasm wasm-gc; do
             moon check --target "$target" --deny-warn
-            for pkg in . review delivery tools/browser tools/build tools/consume tools/mp4 tools/samples; do
+            for pkg in . review delivery vision tools/vision tools/browser tools/build tools/consume tools/mp4 tools/samples; do
               moon test "$pkg" --target "$target" --deny-warn
               moon test "$pkg" --target "$target" --release --deny-warn
             done
@@ -99,7 +99,34 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then exe=dist/framegate.exe; fi
           node scripts/native-creator.mjs "$exe"
           node scripts/native-parity.mjs "$exe"
+          node scripts/vision-native.mjs "$exe"
       - name: Native process limits and cancellation
         run: moon test cmd/native --target native --deny-warn
       - name: Run the documented native demo
         run: ./dist/framegate --demo
+      - name: Cross-check frozen vision controls on all four release targets
+        shell: bash
+        run: |
+          node scripts/vision-check.mjs > "$RUNNER_TEMP/vision-controls.json"
+          node -e "const r=require(process.argv[1]); console.log('VISION_CONTROLS',r.observations.length,r.digest)" "$RUNNER_TEMP/vision-controls.json"
+      - uses: actions/checkout@v4
+        with:
+          ref: 5a820c605b882c4b48108709ba41ee5ef5b4b6e5
+          path: .baseline-051
+          persist-credentials: false
+      - name: Build the released CLI on this runner
+        working-directory: .baseline-051
+        run: moon run tools/build/cli --target native --release --deny-warn
+      - name: Verify byte parity and benchmark strict audits with and without diagnostics
+        shell: bash
+        run: |
+          node scripts/vision-bench.mjs .baseline-051/dist/framegate dist/framegate --rounds 12 > "$RUNNER_TEMP/vision-bench.json"
+          node scripts/vision-bench.mjs --verify "$RUNNER_TEMP/vision-bench.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vision-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/vision-controls.json
+            ${{ runner.temp }}/vision-bench.json
+          retention-days: 14
+          if-no-files-found: error

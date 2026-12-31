@@ -1,7 +1,7 @@
 name: validation
 on:
   push:
-    branches: [main, feature/zero-python-0.5.1]
+    branches: [main, feature/zero-python-0.5.1, feature/vision-0.5.2]
   pull_request:
 permissions:
   contents: read
@@ -111,6 +111,11 @@ jobs:
         with:
           name: cc0-loops
           path: ${{ runner.temp }}/loop-media
+      - name: Compare vision diagnostics on the separate 21-source set
+        shell: bash
+        run: |
+          node scripts/vision-check.mjs "$RUNNER_TEMP/loop-media" bench/loops/manifest.json > "$RUNNER_TEMP/vision-field.json"
+          node -e "const r=require(process.argv[1]); console.log('VISION_FIELD',r.observations.length,r.digest)" "$RUNNER_TEMP/vision-field.json"
       - name: Independently decode 29 originals on this host and test both CLI writers
         shell: bash
         run: |
@@ -163,6 +168,7 @@ jobs:
           path: |
             ${{ runner.temp }}/reference640.json
             ${{ runner.temp }}/scale-review.json
+            ${{ runner.temp }}/vision-field.json
             ${{ runner.temp }}/guard-*.json
           retention-days: 14
           if-no-files-found: error

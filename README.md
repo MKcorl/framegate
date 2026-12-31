@@ -17,7 +17,7 @@ The native strict full scan can share a single FFmpeg decode across all mapped v
 Two optional native JSONL modes retain the original verdict in `audit`. Read the **top-level** `passed` and `action`. Only `allow` permits automatic handoff. `review` requests human inspection. `reject` and `unassessed` also block automatic delivery. These additional reports cannot be replayed as ordinary v1/v2 evidence.
 
 - `--guard-seam` adds a 320×180 endpoint check to the original 160×90 strict full scan. A formerly passing file that fails the second ceiling goes to review.
-- `--guard-motion` also rechecks a motion-only refusal. Both finer scales (320×180 and 640×360) must meet the unchanged motion floor on the same three consecutive frames relative to frame zero. All seam checks must pass. A recovered pass includes `motion.confirmed` and retains `audit.passed: false`. The input must remain unchanged through all passes. Noise, flicker or brightness shifts can mimic motion. Review playback for final acceptance.
+- `--guard-motion` also rechecks a motion-only refusal. Both finer scales (320×180 and 640×360) must meet the unchanged motion floor on the same three consecutive frames relative to frame zero. All seam checks must pass. The triple must span at least one nominal frame interval by decoded PTS and contain a common adjacent change strictly above 0.1% at both scales. A recovered pass includes `motion.confirmed` and retains `audit.passed: false`. The input must remain unchanged through all passes. Noise, flicker or brightness shifts can mimic motion. Review playback for final acceptance.
 
 ### Reproduce the experiments · 复算实验
 

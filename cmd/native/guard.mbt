@@ -142,7 +142,15 @@ async fn guard_batch(
           motion_only(audit) &&
           audit.seam_delta == Some(r.at160.delta) {
           try {
-            let proof = confirm_file(file, pair, profile.motion_min)
+            let (proof, activity) = confirm_file(
+              file,
+              pair,
+              profile.motion_min,
+              profile.fps,
+            )
+            if activity is Some(support) {
+              row["activity"] = Json(support)
+            }
             row["motion"] = Json(proof)
             if proof.confirmed {
               Allow

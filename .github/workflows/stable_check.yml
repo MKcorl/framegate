@@ -178,6 +178,7 @@ jobs:
           python -I -B -X utf8 bench/guard/controls.py > "$RUNNER_TEMP/guard-controls.json"
           python -I -B -X utf8 bench/motion/controls.py > "$RUNNER_TEMP/guard-motion.json"
           python -I -B -X utf8 bench/motion/ablate.py "$RUNNER_TEMP/guard-motion.json"
+          python -I -B -X utf8 bench/motion/challenge.py --candidate "dist/framegate$ext" > "$RUNNER_TEMP/guard-activity.json"
           python -I -B -X utf8 bench/guard/field.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" "$RUNNER_TEMP/scale-review.json" "dist/framegate$ext" "$RUNNER_TEMP/guard-field.json" --oracle "$RUNNER_TEMP/measurements/oracle.json" --check-probe
           python -I -B -X utf8 bench/motion/recordings.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/guard-field.json" "$RUNNER_TEMP/guard-routing.json"
       - uses: actions/checkout@v4

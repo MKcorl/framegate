@@ -50,7 +50,9 @@ let result = @review.review_seam(
 
 1. 对 3 至 2,330 帧的同一视频轨，分别按 320×180 和 640×360 解码为紧密排列的 8 位灰度平面。从第 2 帧起，对每帧调用 `@review.motion_sad(first, plane)`，按显示顺序各存一组整数。首帧本身不入列。长度不符时返回 `None`。
 2. 调用 `pair.confirm_motion(scores320, scores640, profile.motion_min)`。要求两组等长、数值合法、320 档末项与接缝测量相同、运动下限在 (0, 1] 内。原生入口还核对帧数及 320 档首尾像素。无效输入返回 `None`，不得据此放行。
-3. 返回的 `MotionConfirmation` 在两档**同一段连续至少三帧**都达到原运动下限，且 640 档接缝不高于原上限时，才有 `confirmed = true`。这时原生入口可以给出 `action = allow`，仍保留 `audit.passed = false`。两组分开各有三帧达标并不充分。
+3. 返回的 `MotionConfirmation` 在两档**同一段连续至少三帧**都达到原运动下限，且 640 档接缝不高于原上限时，才有 `confirmed = true`。这只验证相对首帧的变化。冻结在同一张纹理图上也可能满足。
+4. 再计算各档相邻帧的 `motion_sad(previous, plane)`。每档用 `MotionTrace` 保存相对首帧的 `from_first` 和相对前帧的 `adjacent` 两组等长整数。调用 `@review.check_activity(small, large, pts_seconds, profile.fps, profile.motion_min)`，传入含首帧的严格递增显示时间序列。首尾相隔至少一个标称帧间隔的达标三帧中，至少一次相邻变化须在两档同时严格大于 0.1%。缺失时间戳或无效证据不能放行。
+5. 取同一段视频返回的 `Some(activity)`，用 `proof.with_activity(activity)` 更新确认结果。原生入口仅在最终 `confirmed` 为真时恢复放行，仍保留 `audit.passed = false`。顶层 `activity.start` 是最早合格窗口的首帧号，`step_end` 是其中首次共同活跃步的后一帧号，`span_seconds` 为窗口首末 PTS 之差。`supported = false` 时这些字段为零。普通拒绝和原来就通过的记录无需产生这项证据。
 
 `at320` 和 `at640` 中的 `peak`、`second`、`seam` 是原始整数和，归一化时分母分别为 14,688,000 和 58,752,000。`longest` 和 `start` 是单档最长达标段的长度及起点，`joint_longest` 和 `joint_start` 对应两档同时达标的区间。帧号从 0 开始，并列取最早，没有达标帧时长度和起点均为 0。单档 `@review.motion320(raw, motion_min)` 可直接从连续的 320×180 灰度帧计算统计。
 

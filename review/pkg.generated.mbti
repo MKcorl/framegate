@@ -7,6 +7,8 @@ import {
 }
 
 // Values
+pub fn check_activity(MotionTrace, MotionTrace, Array[Double], Double, Double) -> Activity?
+
 pub fn motion320(Bytes, Double) -> MotionRun?
 
 pub fn motion_sad(Bytes, Bytes) -> Int32?
@@ -16,6 +18,16 @@ pub fn review_seam(Bytes, Bytes, Bytes, Bytes, Double) -> SeamReview?
 // Errors
 
 // Types and methods
+#derive(@json.ToJson)
+pub struct Activity {
+  supported : Bool
+  start : Int32
+  step_end : Int32
+  span_seconds : Double
+  step320 : Int32
+  step640 : Int32
+}
+
 #derive(Eq)
 pub(all) enum Handoff {
   Allow
@@ -35,6 +47,7 @@ pub struct MotionConfirmation {
   joint_start : Int32
   confirmed : Bool
 }
+pub fn MotionConfirmation::with_activity(Self, Activity) -> Self
 
 #derive(Eq, @debug.Debug, @json.ToJson)
 pub struct MotionRun {
@@ -43,6 +56,11 @@ pub struct MotionRun {
   seam : Int32
   longest : Int32
   start : Int32
+}
+
+pub(all) struct MotionTrace {
+  from_first : Array[Int32]
+  adjacent : Array[Int32]
 }
 
 #derive(Eq)

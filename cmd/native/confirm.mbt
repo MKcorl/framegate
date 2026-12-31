@@ -21,13 +21,13 @@ fn motion_only(audit : @lib.Report) -> Bool {
 
 ///|
 /// Consume raw chunks without buffering hundreds of MiB of video.
-/// One frame is assembled at a time. The first plane is retained to compute
-/// SAD, and the two 320 endpoints are checked against the strict decode.
+/// One frame is assembled at a time. Retain first and previous planes for
+/// SAD, and compare both 320 endpoints against the strict decode.
 async fn fine_scores(
   file : String,
   pair : VerifiedEndpoints,
   width : Int32,
-) -> Array[Int32] {
+) -> @review.MotionTrace {
   guard (width == 320 || width == 640) && pair.count >= 3 && pair.count <= 2330 else {
     fail("Invalid motion geometry")
   }
@@ -35,8 +35,10 @@ async fn fine_scores(
   let size = width * height
   let filter = "scale=\{width}:\{height}:flags=area,format=gray"
   let scores : Array[Int32] = []
+  let steps : Array[Int32] = []
   let buffer = Buffer()
   let mut first = b""
+  let mut previous = b""
   let mut index = 0
   fn consume(data : BytesView) -> Unit raise {
     let mut offset = 0
@@ -61,7 +63,12 @@ async fn fine_scores(
             fail("Invalid motion frame")
           }
           scores.push(sad)
+          guard @review.motion_sad(previous, plane) is Some(step) else {
+            fail("Invalid adjacent frame")
+          }
+          steps.push(step)
         }
+        previous = plane
         index += 1
       }
     }
@@ -95,7 +102,33 @@ async fn fine_scores(
   guard index == pair.count && buffer.is_empty() else {
     fail("Incomplete motion confirmation")
   }
-  scores
+  { from_first: scores, adjacent: steps, }
+}
+
+///|
+/// Use decoded presentation timestamps. Packet order can differ and
+/// neither nominal nor average frame rate proves actual spacing.
+async fn frame_times(file : String, pair : VerifiedEndpoints) -> Array[Double] {
+  let data = probe_json([
+    "-select_streams",
+    pair.index.to_string(),
+    "-show_entries",
+    "frame=pts_time",
+    "-of",
+    "json",
+    file,
+  ])
+  guard get(data, "frames") is Array(frames) && frames.length() == pair.count else {
+    fail("Incomplete presentation timestamps")
+  }
+  let times : Array[Double] = []
+  for frame in frames {
+    guard number(get(frame, "pts_time")) is Some(t) else {
+      fail("Missing frame timestamp")
+    }
+    times.push(t)
+  }
+  times
 }
 
 ///|
@@ -103,11 +136,23 @@ async fn confirm_file(
   file : String,
   pair : VerifiedEndpoints,
   minimum : Double,
-) -> @review.MotionConfirmation {
+  fps : Double,
+) -> (@review.MotionConfirmation, @review.Activity?) {
   let fine = fine_scores(file, pair, 320)
   let detail = fine_scores(file, pair, 640)
-  guard pair.comparison.confirm_motion(fine, detail, minimum) is Some(proof) else {
+  guard pair.comparison.confirm_motion(
+      fine.from_first,
+      detail.from_first,
+      minimum,
+    )
+    is Some(proof) else {
     fail("Inconsistent motion confirmation")
   }
-  proof
+  guard proof.confirmed else { return (proof, None) }
+  let pts = frame_times(file, pair)
+  guard @review.check_activity(fine, detail, pts, fps, minimum)
+    is Some(activity) else {
+    fail("Invalid activity or presentation timestamps")
+  }
+  (proof.with_activity(activity), Some(activity))
 }

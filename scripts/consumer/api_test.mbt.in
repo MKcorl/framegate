@@ -134,6 +134,20 @@ test "pair measurements and seam review are available to external callers" {
   let b = [1468800, 1468800, 1468800, 0]
   let both = aligned.confirm_motion(a, b, 0.025).unwrap()
   assert_true(both.confirmed)
+  let small : @review.MotionTrace = {
+    from_first: a, adjacent: [367200, 0, 20000, 367200],
+  }
+  let large : @review.MotionTrace = {
+    from_first: b, adjacent: [1468800, 0, 80000, 1468800],
+  }
+  let active = @review.check_activity(
+    small, large, [0.0, 0.1, 0.2, 0.3, 0.4], 10.0, 0.025,
+  ).unwrap()
+  let pulse = @review.check_activity(
+    small, large, [0.0, 0.1, 0.101, 0.102, 0.4], 10.0, 0.025,
+  ).unwrap()
+  assert_true(both.with_activity(active).confirmed)
+  assert_false(both.with_activity(pulse).confirmed)
   assert_eq(both.joint_start, 1)
   assert_eq(both.joint_longest, 3)
   assert_true(s.confirm_motion(a, b, 0.025) is None)

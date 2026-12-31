@@ -18,6 +18,8 @@ This branch identifies itself as `0.5.0-alpha.1` and has not been published to M
 - [Seam sensitivity](bench/scale/README.md) compares two resolutions against a fixed 640×360 measurement. Only the development set had disagreements. No human accuracy claim.
 - [Kernel timings and raw logs](bench/grid/README.md) include the failed grid specialization. Run `python -I -B -X utf8 bench/grid/verify.py` to replay 1,260 processes from saved measurements without timing them again. Four MoonBit targets agreed. The handwritten C and Node programs were faster on this workload.
 
+- [Matched process order and C allocation](bench/paired-alloc/README.md) covers another 510 processes. See [what the comparison measures](bench/ALLOCATION.md), including timing drift.
+
 ## FrameGate 0.4.0
 
 FrameGate checks batches of short video deliveries against a profile. Version 0.4.0 corrects false rejections at the inclusive seam, motion and runner-up limits. It writes v2 evidence and replays existing v1 records with their original rules. Upgrade readers first and retain the original media and reports. See the [migration guide](MIGRATION.md) and [reproducible historical fixtures](scripts/seam-fixtures/README.md). Version 0.3.0 readers cannot replay v2.

@@ -34,7 +34,6 @@ jobs:
           if-no-files-found: error
   check:
     needs: recordings
-    if: "!cancelled()"
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -143,19 +142,16 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - uses: actions/download-artifact@v8
-        if: needs.recordings.result == 'success'
         with:
           name: cc0-loops
           path: ${{ runner.temp }}/loop-media
       - name: Independently decode 29 originals on this host and test both CLI writers
-        if: needs.recordings.result == 'success'
         shell: bash
         run: |
           python -m pip install --only-binary=:all: numpy==2.5.3
           python -I -B -X utf8 bench/loops/prepare.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements"
           python -I -B -X utf8 bench/loops/cli.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements" "$RUNNER_TEMP/observed"
       - name: Verify 11 HD30 controls including a renamed MOV and audio beyond video
-        if: needs.recordings.result == 'success'
         shell: bash
         run: |
           python -I -B -X utf8 examples/hd30/public_controls.py "$RUNNER_TEMP/loop-media/c43188451.webm" > "$RUNNER_TEMP/hd30.json"
@@ -169,14 +165,12 @@ jobs:
           print("HD30 11 controls, 22 checks, 44 replays matched")
           PY
       - name: Compare the experimental seam measurements with a frozen 640 reference
-        if: needs.recordings.result == 'success'
         shell: bash
         run: |
           moon build review/probe --target js --release --deny-warn
           python -I -B -X utf8 bench/scale/measure.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" --group D29
           python -I -B -X utf8 bench/scale/measure.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" --program _build/js/release/build/review/probe/probe.js --oracle "$RUNNER_TEMP/measurements/oracle.json" --output "$RUNNER_TEMP/scale-review.json"
       - uses: actions/upload-artifact@v7
-        if: needs.recordings.result == 'success'
         with:
           name: scale-${{ matrix.os }}
           path: |
@@ -185,7 +179,6 @@ jobs:
           retention-days: 14
           if-no-files-found: error
       - uses: actions/upload-artifact@v7
-        if: needs.recordings.result == 'success'
         with:
           name: observations-${{ matrix.os }}
           path: |
@@ -219,3 +212,5 @@ jobs:
           python -I -B -X utf8 bench/loops/test_review.py
           python -I -B -X utf8 bench/loops/verify.py
           python -I -B -X utf8 bench/grid/verify.py
+          python -I -B -X utf8 bench/paired-alloc/verify.py
+          python -I -B -X utf8 bench/verify_grid_pair.py

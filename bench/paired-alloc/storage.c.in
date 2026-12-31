@@ -1,0 +1,68 @@
+/* Same binary, same scan, distinct result lifetimes. MSVC x64 only. */
+__declspec(noinline) static Result *fg_acquire_heap(void) {
+    return malloc(sizeof(Result));
+}
+__declspec(noinline) static void fg_release_heap(Result *p) {
+    free(p);
+}
+__declspec(noinline) static Result *fg_acquire_static(void) {
+    static Result slot;
+    return &slot;
+}
+__declspec(noinline) static void fg_release_static(Result *p) {
+    (void)p;
+}
+static Result *(*volatile acquire_result)(void) = fg_acquire_static;
+static void (*volatile release_result)(Result *) = fg_release_static;
+
+static void choose_storage(const wchar_t *kind) {
+    if (wcscmp(kind, L"heap") == 0) {
+        acquire_result = fg_acquire_heap;
+        release_result = fg_release_heap;
+    } else if (wcscmp(kind, L"static") != 0) {
+        fail("expected heap or static");
+    }
+}
+
+static void check_allocation(const uint8_t *raw, int n) {
+    static Result control;
+    static double placeholders[TRIALS];
+    invoke(raw, n, 1, &control);
+    Result *sample = acquire_result();
+    if (!sample || sample == &control) fail("allocation check");
+    invoke(raw, n, 1, sample);
+    if (!equal(&control, sample)) fail("wrong output");
+    emit(sample, placeholders);
+    release_result(sample);
+}
+
+__declspec(noinline) static void benchmark(const uint8_t *raw, int n, int fused) {
+    static Result baseline;
+    double us[TRIALS];
+    int64_t construct[TRIALS], release[TRIALS];
+    LARGE_INTEGER hz;
+    if (!QueryPerformanceFrequency(&hz) || hz.QuadPart <= 0) fail("bad QPC frequency");
+    const double scale = 1e6 / (double)hz.QuadPart;
+    invoke(raw, n, fused, &baseline);
+    for (int i = 0; i < TRIALS; ++i) {
+        int64_t start = ticks();
+        Result *sample = acquire_result();
+        if (!sample || sample == &baseline) fail("allocation failed");
+        invoke(raw, n, fused, sample);
+        construct[i] = ticks() - start;
+        if (construct[i] <= 0 || !equal(sample, &baseline)) fail("invalid or unstable trial");
+        start = ticks();
+        release_result(sample);
+        release[i] = ticks() - start;
+        if (release[i] < 0) fail("negative release time");
+        us[i] = (double)(construct[i] + release[i]) * scale;
+    }
+    emit(&baseline, us);
+    printf("{\"hz\":%lld,\"bytes\":%zu,\"construct\":[", (long long)hz.QuadPart, sizeof(Result));
+    for (int i = 0; i < TRIALS; ++i)
+        printf("%s%lld", i ? "," : "", (long long)construct[i]);
+    fputs("],\"release\":[", stdout);
+    for (int i = 0; i < TRIALS; ++i)
+        printf("%s%lld", i ? "," : "", (long long)release[i]);
+    puts("]}");
+}

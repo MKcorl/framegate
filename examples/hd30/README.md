@@ -49,6 +49,8 @@ ffprobe -v error -show_entries format=format_name:format_tags=major_brand -of js
 
 本地实验进一步要求 .mp4 后缀、MP4 格式族、文件头 ftyp 主品牌与 FFprobe 一致，并把主品牌限定为 isom、iso2 至 iso9、mp41、mp42 或 avc1。这是保守的项目筛选范围，可能排除其他合规 MP4，也无法证明文件整体合法。独立容器核查不包含在 0.4.0 的证据回放内。
 
+请对同一份只读副本执行两步检查，交付前复核文件摘要。两次读取之间更换文件会使结论失效。若 FFprobe 无法确认格式，脚本报告 measurement_failed，此时损坏文件和工具故障都可能导致退出码 1。不能把未测出结果的输入算作通过。
+
 ## 离线复现 11 个受控案例
 
 使用 Python 3.10 及以上、带 libx264 的 FFmpeg、FFprobe、Node 和两个已构建的 0.4.0 入口。保持 examples/hd30/ 可写。从项目根目录执行下列命令，参数指向已缓存的 [CC0 画面来源](https://commons.wikimedia.org/wiki/File:Verne-Sch%C3%A4fermeiers_M%C3%BChle.webm)。运行器会按 bench/loops/manifest.json 所列固定 SHA-256 核对来源，不联网取新文件。

@@ -105,7 +105,17 @@ try {
   }
   const observations = rows.map(({id,raw,...expected},i) =>
     ({id,sha256:hash(raw),expected,result:reference[i]}));
-  console.log(JSON.stringify({targets,digest:hash(JSON.stringify(observations)),scores:scores(reference),observations}));
+  const digest = hash(JSON.stringify(observations));
+  // Pin every signal and scalar, including false positives and misses.
+  // FFmpeg version differences can change field pixels, so retain field
+  // input hashes and compare the four targets on each host separately.
+  if (second || !field.length) {
+    const expected = second
+      ? '2a8c34ad9c201e4d3f29c63a7216547f7bcca7a71c639c822acec16b3b69133e'
+      : '89df1048176de6912954b5c4c6f917a5bc3bb166781a884b4bff3a14d2332674';
+    assert.equal(digest,expected,'Frozen diagnostics changed');
+  }
+  console.log(JSON.stringify({targets,digest,scores:scores(reference),observations}));
 } finally {
   rmSync(dir,{recursive:true,force:true,maxRetries:3});
 }

@@ -60,11 +60,6 @@ pub struct ShapeEvidence {
   support : Int32
   tile : Int32
   steps : Int32
-  continuity_break : Bool
-  continuity_reason : String
-  continuity_tile : Int32
-  continuity_delta : Double
-  continuity_reference : Double
 }
 
 // Type aliases

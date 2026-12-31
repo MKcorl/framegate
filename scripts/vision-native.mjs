@@ -69,6 +69,7 @@ function verify(exe, root) {
     ['unassessed','reject','reject','unassessed','reject']);
   same(boundaries.map(r => r.vision?.light.frames), [undefined,3,900,undefined,4], 'frame limits');
   same(boundaries[4].vision.light.flicker_reversals, 1, 'one light reversal');
+  same(boundaries[4].vision.light.cyclic_exposure_pulses, 1, 'one closed pulse');
   const prior = original(custom, [limits[1], limits[2], limits[3], flash], 2);
   same([boundaries[1].audit, boundaries[2].audit, boundaries[4].audit],
        [prior[0], prior[1], prior[3]], 'changed full scans');

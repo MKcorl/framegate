@@ -108,7 +108,9 @@ jobs:
         shell: bash
         run: |
           node scripts/vision-check.mjs > "$RUNNER_TEMP/vision-controls.json"
+          node scripts/vision-check.mjs --holdout > "$RUNNER_TEMP/vision-holdout.json"
           node -e "const r=require(process.argv[1]); console.log('VISION_CONTROLS',r.observations.length,r.digest)" "$RUNNER_TEMP/vision-controls.json"
+          node -e "const r=require(process.argv[1]); console.log('VISION_SECOND',r.observations.length,r.digest)" "$RUNNER_TEMP/vision-holdout.json"
       - uses: actions/checkout@v4
         with:
           ref: 5a820c605b882c4b48108709ba41ee5ef5b4b6e5
@@ -128,5 +130,6 @@ jobs:
           path: |
             ${{ runner.temp }}/vision-controls.json
             ${{ runner.temp }}/vision-bench.json
+            ${{ runner.temp }}/vision-holdout.json
           retention-days: 14
           if-no-files-found: error

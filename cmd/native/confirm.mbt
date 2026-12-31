@@ -108,12 +108,15 @@ async fn fine_scores(
 ///|
 /// Use decoded presentation timestamps. Packet order can differ and
 /// neither nominal nor average frame rate proves actual spacing.
-async fn frame_times(file : String, pair : VerifiedEndpoints) -> Array[Double] {
+async fn frame_times(
+  file : String,
+  pair : VerifiedEndpoints,
+) -> @review.PresentationClock {
   let data = probe_json([
     "-select_streams",
     pair.index.to_string(),
     "-show_entries",
-    "frame=pts_time",
+    "frame=pts:stream=time_base",
     "-of",
     "json",
     file,
@@ -121,14 +124,25 @@ async fn frame_times(file : String, pair : VerifiedEndpoints) -> Array[Double] {
   guard get(data, "frames") is Array(frames) && frames.length() == pair.count else {
     fail("Incomplete presentation timestamps")
   }
+  guard get(data, "streams") is Array([track]) &&
+    get(track, "time_base") is String(base) &&
+    base.split_once("/") is Some((a, b)) else {
+    fail("Invalid stream time base")
+  }
+  let num = @string.parse_double(a) catch {
+    _ => fail("Invalid time numerator")
+  }
+  let den = @string.parse_double(b) catch {
+    _ => fail("Invalid time denominator")
+  }
   let times : Array[Double] = []
   for frame in frames {
-    guard number(get(frame, "pts_time")) is Some(t) else {
+    guard get(frame, "pts") is Number(t, ..) else {
       fail("Missing frame timestamp")
     }
     times.push(t)
   }
-  times
+  { pts: times, num, den, }
 }
 
 ///|

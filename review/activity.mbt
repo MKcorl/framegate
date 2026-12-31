@@ -56,6 +56,35 @@ fn valid_trace(trace : MotionTrace, n : Int32, scale : Int32) -> Bool {
 }
 
 ///|
+/// Presentation timestamps in native stream ticks, including frame zero.
+/// Values must be exact safe integers. One tick lasts num / den seconds.
+pub(all) struct PresentationClock {
+  pts : Array[Double]
+  num : Double
+  den : Double
+}
+
+///|
+fn exact_tick(value : Double) -> Bool {
+  value.abs() <= 9007199254740991.0 && value.trunc() == value
+}
+
+///|
+fn PresentationClock::valid(self : PresentationClock) -> Bool {
+  guard exact_tick(self.num) &&
+    exact_tick(self.den) &&
+    self.num > 0.0 &&
+    self.den > 0.0 else {
+    return false
+  }
+  for i, t in self.pts {
+    guard exact_tick(t) && (i == 0 || t > self.pts[i - 1]) else { return false }
+  }
+  // Bound all subtractions and products before testing any window.
+  exact_tick((self.pts[self.pts.length() - 1] - self.pts[0]) * self.num)
+}
+
+///|
 /// An additional check for motion confirmation, never a standalone pass.
 /// Supply strictly increasing presentation times for every frame including
 /// frame zero. Invalid inputs return None. The temporal activity floor is
@@ -63,11 +92,11 @@ fn valid_trace(trace : MotionTrace, n : Int32, scale : Int32) -> Bool {
 pub fn check_activity(
   small : MotionTrace,
   large : MotionTrace,
-  pts_seconds : Array[Double],
+  clock : PresentationClock,
   fps : Double,
   motion_min : Double,
 ) -> Activity? {
-  let n = pts_seconds.length() - 1
+  let n = clock.pts.length() - 1
   guard n >= 2 &&
     n < 2330 &&
     fps.is_finite() &&
@@ -78,11 +107,7 @@ pub fn check_activity(
     valid_trace(large, n, 58752000) else {
     return None
   }
-  for i, t in pts_seconds {
-    guard t.is_finite() && (i == 0 || t > pts_seconds[i - 1]) else {
-      return None
-    }
-  }
+  guard clock.valid() else { return None }
   let mut run = 0
   for i, a in small.from_first {
     if a.to_double() / 14688000.0 < motion_min ||
@@ -92,16 +117,17 @@ pub fn check_activity(
     }
     run += 1
     if run >= 3 {
-      let span = pts_seconds[i + 1] - pts_seconds[i - 1]
-      guard span.is_finite() && (span * fps).is_finite() else { return None }
-      if span * fps >= 1.0 {
+      // Subtract the exact ticks before division. Compare the requested
+      // binary64 rate with the minimum rate for this span, rounded once.
+      let ticks = (clock.pts[i + 1] - clock.pts[i - 1]) * clock.num
+      if fps >= clock.den / ticks {
         for j in (i - 1)..<(i + 1) {
           if small.adjacent[j] > 14688 && large.adjacent[j] > 58752 {
             return Some({
               supported: true,
               start: i - 1,
               step_end: j + 1,
-              span_seconds: span,
+              span_seconds: ticks / clock.den,
               step320: small.adjacent[j],
               step640: large.adjacent[j],
             })

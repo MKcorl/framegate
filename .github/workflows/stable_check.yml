@@ -108,6 +108,8 @@ jobs:
           done
       - name: Inclusive thresholds, v1 history, v2 decisions and cross-reader failures
         run: python -I -B -X utf8 scripts/seam-test.py
+      - name: Verify large fragmented input and incomplete JSON on the Node replay pipe
+        run: node scripts/replay-stream.mjs
       - name: Creator workflow with local fixtures and evidence replay
         run: node framegate.mjs --demo
       - name: Require real file and directory symlinks in native discovery
@@ -179,6 +181,7 @@ jobs:
           python -I -B -X utf8 bench/motion/controls.py > "$RUNNER_TEMP/guard-motion.json"
           python -I -B -X utf8 bench/motion/ablate.py "$RUNNER_TEMP/guard-motion.json"
           python -I -B -X utf8 bench/motion/challenge.py --candidate "dist/framegate$ext" > "$RUNNER_TEMP/guard-activity.json"
+          python -I -B -X utf8 bench/motion/clock.py --candidate "dist/framegate$ext" > "$RUNNER_TEMP/guard-clock.json"
           python -I -B -X utf8 bench/guard/field.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" "$RUNNER_TEMP/scale-review.json" "dist/framegate$ext" "$RUNNER_TEMP/guard-field.json" --oracle "$RUNNER_TEMP/measurements/oracle.json" --check-probe
           python -I -B -X utf8 bench/motion/recordings.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/guard-field.json" "$RUNNER_TEMP/guard-routing.json"
       - uses: actions/checkout@v4

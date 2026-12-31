@@ -7,7 +7,7 @@ import {
 }
 
 // Values
-pub fn check_activity(MotionTrace, MotionTrace, Array[Double], Double, Double) -> Activity?
+pub fn check_activity(MotionTrace, MotionTrace, PresentationClock, Double, Double) -> Activity?
 
 pub fn motion320(Bytes, Double) -> MotionRun?
 
@@ -61,6 +61,12 @@ pub struct MotionRun {
 pub(all) struct MotionTrace {
   from_first : Array[Int32]
   adjacent : Array[Int32]
+}
+
+pub(all) struct PresentationClock {
+  pts : Array[Double]
+  num : Double
+  den : Double
 }
 
 #derive(Eq)

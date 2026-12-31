@@ -206,3 +206,135 @@ test "shape prioritizes a suspect tile over a larger subthreshold margin" {
   // Tile 1 has no adjacent motion and seam 840/3080, below 0.30.
   assert_true(a.seam - 1.5 * a.neighbor < 840.0 / 3080.0)
 }
+
+///|
+fn shape_track(positions : Array[Int32]) -> ShapeEvidence {
+  let raw = shape_clip(positions.length(), fn(f, x, _) {
+    if x == positions[f] {
+      255
+    } else {
+      0
+    }
+  })
+  analyze_shape(raw).unwrap()
+}
+
+///|
+test "shape continuity keeps the original flag for a smooth five-pixel crossing" {
+  // Across the wrap 34 -> 39 -> 44 -> 49 -> 54. Tile 4 alone was quiet.
+  let a = shape_track([44, 49, 54, 59, 24, 29, 34, 39])
+  assert_true(a.suspect)
+  assert_eq(a.tile, 4)
+  assert_eq(a.neighbor, 0.0)
+  assert_eq(a.seam, 7170.0 / 9250.0)
+  assert_false(a.continuity_break)
+  assert_eq(a.continuity_reason, "none")
+  assert_eq(a.continuity_tile, a.tile)
+  assert_eq(a.continuity_delta, a.seam)
+  assert_true(a.continuity_reference >= a.continuity_delta)
+}
+
+///|
+test "shape continuity sees a jump despite motion two tiles away" {
+  let raw = shape_clip(8, fn(f, x, _) {
+    if x == 14 + f % 2 || x == 34 + f / 4 {
+      255
+    } else {
+      0
+    }
+  })
+  let a = analyze_shape(raw).unwrap()
+  assert_true(a.suspect && a.continuity_break)
+  assert_eq(a.continuity_reason, "jump")
+  assert_eq(a.continuity_tile, 3)
+  assert_eq(a.continuity_delta, 9560.0 / 11800.0)
+  assert_eq(a.continuity_reference, 0.0)
+}
+
+///|
+test "shape continuity detects a turn at identical endpoints only with independent windows" {
+  let a = shape_track([33, 34, 35, 35, 34, 33])
+  assert_false(a.suspect)
+  assert_eq(a.seam, 0.0)
+  assert_true(a.continuity_break)
+  assert_eq(a.continuity_reason, "mirror")
+  assert_eq(a.continuity_tile, 3)
+  assert_eq(a.continuity_delta, 0.0)
+  assert_eq(a.continuity_reference, 9560.0 / 11800.0)
+  for
+    track in [
+      [33, 34, 35, 34, 33], // overlapping windows
+      [33, 34, 35, 31, 32, 33], // keeps moving to the right
+      [33, 34, 34, 34, 34, 33], // single pulse
+      [33, 34, 33, 33, 34, 33], // only two distinct states
+      [33, 33, 33, 33, 33, 33],
+    ] {
+    assert_false(shape_track(track).continuity_break)
+  }
+}
+
+///|
+/// A single stationary stripe excites twenty Sobel responses. Its distance
+/// for levels u and v is max(abs(u-v)-16, 0) / (u+v+80).
+fn shape_levels(levels : Array[Int32]) -> ShapeEvidence {
+  let raw = shape_clip(levels.length(), fn(f, x, _) {
+    if x == 34 {
+      levels[f]
+    } else {
+      0
+    }
+  })
+  analyze_shape(raw).unwrap()
+}
+
+///|
+test "shape continuity requires minimum activity at each end" {
+  let exact = shape_levels([0, 48, 128, 128, 48, 0])
+  assert_eq(exact.continuity_reason, "mirror")
+  assert_eq(exact.continuity_reference, 0.25)
+  assert_false(shape_levels([0, 47, 128, 128, 47, 0]).continuity_break)
+}
+
+///|
+test "shape continuity treats exactly eighty percent as active" {
+  // 1/3 is exactly 80% of 5/12. One extra gray unit makes the second
+  // step too large for the first step to count as an abrupt reversal.
+  for peak in [239, 240, 241] {
+    let a = shape_levels([0, 64, peak, peak, 64, 0])
+    assert_eq(a.continuity_break, peak <= 240)
+  }
+  assert_false(shape_levels([0, 58, 255, 255, 58, 0]).continuity_break)
+}
+
+///|
+test "shape continuity limits mirror mismatch to one quarter of activity" {
+  for peak in [171, 172, 173] {
+    let a = shape_levels([0, 48, 132, peak, 60, 0])
+    assert_eq(a.continuity_break, peak <= 172)
+    if peak == 172 {
+      assert_eq(a.continuity_reference, 0.25)
+      assert_eq(a.continuity_delta, 24.0 / 384.0)
+    }
+  }
+}
+
+///|
+test "shape mirror and original jump can point to separate tiles" {
+  let track = [33, 34, 35, 36, 37, 38, 36, 35, 34, 33]
+  let raw = shape_clip(10, fn(f, x, _) {
+    if x == track[f] || x == 94 + f / 5 {
+      255
+    } else {
+      0
+    }
+  })
+  let a = analyze_shape(raw).unwrap()
+  assert_true(a.suspect)
+  assert_eq(a.tile, 9)
+  assert_eq(a.seam, 9560.0 / 11800.0)
+  assert_eq(a.neighbor, 0.0)
+  assert_eq(a.support, 40)
+  assert_eq(a.steps, 6)
+  assert_eq(a.continuity_reason, "mirror")
+  assert_eq(a.continuity_tile, 3)
+}

@@ -43,11 +43,15 @@ pub fn compare(raw : Bytes) -> Json? {
     "flicker": {
       "mean": Json(mean_reversal(raw)),
       "reversal": Json(v.light.flicker_reversals > 0),
+      "cyclic": Json(
+        v.light.flicker_reversals > 0 || v.light.cyclic_exposure_pulses > 0,
+      ),
     },
     "seam": {
       "v051": Json(endpoint > profile.seam_max),
       "corrected": Json(v.light.seam_residual > profile.seam_max),
       "structure": Json(v.shape.suspect),
+      "continuity": Json(v.shape.continuity_break),
     },
     "motion": {
       "v051": Json(s.second_delta >= profile.motion_min),

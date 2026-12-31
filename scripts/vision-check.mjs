@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
@@ -11,8 +11,16 @@ import { cases } from './vision-cases.mjs';
 
 const hash = raw => createHash('sha256').update(raw).digest('hex');
 const field = process.argv.slice(2);
-assert.ok(!field.length || field.length === 2, 'Usage: node scripts/vision-check.mjs [MEDIA_DIR PINNED_MANIFEST]');
-const rows = field.length ? (await import('./vision-field.mjs')).recordings(...field) : cases();
+const second = field.length === 1 && field[0] === '--holdout';
+assert.ok(!field.length || second || field.length === 2, 'Usage: node scripts/vision-check.mjs [--holdout | MEDIA_DIR PINNED_MANIFEST]');
+const rows = second ? (await import('./vision-holdout.mjs')).cases()
+  : field.length ? (await import('./vision-field.mjs')).recordings(...field) : cases();
+if (second) {
+  const lock = readFileSync(new URL('vision-holdout.lock.json',import.meta.url),'utf8').replaceAll('\r\n','\n');
+  assert.equal(hash(lock),'c53425c3db9e815908f1005aae3b5b4fd49f885b11c3c265dd11f66f454ffc89');
+  assert.deepEqual(rows.map(({id,raw,...labels})=>({id,frames:raw.length/14400,
+    sha256:hash(raw),...labels})), JSON.parse(lock).records);
+}
 assert.equal(new Set(rows.map(r => r.id)).size, rows.length);
 const driver = `
 import {
@@ -55,6 +63,9 @@ function scores(results) {
         stats[(truth === predicted ? 't':'f') + (predicted ? 'p':'n')]++;
         if (truth !== predicted) stats.errors.push(r.id);
       }
+      const negatives = stats.fp + stats.tn, positives = stats.tp + stats.fn;
+      stats.false_positive_rate = negatives ? stats.fp/negatives : null;
+      stats.false_negative_rate = positives ? stats.fn/positives : null;
       summary[axis][name] = stats;
     }
   }

@@ -24,6 +24,7 @@ test "light requires a whole number of 160 by 90 planes from three to nine hundr
   assert_eq(e.light_steps, 0)
   assert_eq(e.flicker_reversals, 0)
   assert_eq(e.flicker_peak, 0.0)
+  assert_eq(e.cyclic_exposure_pulses, 0)
 }
 
 ///|
@@ -44,6 +45,7 @@ test "light max length and alternating full-scale levels" {
   assert_eq(e.light_steps, 899)
   assert_eq(e.flicker_reversals, 898)
   assert_eq(e.flicker_peak, 1.0)
+  assert_eq(e.cyclic_exposure_pulses, 0)
 }
 
 ///|
@@ -85,6 +87,7 @@ test "light step includes 8 levels with three quarters within plus or minus 3" {
     assert_eq(e.peak_step, 8.0 / 255.0)
     assert_eq(e.light_steps, if count >= 10800 { 2 } else { 0 })
     assert_eq(e.flicker_reversals, if count >= 10800 { 1 } else { 0 })
+    assert_eq(e.cyclic_exposure_pulses, if count >= 10800 { 1 } else { 0 })
     let residual = (count - 7201) * 3 + (14400 - count) * 4
     assert_eq(e.peak_residual, residual.to_double() / 3672000.0)
     assert_eq(e.second_residual, 0.0)
@@ -191,5 +194,136 @@ test "light histogram agrees with sorted pixel differences on noisy and clipped 
     let flash = analyze_light(base + shifted + base).unwrap()
     assert_eq(flash.flicker_reversals, expected)
     assert_eq(flash.peak_residual, e.seam_residual)
+  }
+}
+
+///|
+test "light held frames count toward residual peaks and interrupt reversals" {
+  let frame = light_box(30, 32)
+  let held = Bytes::makei(118 * 14400, i => frame[i % 14400])
+  let start = light_box(10, 0)
+  let e = analyze_light(start + held + start).unwrap()
+  assert_eq(e.frames, 120)
+  assert_eq(e.light_steps, 2)
+  assert_eq(e.flicker_reversals, 0)
+  assert_eq(e.peak_residual, (960 * 120).to_double() / 3672000.0)
+  assert_eq(e.second_residual, e.peak_residual)
+  assert_eq(e.seam_offset, 0.0)
+  assert_eq(e.seam_residual, 0.0)
+}
+
+///|
+fn light_pulses(levels : Array[Int32]) -> Int32 {
+  analyze_light(light_sequence(levels)).unwrap().cyclic_exposure_pulses
+}
+
+///|
+test "light bright and dark pulses are invariant under every cyclic rotation" {
+  for background in [0, 255] {
+    for width in 1..<=3 {
+      for start in 0..<9 {
+        let levels = Array::makei(9, i => {
+          if (i + 9 - start) % 9 < width {
+            255 - background
+          } else {
+            background
+          }
+        })
+        assert_eq(light_pulses(levels), 1)
+      }
+    }
+  }
+  assert_eq(
+    light_pulses([100, 100, 120, 100, 100, 100, 80, 80, 100, 100, 100]),
+    2,
+  )
+}
+
+///|
+test "light long switches and symmetric square waves lack a distinct short plateau" {
+  assert_eq(light_pulses([0, 0, 0, 0, 255, 255, 255, 255, 255]), 0)
+  assert_eq(light_pulses([0, 0, 0, 255, 255, 255]), 0)
+  assert_eq(light_pulses([0, 0, 255, 255, 0, 0, 255, 255]), 0)
+  assert_eq(light_pulses([100, 103, 106, 109, 112, 115]), 0)
+}
+
+///|
+test "light closure checks the smaller jump, net drift and total plateau variation" {
+  // Relative tolerance is 4 at 32 levels, falling back to 2 at 8 levels.
+  assert_eq(light_pulses([100, 100, 136, 104, 104, 104]), 1)
+  assert_eq(light_pulses([100, 100, 137, 105, 105, 105]), 0)
+  assert_eq(light_pulses([100, 100, 110, 102, 102, 102]), 1)
+  assert_eq(light_pulses([100, 100, 111, 103, 103, 103]), 0)
+  assert_eq(light_pulses([100, 100, 100, 124, 127, 100, 100, 100]), 1)
+  // Balanced edges, but net drift of 3 exceeds the 2-level tolerance.
+  assert_eq(light_pulses([100, 100, 100, 116, 119, 103, 103, 103]), 0)
+  // No net drift, but 2 + 2 exceeds the allowed movement inside the plateau.
+  assert_eq(
+    light_pulses([100, 100, 100, 100, 124, 126, 124, 100, 100, 100, 100]),
+    0,
+  )
+}
+
+///|
+test "light spatial disagreement interrupts the quiet interior or seam" {
+  let base = light_uniform(100)
+  let a = Bytes::makei(14400, i => if i < 10800 { b'\x78' } else { b'\x64' })
+  let b = Bytes::makei(14400, i => if i < 3600 { b'\x64' } else { b'\x78' })
+  // Each jump covers 75%, but only half the pixels agree across a and b.
+  let interior = analyze_light(base + base + base + a + b + base + base).unwrap()
+  assert_eq(interior.light_steps, 2)
+  assert_eq(interior.cyclic_exposure_pulses, 0)
+  let crossing = analyze_light(b + base + base + base + base + base + a).unwrap()
+  assert_eq(crossing.seam_offset, 0.0)
+  assert_eq(crossing.cyclic_exposure_pulses, 0)
+}
+
+///|
+test "light limitations include boundary switches and uniform shot cuts" {
+  // This is one observed switch, indistinguishable on repeat from a flash.
+  let last = analyze_light(light_sequence([20, 20, 20, 20, 220])).unwrap()
+  assert_eq(last.light_steps, 1)
+  assert_eq(last.flicker_reversals, 0)
+  assert_eq(last.flicker_peak, 0.0)
+  assert_eq(last.cyclic_exposure_pulses, 1)
+  // Two cuts to and from a featureless light shot are equally ambiguous.
+  assert_eq(light_pulses([20, 20, 220, 20, 20]), 1)
+}
+
+///|
+test "light pulse count matches circular run lengths on all 2040 binary sequences of length 3 to 10" {
+  for n in 3..<=10 {
+    for mask in 0..<(1 << n) {
+      let value = FixedArray::makei(n, i => (mask >> i) & 1)
+      let steps = FixedArray::makei(n, i => {
+        255 * (value[i] - value[(i + n - 1) % n])
+      })
+      // Independent oracle: every short constant run strictly shorter
+      // than both neighboring runs is a distinct pulse.
+      let runs : Array[Int32] = []
+      let mut measured = 0
+      for i in 0..<n {
+        if light_pulse_at(steps, i) {
+          measured += 1
+        }
+        if value[i] != value[(i + n - 1) % n] {
+          let mut width = 1
+          while width < n && value[(i + width) % n] == value[i] {
+            width += 1
+          }
+          runs.push(width)
+        }
+      }
+      let mut expected = 0
+      let size = runs.length()
+      for i, width in runs {
+        if width <= 3 &&
+          runs[(i + size - 1) % size] > width &&
+          runs[(i + 1) % size] > width {
+          expected += 1
+        }
+      }
+      assert_eq(measured, expected)
+    }
   }
 }

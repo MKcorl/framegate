@@ -36,6 +36,7 @@ pub struct LightEvidence {
   light_steps : Int32
   flicker_reversals : Int32
   flicker_peak : Double
+  cyclic_exposure_pulses : Int32
 }
 
 #derive(@json.ToJson)
@@ -59,6 +60,11 @@ pub struct ShapeEvidence {
   support : Int32
   tile : Int32
   steps : Int32
+  continuity_break : Bool
+  continuity_reason : String
+  continuity_tile : Int32
+  continuity_delta : Double
+  continuity_reference : Double
 }
 
 // Type aliases

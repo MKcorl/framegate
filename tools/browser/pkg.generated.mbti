@@ -1,0 +1,21 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate/tools/browser"
+
+// Values
+pub fn js_artifact(String) -> String raise
+
+pub fn render(String, String, String, String, Examples?) -> Bytes raise
+
+// Errors
+
+// Types and methods
+pub(all) struct Examples {
+  manifest : String
+  loop_clip : Bytes
+  still_clip : Bytes
+  cut_clip : Bytes
+}
+
+// Type aliases
+
+// Traits

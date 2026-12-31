@@ -1,0 +1,14 @@
+import {
+  "MKcorl/framegate/tools/browser",
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/async/stdio",
+  "moonbitlang/core/encoding/hex",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+  "moonbitlang/core/path",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"

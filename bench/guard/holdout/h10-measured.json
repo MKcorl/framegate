@@ -1,0 +1,258 @@
+{
+  "group": "H",
+  "program_sha256": "56f4fc332653653f6dbe9a29d0a4244d9c774dc5a319d1f6a5d8b60fba418102",
+  "reference_sha256": "c4b758c21c27e3f4515b8fd0cb121c2a63095f3304dd80d1d14a16d3bba4072d",
+  "results": {
+    "w141824257.gif": {
+      "at160": {
+        "closed": true,
+        "delta": 0.0038055555555555555,
+        "denominator": 3672000,
+        "sad": 13974
+      },
+      "at320": {
+        "closed": true,
+        "delta": 0.005234000544662309,
+        "denominator": 14688000,
+        "sad": 76877
+      },
+      "comparator": {
+        "closed": true,
+        "delta": 0.005982741013071896,
+        "denominator": 58752000,
+        "sad": 351498
+      },
+      "direction": "both_within",
+      "same_decision": true,
+      "upscaled": false
+    },
+    "w144439660.gif": {
+      "at160": {
+        "closed": true,
+        "delta": 0.007974400871459696,
+        "denominator": 3672000,
+        "sad": 29282
+      },
+      "at320": {
+        "closed": true,
+        "delta": 0.008039760348583879,
+        "denominator": 14688000,
+        "sad": 118088
+      },
+      "comparator": {
+        "closed": true,
+        "delta": 0.008178989651416122,
+        "denominator": 58752000,
+        "sad": 480532
+      },
+      "direction": "both_within",
+      "same_decision": true,
+      "upscaled": false
+    },
+    "w174620307.gif": {
+      "at160": {
+        "closed": true,
+        "delta": 0.013795751633986927,
+        "denominator": 3672000,
+        "sad": 50658
+      },
+      "at320": {
+        "closed": true,
+        "delta": 0.013800040849673203,
+        "denominator": 14688000,
+        "sad": 202695
+      },
+      "comparator": {
+        "closed": true,
+        "delta": 0.013877178649237473,
+        "denominator": 58752000,
+        "sad": 815312
+      },
+      "direction": "both_within",
+      "same_decision": true,
+      "upscaled": true
+    },
+    "w184924659.gif": {
+      "at160": {
+        "closed": true,
+        "delta": 0.00496541394335512,
+        "denominator": 3672000,
+        "sad": 18233
+      },
+      "at320": {
+        "closed": true,
+        "delta": 0.005852464596949891,
+        "denominator": 14688000,
+        "sad": 85961
+      },
+      "comparator": {
+        "closed": true,
+        "delta": 0.006322712418300654,
+        "denominator": 58752000,
+        "sad": 371472
+      },
+      "direction": "both_within",
+      "same_decision": true,
+      "upscaled": false
+    },
+    "w198927520.gif": {
+      "at160": {
+        "closed": true,
+        "delta": 8.333333333333333e-05,
+        "denominator": 3672000,
+        "sad": 306
+      },
+      "at320": {
+        "closed": true,
+        "delta": 0.00019696350762527233,
+        "denominator": 14688000,
+        "sad": 2893
+      },
+      "comparator": {
+        "closed": true,
+        "delta": 0.0002936410675381264,
+        "denominator": 58752000,
+        "sad": 17252
+      },
+      "direction": "both_within",
+      "same_decision": true,
+      "upscaled": false
+    },
+    "w22000694.gif": {
+      "at160": {
+        "closed": true,
+        "delta": 0.014561819172113289,
+        "denominator": 3672000,
+        "sad": 53471
+      },
+      "at320": {
+        "closed": false,
+        "delta": 0.017535403050108932,
+        "denominator": 14688000,
+        "sad": 257560
+      },
+      "comparator": {
+        "closed": false,
+        "delta": 0.0189447848583878,
+        "denominator": 58752000,
+        "sad": 1113044
+      },
+      "direction": "above320_only",
+      "same_decision": false,
+      "upscaled": false
+    },
+    "w33929639.gif": {
+      "at160": {
+        "closed": false,
+        "delta": 0.01826279956427015,
+        "denominator": 3672000,
+        "sad": 67061
+      },
+      "at320": {
+        "closed": false,
+        "delta": 0.018302764161220043,
+        "denominator": 14688000,
+        "sad": 268831
+      },
+      "comparator": {
+        "closed": false,
+        "delta": 0.018433142701525053,
+        "denominator": 58752000,
+        "sad": 1082984
+      },
+      "direction": "both_above",
+      "same_decision": true,
+      "upscaled": false
+    },
+    "w37863750.gif": {
+      "at160": {
+        "closed": false,
+        "delta": 0.08256644880174292,
+        "denominator": 3672000,
+        "sad": 303184
+      },
+      "at320": {
+        "closed": false,
+        "delta": 0.08319669117647059,
+        "denominator": 14688000,
+        "sad": 1221993
+      },
+      "comparator": {
+        "closed": false,
+        "delta": 0.08351942061546841,
+        "denominator": 58752000,
+        "sad": 4906933
+      },
+      "direction": "both_above",
+      "same_decision": true,
+      "upscaled": false
+    },
+    "w73268183.gif": {
+      "at160": {
+        "closed": true,
+        "delta": 1.633986928104575e-06,
+        "denominator": 3672000,
+        "sad": 6
+      },
+      "at320": {
+        "closed": true,
+        "delta": 1.0212418300653596e-06,
+        "denominator": 14688000,
+        "sad": 15
+      },
+      "comparator": {
+        "closed": true,
+        "delta": 1.1914488017429193e-06,
+        "denominator": 58752000,
+        "sad": 70
+      },
+      "direction": "both_within",
+      "same_decision": true,
+      "upscaled": false
+    },
+    "w78020030.gif": {
+      "at160": {
+        "closed": false,
+        "delta": 0.124375,
+        "denominator": 3672000,
+        "sad": 456705
+      },
+      "at320": {
+        "closed": false,
+        "delta": 0.1382305283224401,
+        "denominator": 14688000,
+        "sad": 2030330
+      },
+      "comparator": {
+        "closed": false,
+        "delta": 0.1471200810185185,
+        "denominator": 58752000,
+        "sad": 8643599
+      },
+      "direction": "both_above",
+      "same_decision": true,
+      "upscaled": false
+    }
+  },
+  "summary": {
+    "assessed": 10,
+    "at160": {
+      "false_accept": 1,
+      "false_reject": 0
+    },
+    "at320": {
+      "false_accept": 0,
+      "false_reject": 0
+    },
+    "flagged": 1,
+    "negative": 4,
+    "not_flagged_errors": {
+      "false_accept": 0,
+      "false_reject": 0
+    },
+    "positive": 6,
+    "total": 10,
+    "unavailable": 0,
+    "upscaled": 1
+  }
+}

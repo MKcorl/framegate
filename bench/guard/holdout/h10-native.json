@@ -1,0 +1,189 @@
+{
+  "binary": "05a41667507da97ba1e8eba27ba11c7394a3df2f8ab019091c39b949daaf1f7a",
+  "comparison": "5cfca5bd89fb16e6848ef4bf630daaeb8d691856db31d7d596fb6fe5eea203a3",
+  "reference": "c4b758c21c27e3f4515b8fd0cb121c2a63095f3304dd80d1d14a16d3bba4072d",
+  "rows": {
+    "w141824257.gif": {
+      "review": {
+        "at160": {
+          "delta": 0.0038055555555555555,
+          "denominator": 3672000,
+          "sad": 13974
+        },
+        "at320": {
+          "delta": 0.005234000544662309,
+          "denominator": 14688000,
+          "sad": 76877
+        },
+        "direction": "both_within",
+        "disagree": false,
+        "seam_max": 0.015
+      }
+    },
+    "w144439660.gif": {
+      "review": {
+        "at160": {
+          "delta": 0.007974400871459696,
+          "denominator": 3672000,
+          "sad": 29282
+        },
+        "at320": {
+          "delta": 0.008039760348583879,
+          "denominator": 14688000,
+          "sad": 118088
+        },
+        "direction": "both_within",
+        "disagree": false,
+        "seam_max": 0.015
+      }
+    },
+    "w174620307.gif": {
+      "review": {
+        "at160": {
+          "delta": 0.013795751633986927,
+          "denominator": 3672000,
+          "sad": 50658
+        },
+        "at320": {
+          "delta": 0.013800040849673203,
+          "denominator": 14688000,
+          "sad": 202695
+        },
+        "direction": "both_within",
+        "disagree": false,
+        "seam_max": 0.015
+      }
+    },
+    "w184924659.gif": {
+      "review": {
+        "at160": {
+          "delta": 0.00496541394335512,
+          "denominator": 3672000,
+          "sad": 18233
+        },
+        "at320": {
+          "delta": 0.005852464596949891,
+          "denominator": 14688000,
+          "sad": 85961
+        },
+        "direction": "both_within",
+        "disagree": false,
+        "seam_max": 0.015
+      }
+    },
+    "w198927520.gif": {
+      "review": {
+        "at160": {
+          "delta": 8.333333333333333e-05,
+          "denominator": 3672000,
+          "sad": 306
+        },
+        "at320": {
+          "delta": 0.00019696350762527233,
+          "denominator": 14688000,
+          "sad": 2893
+        },
+        "direction": "both_within",
+        "disagree": false,
+        "seam_max": 0.015
+      }
+    },
+    "w22000694.gif": {
+      "review": {
+        "at160": {
+          "delta": 0.014561819172113289,
+          "denominator": 3672000,
+          "sad": 53471
+        },
+        "at320": {
+          "delta": 0.017535403050108932,
+          "denominator": 14688000,
+          "sad": 257560
+        },
+        "direction": "above320_only",
+        "disagree": true,
+        "seam_max": 0.015
+      }
+    },
+    "w33929639.gif": {
+      "review": {
+        "at160": {
+          "delta": 0.01826279956427015,
+          "denominator": 3672000,
+          "sad": 67061
+        },
+        "at320": {
+          "delta": 0.018302764161220043,
+          "denominator": 14688000,
+          "sad": 268831
+        },
+        "direction": "both_above",
+        "disagree": false,
+        "seam_max": 0.015
+      }
+    },
+    "w37863750.gif": {
+      "review": {
+        "at160": {
+          "delta": 0.08256644880174292,
+          "denominator": 3672000,
+          "sad": 303184
+        },
+        "at320": {
+          "delta": 0.08319669117647059,
+          "denominator": 14688000,
+          "sad": 1221993
+        },
+        "direction": "both_above",
+        "disagree": false,
+        "seam_max": 0.015
+      }
+    },
+    "w73268183.gif": {
+      "review": {
+        "at160": {
+          "delta": 1.633986928104575e-06,
+          "denominator": 3672000,
+          "sad": 6
+        },
+        "at320": {
+          "delta": 1.0212418300653596e-06,
+          "denominator": 14688000,
+          "sad": 15
+        },
+        "direction": "both_within",
+        "disagree": false,
+        "seam_max": 0.015
+      }
+    },
+    "w78020030.gif": {
+      "review": {
+        "at160": {
+          "delta": 0.124375,
+          "denominator": 3672000,
+          "sad": 456705
+        },
+        "at320": {
+          "delta": 0.1382305283224401,
+          "denominator": 14688000,
+          "sad": 2030330
+        },
+        "direction": "both_above",
+        "disagree": false,
+        "seam_max": 0.015
+      }
+    }
+  },
+  "summary": {
+    "seam_vs640": {
+      "auto_false_accept": 0,
+      "base_false_accept": 1,
+      "base_false_reject": 0,
+      "held": 1,
+      "lost_good_auto": 0,
+      "negative": 4,
+      "nonaccepted_good": 0,
+      "positive": 6
+    }
+  }
+}

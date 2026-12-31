@@ -1,5 +1,6 @@
 import {
   "MKcorl/framegate" @lib,
+  "MKcorl/framegate/delivery",
   "MKcorl/framegate/review",
   "moonbitlang/core/async",
   "moonbitlang/core/async/fs",

@@ -5,6 +5,7 @@ let help =
   #|  framegate [--out NEW_DIR [--manifest]] [--strict-decode] [--evidence NEW.jsonl] [--quick] PROFILE FILE_OR_DIR ...
   #|  framegate --jsonl [--scan-motion] [--strict-decode] [--evidence NEW.jsonl] PROFILE FILE_OR_DIR ...
   #|  framegate --replay EVIDENCE.jsonl
+  #|  framegate --summarize-guard REPORT.jsonl (count recorded actions, no media or replay)
   #|  framegate --guard-seam PROFILE FILE_OR_DIR ... (strict JSONL, no replay)
   #|  framegate --guard-motion PROFILE FILE_OR_DIR ... (strict JSONL, confirm motion-only failures at 320 and 640, no replay)
   #|Profiles: kv-loop-1080p, stock-loop-4k, vertical-ad-1080p, or a custom .json
@@ -283,6 +284,28 @@ async fn execute(args : ArrayView[String]) -> Int32 {
   }
   if args is ["--demo"] {
     return demo()
+  }
+  if args is ["--summarize-guard", path] {
+    let mut totals = @delivery.GuardSummary::empty()
+    read_records(path, bytes => {
+      let line = @utf8.decode(bytes)
+      guard totals.add_line(line) is Some(next) else {
+        fail("Invalid guard record")
+      }
+      totals = next
+    }) catch {
+      _ => {
+        let index = totals.total + 1
+        @stdio.stderr.write(@utf8.encode("Cannot read guard record \{index}\n"))
+        return 2
+      }
+    }
+    guard totals.total > 0 else {
+      @stdio.stderr.write(@utf8.encode("Empty guard report\n"))
+      return 2
+    }
+    @stdio.stdout.write(@utf8.encode(Json(totals).stringify() + "\n"))
+    return if totals.total == totals.allow { 0 } else { 2 }
   }
   if args is ["--help"] {
     @stdio.stdout.write(@utf8.encode(help + "\n"))

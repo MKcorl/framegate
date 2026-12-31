@@ -58,12 +58,11 @@ async fn verify(raw : Bytes, previous : Double) -> Double {
 ///|
 /// Bound memory before decoding a line. A multi-file export may be much
 /// larger than the per-record limit. A final LF is optional.
-async fn replay(path : String) -> Unit {
+async fn read_records(path : String, accept : async (Bytes) -> Unit) -> Unit {
   guard @fs.kind(path) == Regular else { fail("Expected an evidence file") }
   let fd = @fs.open(path, mode=ReadOnly)
   defer fd.close()
   let line = Buffer()
-  let mut previous = 0.0
   while fd.read() is Some(chunk) {
     let mut start = 0
     while start < chunk.length() {
@@ -74,14 +73,20 @@ async fn replay(path : String) -> Unit {
       }
       line.write_bytesview(rest[:n])
       if n < rest.length() {
-        previous = verify(line.to_bytes(), previous)
+        accept(line.to_bytes())
         line.reset()
       }
       start += n + 1
     }
   }
   if !line.is_empty() {
-    previous = verify(line.to_bytes(), previous)
+    accept(line.to_bytes())
   }
+}
+
+///|
+async fn replay(path : String) -> Unit {
+  let mut previous = 0.0
+  read_records(path, async fn(bytes) { previous = verify(bytes, previous) })
   guard previous > 0 else { fail("No replayable evidence records") }
 }

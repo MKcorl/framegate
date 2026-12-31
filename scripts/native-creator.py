@@ -39,6 +39,20 @@ def check(exe, root):
     assert not list(demo.rglob('*inputs.local.jsonl'))
     assert [r['passed'] for r in read(result/'results.jsonl')] == [True, False, False]
     assert len(run('--replay', proof, offline=True).splitlines()) == 3
+    # Always read the CLI's actual bytes. The summary must also work off PATH.
+    summary = root / 'guard.jsonl'
+    for mode in ('--guard-seam', '--guard-motion'):
+        raw = run(mode, demo/'demo.json', demo/'loop.mp4', demo/'still.mp4', code=2)
+        passed, failed = raw.splitlines()
+        summary.write_bytes(passed)
+        assert json.loads(run('--summarize-guard', summary, offline=True))['allow'] == 1
+        summary.write_bytes(passed + b'\r\n' + failed)
+        assert json.loads(run('--summarize-guard', summary, code=2, offline=True)) == dict(
+            total=2, allow=1, review=0, reject=1, restored=0, errors=0, unassessed=0)
+        for bad in (b'', raw+b'\n', raw+b'{', raw+b'\xff', b'{"strict":true,'+passed[1:],
+                    proof.read_bytes(), b' '*12000001):
+            summary.write_bytes(bad)
+            assert not run('--summarize-guard', summary, code=2, offline=True)
     run('kv-loop-1080p', demo / 'loop.mp4', code=2, offline=True)
     src = root / 'files'
     src.mkdir()

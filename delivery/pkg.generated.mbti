@@ -1,0 +1,39 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate/delivery"
+
+import {
+  "MKcorl/framegate/review",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn disposition(@json.Json) -> Disposition?
+
+// Errors
+
+// Types and methods
+pub struct Disposition {
+  file : String
+  action : @review.Handoff
+  restored : Bool
+  has_error : Bool
+}
+
+#derive(Eq, @debug.Debug, @json.ToJson)
+pub struct GuardSummary {
+  total : Int32
+  allow : Int32
+  review : Int32
+  reject : Int32
+  unassessed : Int32
+  restored : Int32
+  errors : Int32
+}
+pub fn GuardSummary::add(Self, @json.Json) -> Self?
+pub fn GuardSummary::add_line(Self, StringView) -> Self?
+pub fn GuardSummary::empty() -> Self
+
+// Type aliases
+
+// Traits

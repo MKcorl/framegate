@@ -1,12 +1,14 @@
-# Keep benchmark source checksums stable across checkouts.
+# Keep package members identical with or without core.autocrlf.
+* text=auto eol=lf
+# Preserve the original benchmark bytes and Windows launcher.
 *.mbt text eol=lf
 moon.mod text eol=lf
 moon.pkg text eol=lf
 bench/* text eol=lf
-bench/reference.mjs -text
-bench/runner.mbt.in -text
-bench/moon.pkg.in -text
-bench/run.py -text
+bench/reference.mjs -text !eol
+bench/runner.mbt.in -text !eol
+bench/moon.pkg.in -text !eol
+bench/run.py -text !eol
 *.cmd text eol=crlf
 examples/field-batch.json text eol=lf
 scripts/real_*.py text eol=lf
@@ -16,7 +18,7 @@ scripts/holdout_*.py text eol=lf
 examples/holdout.json text eol=lf
 pkg.generated.mbti text eol=lf
 scripts/build-native.py text eol=lf
-scripts/seam-fixtures/*.gz -text
+scripts/seam-fixtures/*.gz -text !eol
 scripts/seam-test.py text eol=lf
 scripts/consumer/** text eol=lf
 scripts/check-consumer.py text eol=lf

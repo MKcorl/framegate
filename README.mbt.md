@@ -2,9 +2,9 @@
 
 [中文使用指南](CREATORS.md) · [Validation and limits](VALIDATION.md) · [Backend benchmarks](bench/README.md) · [Mooncakes](https://mooncakes.io/docs/MKcorl/framegate)
 
-## FrameGate 0.4.0 source candidate
+## FrameGate 0.4.0
 
-FrameGate checks batches of short video deliveries against a profile. This source candidate corrects false rejections at the inclusive seam, motion and runner-up limits. It writes v2 evidence and replays existing v1 records with their original rules. Upgrade readers first and retain the original media and reports. See the [migration guide](MIGRATION.md) and [reproducible historical fixtures](scripts/seam-fixtures/README.md). The published Mooncakes version remains 0.3.0.
+FrameGate checks batches of short video deliveries against a profile. Version 0.4.0 corrects false rejections at the inclusive seam, motion and runner-up limits. It writes v2 evidence and replays existing v1 records with their original rules. Upgrade readers first and retain the original media and reports. See the [migration guide](MIGRATION.md) and [reproducible historical fixtures](scripts/seam-fixtures/README.md). Version 0.3.0 readers cannot replay v2.
 
 For an offline visual preview, run `python scripts/build-browser.py` and open `dist/framegate-demo.html`. The [single-file demo](web/README.md) uses the same MoonBit rules on 30 browser samples without uploading media. It omits metadata and full-stream checks. The [29-record field study](bench/loops/README.md) documents both passing visual examples and an observed resolution-dependent false acceptance.
 
@@ -21,7 +21,7 @@ python scripts/build-native.py
 ./dist/framegate --replay review/proof.jsonl
 ```
 
-Use `dist\framegate.exe` on Windows. The demo generates three videos. The other commands expect your own input directory and a fresh output directory. See [end-to-end results and reproduction](bench/e2e.md). The preview CLI is built from this branch and is outside the published Mooncakes artifact.
+Use `dist\framegate.exe` on Windows. The demo generates three videos. The other commands expect your own input directory and a fresh output directory. See [end-to-end results and reproduction](bench/e2e.md). Build the native CLI from the 0.4.0 sources. The Mooncakes package does not include a precompiled executable.
 
 ## Quick start for creators (Node)
 
@@ -37,11 +37,11 @@ The first command builds the core, encodes three clips, checks one pass and two 
 
 ## Use the library
 
-The preview source also exports `analyze_gray(raw, width, height)`. It returns the same witness and temporal statistics as the two separate calls in one traversal. It is not part of the published 0.3.0 package. See [differential tests](fused_test.mbt) for tie handling, invalid buffers and supported tile geometry.
+Version 0.4.0 adds `analyze_gray(raw, width, height)`. It returns the same witness and temporal statistics as the two separate calls in one traversal. See [differential tests](fused_test.mbt) for tie handling, invalid buffers and supported tile geometry.
 
-To test the candidate library before publication, run `python -I -B -X utf8 scripts/check-consumer.py` from this checkout. It tests an extracted package in an independent workspace. See the [consumer tests](scripts/consumer/api_test.mbt.in) for `audit_motion`, `analyze_gray` and version-aware replay.
+To test the library offline, run `python -I -B -X utf8 scripts/check-consumer.py` from this checkout. It tests an extracted package in an independent workspace. See the [consumer tests](scripts/consumer/api_test.mbt.in) for `audit_motion`, `analyze_gray` and version-aware replay.
 
-To use the previous public package, run `moon add MKcorl/framegate@0.3.0`. In moon.pkg import `"MKcorl/framegate" @fg` inside the import block. This black-box test uses the public core without Node or FFmpeg.
+In your MoonBit project, run `moon add MKcorl/framegate@0.4.0`. In moon.pkg import `"MKcorl/framegate" @fg` inside the import block. This black-box test uses the public core without Node or FFmpeg.
 
 ```moonbit nocheck
 ///|
@@ -117,7 +117,8 @@ Optional evidence export saves only the profile, trimmed probe, bounded grayscal
 
 | Layer | Responsibility |
 |---|---|
-| `scripts/preflight.mjs` | Invokes ffprobe and ffmpeg by argv (no shell), trims metadata to essential fields, samples first/quarter/half/three-quarter/last decoded frames at 32×18 and passes a bounded JSON contract to the compiled MoonBit CLI. |
+| `cmd/native/` | Runs the batch workflow, invokes FFprobe and FFmpeg, passes measurements directly to the MoonBit library, and replays evidence. |
+| `scripts/preflight.mjs` | Invokes FFprobe and FFmpeg by argv, collects metadata and optional samples or a full motion scan, and passes a bounded JSON contract to the compiled MoonBit CLI. |
 | `framegate.mbt` | Parses inputs, validates profile and stream metadata, performs the motion and seam computation, and returns a deterministic structured report. This is the substantive core, reusable without Node or FFmpeg. |
 | `cmd/main/main.mbt` | Reads one JSON document from stdin and emits one report to stdout. |
 | `framegate_test.mbt` | Positive and negative tests for missing evidence, duplicate keys, wrong metadata, subtle motion, seam errors, and presets. |

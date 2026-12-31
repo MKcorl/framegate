@@ -1,17 +1,17 @@
-# 0.4.0 候选的规则与证据迁移
+# 0.4.0 的规则与证据迁移
 
 [原生命令](NATIVE.md) · [历史样例与复跑](scripts/seam-fixtures/README.md) · [完整实拍对照](bench/loops/README.md) · [本机浏览器预检](web/README.md)
 
-本分支是候选源码。注册表上的 0.3.0 仍写入第 1 版证据。候选程序写入第 2 版，同时读取两个版本。模块版本、证据版本和 Git 提交各自标识不同的对象。
+0.3.0 写入第 1 版证据。0.4.0 写入第 2 版，可以读取两个版本。先升级所有读取器，再切换写入端。模块版本、证据版本和 Git 提交各自标识不同的对象。
 
 ## 谁能读哪一份报告
 
-| 写入端 | 记录中的 version | 旧读取器 | 候选 Native 或 Node 读取器 |
+| 写入端 | 记录中的 version | 旧读取器 | 0.4.0 Native 或 Node 读取器 |
 |---|---:|---|---|
 | 0.3.0 Node 或 78d5828 原生预览 | 1 | 按旧规则回放 | 按旧规则回放，保留原判 |
-| 本分支 Native 或 Node | 2 | 拒绝，退出 2 | 按新规则回放 |
+| 0.4.0 Native 或 Node | 2 | 拒绝，退出 2 | 按新规则回放 |
 
-1. 保留旧程序、原始视频、检测合同和原始证据。先在所有需要查历史报告的机器上升级读取器。Node 需要匹配本分支源码的 `moon build --target js` 产物。
+1. 保留旧程序、原始视频、检测合同和原始证据。先在所有需要查历史报告的机器上升级读取器。Node 需要匹配 0.4.0 源码的 `moon build --target js` 产物。
 2. 用 `./dist/framegate --replay old.jsonl` 或 `node scripts/replay.mjs old.jsonl` 核对旧记录。Windows 用 `dist\framegate.exe`。退出 0 表示已复现原报告，原报告中的 `passed` 可以是 false。退出 2 表示有记录未通过验证。批量读取时要检查最终退出码。
 3. 确认接收方均可读取新版后再切换写入端。用原视频和原合同重新检查，输出到新目录。旧报告不会被修订。不要改写 version、修改旧分数或把旧摘要附在新报告上。没有原片时，只能复现历史结论。
 
@@ -47,7 +47,7 @@ node scripts/replay.mjs review-v2/proof.jsonl
 
 SHA-256 可以发现意外损坏。能同时改写内容和摘要的人仍能构造一致的记录。序号允许跳过采集失败的文件，因此无法仅凭回放发现所有删行。请保管原始素材和可信清单。灰度证据可能显示人物或作品，不要直接公开用户证据。
 
-## 候选验收
+## 本地验收
 
 ```sh
 moon build --target js
@@ -57,4 +57,4 @@ python -I -B -X utf8 scripts/check-consumer.py
 python -I -B -X utf8 bench/loops/verify.py
 ```
 
-使用 Python 3.12、Node 22.3+、MoonBit 1.0.0-rc3、原生编译器及支持 FFV1 的 FFmpeg 和 FFprobe。Windows 使用 MSVC x64 开发者环境。第三条检查九个临界探针和一个三帧短片、相邻浮点阈值、历史和混合版本回放、重算摘要但不一致的记录。第四条用 `moon package --frozen` 打包并逐文件核对，解压到空目录，建立独立消费者并检查编译器解析路径，四个目标均用 release 和 deny-warn。这个过程不上传或从注册表下载候选。最后一条可独立离线复算已保存的实拍对照。
+使用 Python 3.12、Node 22.3+、MoonBit 1.0.0-rc3、原生编译器及支持 FFV1 的 FFmpeg 和 FFprobe。Windows 使用 MSVC x64 开发者环境。第三条检查九个临界探针和一个三帧短片、相邻浮点阈值、历史和混合版本回放、重算摘要但不一致的记录。第四条用 `moon package --frozen` 打包并逐文件核对，解压到空目录，建立独立消费者并检查编译器解析路径，四个目标均用 release 和 deny-warn。这项离线测试只使用本地构建的包。最后一条可独立离线复算已保存的实拍对照。

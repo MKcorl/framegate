@@ -1,0 +1,46 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate/tools/consume"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn check_count(String, Int32) -> Unit raise
+
+pub fn check_index(String, String, String) -> Unit raise
+
+pub fn check_plan(String, Package, String, String) -> Unit raise
+
+pub fn digest(BytesView) -> String
+
+pub fn expected_hashes(String) -> Map[String, String] raise
+
+pub fn inspect_zip(Bytes, String) -> Package raise
+
+pub let module_name : String
+
+pub fn readme_tests(String, String) -> String raise
+
+pub fn suite(String) -> (Array[String], Int32, Int32) raise
+
+pub let targets : ReadOnlyArray[String]
+
+pub fn text(Map[String, Bytes], String) -> String raise
+
+pub fn totals(String) -> @json.Json raise
+
+// Errors
+
+// Types and methods
+pub struct Package {
+  version : String
+  files : Map[String, Bytes]
+  hashes : Map[String, String]
+  checksum : String
+  map_sha : String
+}
+
+// Type aliases
+
+// Traits

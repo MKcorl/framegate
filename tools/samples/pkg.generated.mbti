@@ -1,0 +1,15 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate/tools/samples"
+
+// Values
+
+// Errors
+
+// Types and methods
+type Scene
+pub fn Scene::frame(Self, Int32) -> Bytes?
+pub fn Scene::new() -> Self
+
+// Type aliases
+
+// Traits

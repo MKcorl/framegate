@@ -1,0 +1,8 @@
+import {
+  "MKcorl/framegate/tools/samples",
+  "moonbitlang/core/async/stdio",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "native"

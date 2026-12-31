@@ -1,0 +1,27 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate/tools/build"
+
+// Values
+pub fn diagnostics(String) -> String
+
+pub fn digest(BytesView) -> String
+
+pub fn launcher_files() -> Array[String]
+
+pub fn portable_zip(Map[String, Bytes], main_js~ : Bytes, core_notice~ : Bytes, core_license~ : Bytes) -> Bytes raise
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum Product {
+  Native
+  Portable
+}
+pub fn Product::artifact(Self, String) -> String raise
+pub fn Product::backend(Self) -> String
+pub fn Product::package_path(Self) -> String
+
+// Type aliases
+
+// Traits

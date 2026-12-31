@@ -1,0 +1,33 @@
+// Generated file, DON'T EDIT IT
+package "MKcorl/framegate/tools/mp4"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn check_header(BytesView, Int64) -> Result[Header, Rejection]
+
+// Errors
+
+// Types and methods
+pub struct Header {
+  brand : String
+}
+pub fn Header::check_probe(Self, @json.Json) -> Result[Unit, Rejection]
+
+#derive(Eq)
+pub(all) enum Rejection {
+  Suffix
+  Short
+  Ftyp
+  Brand
+  Family
+  Metadata
+  MeasurementFailed
+}
+pub fn Rejection::code(Self) -> String
+
+// Type aliases
+
+// Traits

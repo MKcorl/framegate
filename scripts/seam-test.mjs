@@ -50,7 +50,7 @@ export function endpoints(root, exe = join(root, 'dist', process.platform === 'w
 }
 
 // Split only on physical line endings. U+2028 and U+2029 are legal inside strings.
-export const lines = bytes => new TextDecoder('utf-8', { fatal: true }).decode(bytes).replace(/\r?\n$/, '').split(/\r?\n/)
+export const lines = bytes => new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes).replace(/\r?\n$/, '').split(/\r?\n/)
 export const receipts = seq => seq.map(line => {
   const { index, report } = JSON.parse(line)
   return { index, verified: true, passed: report.passed }
@@ -271,7 +271,15 @@ function test(work) {
     for (const [label, bad] of variants) {
       writeFileSync(proof, bad + '\n')
       for (const [name, cmd] of Object.entries(readers)) {
-        run([...cmd, proof], { status: 2, label: [writer, name, label].join(' ') })
+        const test = [writer, name, label].join(' ')
+        const out = run([...cmd, proof], { status: 2, label: test })
+        // In the ordering test the first row is valid and was already emitted.
+        // Neither reader may issue a receipt for the bad row.
+        if (label === 'non-increasing') {
+          assert.deepEqual(lines(out).map(JSON.parse), receipts([bad.split('\n')[0]]), test)
+        } else {
+          assert.equal(out.length, 0, test)
+        }
         counts.rejected_invalid++
       }
     }

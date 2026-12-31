@@ -36,9 +36,10 @@ function guardSummary(cli, root, profile, demo, evidence) {
     same(rows(raw).map(r => r.action), ['allow', 'reject'], mode+' decisions');
     const [passed, failed] = raw.toString().split(/\r?\n/);
     writeFileSync(summary, passed);
-    check(JSON.parse(summarize(0)).allow === 1, 'guard allow');
+    const allow = rows(summarize(0));
+    check(allow.length === 1 && allow[0].allow === 1, 'guard allow');
     writeFileSync(summary, passed+'\r\n'+failed);
-    same(JSON.parse(summarize(2)), {total:2, allow:1, review:0, reject:1, restored:0, errors:0, unassessed:0},
+    same(rows(summarize(2)), [{total:2, allow:1, review:0, reject:1, restored:0, errors:0, unassessed:0}],
          'guard offline summary');
     for (const bad of ['', Buffer.concat([raw, Buffer.from('\n')]), Buffer.concat([raw, Buffer.from('{')]),
                        Buffer.concat([raw, Buffer.from([255])]), '{"strict":true,'+passed.slice(1),
@@ -136,8 +137,11 @@ function inspect(exe, root) {
   const large = join(root, 'large.JSON');
   writeFileSync(large, JSON.stringify({...spec, comment:'q'.repeat(1989990)}));
   const args = ['--jsonl', '--scan-motion', large, loop];
-  check(JSON.parse(cli(args)).passed, 'large direct profile');
-  const failed = JSON.parse(cli(['--evidence', join(root, 'large-proof'), ...args], 2));
+  const direct = rows(cli(args));
+  check(direct.length === 1 && direct[0].passed, 'large direct profile');
+  const failures = rows(cli(['--evidence', join(root, 'large-proof'), ...args], 2));
+  check(failures.length === 1, 'oversized record count');
+  const [failed] = failures;
   check(failed.findings[0].code === 'collector.error', 'oversized record');
 
   const output = join(root, '中文 report');

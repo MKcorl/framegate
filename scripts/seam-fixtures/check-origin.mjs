@@ -55,7 +55,7 @@ function build(repo, work, name, ref) {
     return { writers: { node: writers.node }, readers: { node: readers.node } }
   }
   const env = { ...process.env }
-  if (process.platform === 'win32') env.MOON_CC ??= 'cl.exe'
+  if (process.platform === 'win32' && process.env.MOON_CC === undefined) env.MOON_CC = 'cl.exe'
   const output = run(['moon', 'build', 'cmd/native', '--target', 'native', '--release',
     '--output-json', '-j', '2'], { cwd, env })
   const artifacts = lines(output).filter(line => line.startsWith('{')).map(JSON.parse)

@@ -32,13 +32,13 @@ node examples/browser/verify.mjs
 
 ## 从源代码重建
 
-重建还需要 MoonBit 原生工具链和带 libx264 的 FFmpeg。目标目录须尚不存在。[MoonBit 绘制程序](../../tools/samples/scene.mbt)使用固定种子生成 120 帧 RGB24 画面。[编码脚本](generate.mjs)先核对整条帧流的 SHA-256，再用 FFmpeg 编码。静态样片借用实际量化过的参考帧，避免压缩引入逐帧细微漂移。
+重建还需要 MoonBit 原生工具链和带 libx264、fillborders 的 FFmpeg。目标目录须尚不存在。[MoonBit 绘制程序](../../tools/samples/scene.mbt)使用固定种子生成 120 帧 RGB24 画面。[编码脚本](generate.mjs)先核对整条帧流的 SHA-256，再用 FFmpeg 编码。静态样片保留 H.264 首帧的全部 368 行作为预测参考，只显示前 360 行。先裁切再填充可能改变最后一行的像素，导致静帧出现细微漂移。
 
 ```sh
 node examples/browser/generate.mjs dist/rebuilt
 node examples/browser/verify.mjs dist/rebuilt
 ```
 
-在 Windows x64、MoonBit 1.0.0-rc3、Node.js 26.8.1 与 FFmpeg 9.0.1-full_build-www.gyan.dev 上，两次重建的三条视频都与发布文件逐字节相同。FFmpeg、libx264 或 CPU 变化可能改变码流。验证新目录时，文件必须匹配新目录的 `SHA256SUMS`，且解码后的各项检查必须通过。脚本会另行报告编码字节是否与发布文件一致。
+Windows x64、MoonBit 1.0.0-rc3、Node.js 26.8.1 与 FFmpeg 9.0.1-full_build-www.gyan.dev 下重建的静态样片比内置原件多 2 字节，解码后仍为 120 帧完全一致的同一画面。FFmpeg、libx264 或 CPU 变化可能改变码流。验证新目录时，文件必须匹配新目录的 `SHA256SUMS`，且解码后的各项检查必须通过。脚本会另行报告编码字节是否与发布文件一致。内置原件继续按发布摘要逐一核对。
 
 运行 `moon test tools/samples --target native --release` 可单独复核生成器。将目标改为 `js`、`wasm` 或 `wasm-gc` 可验证同一组断言。整条 RGB24 帧流共 82,944,000 字节，SHA-256 为 `963b434153aae54f6281a4b07b59bc5698c53f1834a4d17ec3f2b7401dea320b`，与迁移前 `0552190` 的帧流一致。

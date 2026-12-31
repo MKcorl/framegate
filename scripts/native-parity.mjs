@@ -102,7 +102,7 @@ function compare(exe, root) {
       invoke(args, 1);
       same(readFileSync(proof), data, name+' overwritten proof');
       writeFileSync(proof, JSON.stringify({...records[0], digest:'0'.repeat(64)})+'\n');
-      invoke([...readers[1-i], proof], 2);
+      same(invoke([...readers[1-i], proof], 2), [], 'tampered record emitted a receipt');
       // Key order affects checksums. Both readers have already verified every original.
       for (const record of records) delete record.digest;
       results.push({reports, records});

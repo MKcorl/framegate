@@ -53,11 +53,9 @@ jobs:
           archive="$folder/package.zip"
           if [[ "$RUNNER_OS" == Windows ]]; then archive="$folder/PACKAGE.zip"; fi
           verify archive --zip "$archive" --expected "$folder/receipt.json"
-          if [[ "$RUNNER_OS" != Windows ]]; then
-            ln -s package.zip "$folder/link.zip"
-            if verify archive --zip "$folder/link.zip" --expected "$folder/receipt.json" 2> "$folder/refusal"; then exit 1; fi
-            grep -q 'Expected a regular archive file' "$folder/refusal"
-          fi
+          node -e "require('node:fs').symlinkSync('package.zip', process.argv[1], 'file')" "$folder/link.zip"
+          if verify archive --zip "$folder/link.zip" --expected "$folder/receipt.json" 2> "$folder/refusal"; then exit 1; fi
+          grep -q 'Expected a regular archive file' "$folder/refusal"
       - name: Install 0.4.0 in a clean Moon home
         run: moon run tools/consume/cli --target native --release --deny-warn -- published --release 0.4.0
       - name: Install 0.5.0 in a second clean Moon home

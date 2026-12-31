@@ -1,7 +1,7 @@
 name: check
 on:
   push:
-    branches: [main, feature/native-cli, fix/versioned-seam, research/scale-and-demo]
+    branches: [main, feature/native-cli, fix/versioned-seam, research/scale-and-demo, research/strict-shared]
   pull_request:
 permissions:
   contents: read
@@ -170,12 +170,33 @@ jobs:
           moon build review/probe --target js --release --deny-warn
           python -I -B -X utf8 bench/scale/measure.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" --group D29
           python -I -B -X utf8 bench/scale/measure.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" --program _build/js/release/build/review/probe/probe.js --oracle "$RUNNER_TEMP/measurements/oracle.json" --output "$RUNNER_TEMP/scale-review.json"
+      - name: Check guard CLI, threshold neighbours and all 29 strict audits
+        shell: bash
+        run: |
+          ext=""
+          if [[ "$RUNNER_OS" == Windows ]]; then ext=".exe"; fi
+          python -I -B -X utf8 bench/guard/controls.py > "$RUNNER_TEMP/guard-controls.json"
+          python -I -B -X utf8 bench/guard/field.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" "$RUNNER_TEMP/scale-review.json" "dist/framegate$ext" "$RUNNER_TEMP/guard-field.json" --oracle "$RUNNER_TEMP/measurements/oracle.json" --check-probe
+      - uses: actions/checkout@v4
+        with:
+          ref: 5bb68d0c72c39c2ddc86f497a3f2344765175ed6
+          path: guard-baseline
+          persist-credentials: false
+      - name: Measure repeated native batches on this runner
+        shell: bash
+        run: |
+          python guard-baseline/scripts/build-native.py
+          ext=""
+          if [[ "$RUNNER_OS" == Windows ]]; then ext=".exe"; fi
+          python -I -B -X utf8 bench/guard/onepass.py "guard-baseline/dist/framegate$ext" "dist/framegate$ext" > "$RUNNER_TEMP/guard-onepass.json"
+          python -I -B -X utf8 bench/guard/batch.py guard-baseline "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/guard-batch.json"
       - uses: actions/upload-artifact@v7
         with:
           name: scale-${{ matrix.os }}
           path: |
             ${{ runner.temp }}/reference640.json
             ${{ runner.temp }}/scale-review.json
+            ${{ runner.temp }}/guard-*.json
           retention-days: 14
           if-no-files-found: error
       - uses: actions/upload-artifact@v7

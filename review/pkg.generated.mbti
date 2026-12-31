@@ -12,6 +12,15 @@ pub fn review_seam(Bytes, Bytes, Bytes, Bytes, Double) -> SeamReview?
 
 // Types and methods
 #derive(Eq)
+pub(all) enum Handoff {
+  Allow
+  Review
+  Reject
+  Unassessed
+}
+pub impl @json.ToJson for Handoff
+
+#derive(Eq)
 pub(all) enum SeamDirection {
   Disabled
   BothWithin
@@ -36,6 +45,7 @@ pub struct SeamReview {
   disagree : Bool
   direction : SeamDirection
 }
+pub fn SeamReview::handoff(Self, Bool, Double?, Double) -> Handoff
 
 // Type aliases
 

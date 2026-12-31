@@ -1,5 +1,6 @@
 ///|
 /// A bounded binary stdin adapter for independent differential tests.
+#cfg(target="js")
 extern "js" fn read_planes() -> Bytes =
   #| () => {
   #|   const fs = process.getBuiltinModule("node:fs");
@@ -14,6 +15,7 @@ extern "js" fn read_planes() -> Bytes =
   #| }
 
 ///|
+#cfg(target="js")
 extern "js" fn ceiling() -> Double =
   #| () => {
   #|   if (process.argv.length !== 3) return NaN;
@@ -24,24 +26,54 @@ extern "js" fn ceiling() -> Double =
   #| }
 
 ///|
+#cfg(target="js")
 extern "js" fn invalid() -> Unit =
   #| () => { process.exitCode = 2; }
 
 ///|
+#cfg(target="js")
 fn main {
-  let raw = read_planes()
+  if result_json(read_planes(), ceiling()) is Some(s) {
+    println(s)
+  } else {
+    invalid()
+    println("null")
+  }
+}
+
+///|
+#cfg(target="native")
+async fn main {
+  let result = try {
+    guard @env.args() is [_, arg] && @json.parse(arg) is Number(limit, ..) else {
+      fail("limit")
+    }
+    let raw = @stdio.stdin.read_exactly(144000)
+    guard @stdio.stdin.peek() is None else { fail("extra bytes") }
+    result_json(raw, limit)
+  } catch {
+    _ => None
+  }
+  if result is Some(s) {
+    println(s)
+  } else {
+    println("null")
+    @env.exit(2)
+  }
+}
+
+///|
+fn result_json(raw : Bytes, limit : Double) -> String? {
   guard raw.length() == 144000 &&
     @review.review_seam(
       raw[:14400].to_owned(),
       raw[14400:28800].to_owned(),
       raw[28800:86400].to_owned(),
       raw[86400:].to_owned(),
-      ceiling(),
+      limit,
     )
     is Some(result) else {
-    invalid()
-    println("null")
-    return
+    return None
   }
-  println(Json(result).stringify())
+  Some(Json(result).stringify())
 }

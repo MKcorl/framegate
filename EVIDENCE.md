@@ -10,6 +10,16 @@ is `c88aec3eca44d3ac4a692183666c7cb9b728255d`. The same commit supplies
 Python, Node and C comparisons, pinned inputs, rejected optimizations, and logs.
 The archive also preserves the original product sources and reference profiles.
 
+The [frozen 0.5.1 test protocol](https://github.com/MKcorl/framegate/tree/055219023d41943d99c0d796bb930be1c4bc6d61)
+at `055219023d41943d99c0d796bb930be1c4bc6d61` preserves all 22 former Python files.
+The restoration script selects 15 independent checks and their helpers from
+that commit. It never restores the old package builder or installer.
+The [product workflow](.github/workflows/stable_check.yml) builds, tests and
+checks packages without these archives or a Python interpreter. The separate
+[research workflow](.github/workflows/validation.yml) uses Python to repeat
+the pre-migration measurements on a freshly built candidate. This checkout
+contains the retrieval instructions so the reference checks remain visible.
+
 ## Recalculate existing observations
 
 Use a full Git clone with tags, Python 3.12 and a fresh sibling path. A shallow
@@ -34,13 +44,15 @@ Historical timing results describe those builds and machines only.
 Use a **disposable, clean** product checkout, the sibling above and Bash
 (Git Bash on Windows). Build and test the product archive **before** restoring
 the research files. The restore command refuses existing destinations. It
-extracts just the 149 inputs from the pinned Git object into this checkout.
+extracts 149 archive files and 15 protocol files from the two pinned objects.
 Do not package the temporary combined directory.
 
 ```sh
-python scripts/build-native.py
-python -I -B -X utf8 scripts/check-consumer.py
-bash scripts/restore-validation.sh ../framegate-050
+moon run tools/build/cli --target native --release --deny-warn
+moon run tools/consume/cli --target native --release --deny-warn -- local
+moon build --target js --deny-warn
+git worktree add --detach ../framegate-protocol 055219023d41943d99c0d796bb930be1c4bc6d61
+bash scripts/restore-validation.sh ../framegate-050 ../framegate-protocol
 python -I -B -X utf8 bench/motion/controls.py
 ```
 
@@ -66,9 +78,15 @@ the new binary's digest in the separate field tests. Outside CI a source
 archive has no Git identity. Rebuild both tools before running the test.
 Offline verification checks the receipt's arithmetic and cannot attest to
 the binaries or the machine that ran them. These measurements include decoding and cannot establish
-a language speedup. [CI](.github/workflows/stable_check.yml) also runs the
+a language speedup. [Research CI](.github/workflows/validation.yml) also runs the
 full 29-clip checks, activity and clock challenges, both writers, replay and
 the historical comparisons. Check the commit on each run before citing it.
+
+For the historical 29-clip batch, the frozen script prints a fixed
+`build_recipe` from 0.5.0. That text applies only to the old baseline.
+The candidate is built by `moon run tools/build/cli --target native --release --deny-warn`.
+Match the CI `FRAMEGATE_BUILD` digest to the candidate binary in the field
+and timing receipts. The archive and its original measurements are unchanged.
 
 ## Evidence limits · 证据边界
 

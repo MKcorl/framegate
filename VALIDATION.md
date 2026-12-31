@@ -8,7 +8,7 @@
 
 ## Public reproducible clip
 
-[CC Logo Loop animation.webm](https://commons.wikimedia.org/wiki/File:CC_Logo_Loop_animation.webm), Ryan Junell and Creative Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Download the original 5,602,067-byte WebM from that page. The video is not redistributed in this repository. The script pins SHA-256, checks VP9 and 30 fps, and independently computes first-frame luma distances over 301 frames with NumPy. Both methods share the FFmpeg decoder. Use Python 3.10+ and NumPy 1.22+ for this optional test.
+First [restore the independent research tools](EVIDENCE.md#exercise-a-new-binary) in a disposable copy. Use [CC Logo Loop animation.webm](https://commons.wikimedia.org/wiki/File:CC_Logo_Loop_animation.webm), Ryan Junell and Creative Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Download the original 5,602,067-byte WebM from that page. The video is not redistributed in this repository. The script pins SHA-256, checks VP9 and 30 fps, and independently computes first-frame luma distances over 301 frames with NumPy. Both methods share the FFmpeg decoder. Use Python 3.10+ and NumPy 1.22+ for this optional test.
 
 ```sh
 moon build --target js

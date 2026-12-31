@@ -53,9 +53,9 @@ SHA-256 可以发现意外损坏。能同时改写内容和摘要的人仍能构
 
 ```sh
 moon build --target js
-python scripts/build-native.py
-python -I -B -X utf8 scripts/seam-test.py
-python -I -B -X utf8 scripts/check-consumer.py
+moon run tools/build/cli --target native --release --deny-warn
+node scripts/seam-test.mjs
+moon run tools/consume/cli --target native --release --deny-warn -- local
 ```
 
-使用 Python 3.12、Node 22.3+、MoonBit 1.0.0-rc3、原生编译器及支持 FFV1 的 FFmpeg 和 FFprobe。Windows 使用 MSVC x64 开发者环境。第三条检查九个临界探针和一个三帧短片、相邻浮点阈值、历史和混合版本回放、重算摘要但不一致的记录。第四条用 `moon package --frozen` 打包并逐文件核对，解压到空目录，建立独立消费者并检查编译器解析路径，四个目标均用 release 和 deny-warn。这项离线测试只使用本地构建的包。复算历史实拍记录请按[固定归档说明](EVIDENCE.md)执行。
+使用 Node 22.3+、MoonBit 1.0.0-rc3、原生编译器及支持 FFV1 的 FFmpeg 和 FFprobe。Windows 使用 MSVC x64 开发者环境。第三条检查九个临界探针和一个三帧短片、相邻浮点阈值、历史和混合版本回放、重算摘要但不一致的记录。第四条用 `moon package --frozen` 打包并逐文件核对，解压到空目录，建立独立消费者并检查编译器解析路径，四个目标均用 release 和 deny-warn。这项离线测试只使用本地构建的包。复算历史实拍记录请按[固定归档说明](EVIDENCE.md)执行。

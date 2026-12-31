@@ -2,7 +2,7 @@
 
 Open the built `dist/framegate-demo.html` and select **English**. Drop a single local video onto the page or choose **Loop**, **Still** or **Hard cut**. Select **Loop playback** to review the muted original and any thumbnail to return to the measured samples. Reports contain seek targets and measured values, with no local filename or images. Use the CLI for full-stream and delivery checks.
 
-在仓库根目录运行以下命令，使用当前 MoonBit 工具链和 C 编译器。Windows 使用带 SDK 的 x64 MSVC 开发环境。也可用 Python 3.10+ 执行兼容入口 `python scripts/build-browser.py`，两种方式均需编译器。双击生成的 `dist/framegate-demo.html` 即可使用。可以只复制这个文件到另一台电脑。无需本地服务器、网络、Node 或 FFmpeg。
+在仓库根目录运行以下命令，使用当前 MoonBit 工具链和 C 编译器。Windows 使用带 SDK 的 x64 MSVC 开发环境。双击生成的 `dist/framegate-demo.html` 即可使用。可以只复制这个文件到另一台电脑。无需本地服务器、网络、Node 或 FFmpeg。
 
 ```sh
 moon run tools/browser/cli --target native --release --deny-warn

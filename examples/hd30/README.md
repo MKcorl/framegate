@@ -35,10 +35,10 @@ Windows 请使用 dist/framegate.exe。出现拒绝项时批次返回 2，检查
 
 ## MP4 需单独核实
 
-可选用随示例提供的独立 Python 脚本做这一步。它按输入顺序逐行返回匿名 JSON。全部通过返回 0，存在不符项返回 2，调用错误或测量失败返回 1。仅当容器预检和 FrameGate 分别通过，才算满足这个选定的技术子集。
+0.5.1 候选提供单独的 MoonBit 容器检查工具。它按输入顺序逐行返回匿名 JSON。全部通过返回 0，存在不符项返回 2，调用错误或测量失败返回 1。仅当容器预检和 FrameGate 分别通过，才算满足这个选定的技术子集。
 
 ~~~sh
-python -I -B -X utf8 examples/hd30/check_mp4.py first.mp4 second.mp4
+moon run tools/mp4/cli --target native --release --deny-warn -- first.mp4 second.mp4
 ~~~
 
 FrameGate 0.4.0 的 profile 不含容器字段。改扩展名无法改变容器，单独查看 FFprobe 的 format_name 也可能将 MOV 与 MP4 归入同一族。独立复核可先运行下列命令查看格式族和主品牌。
@@ -49,11 +49,11 @@ ffprobe -v error -show_entries format=format_name:format_tags=major_brand -of js
 
 本地实验进一步要求 .mp4 后缀、MP4 格式族、文件头 ftyp 主品牌与 FFprobe 一致，并把主品牌限定为 isom、iso2 至 iso9、mp41、mp42 或 avc1。这是保守的项目筛选范围，可能排除其他合规 MP4，也无法证明文件整体合法。独立容器核查不包含在 0.4.0 的证据回放内。
 
-请对同一份只读副本执行两步检查，交付前复核文件摘要。两次读取之间更换文件会使结论失效。若 FFprobe 无法确认格式，脚本报告 measurement_failed，此时损坏文件和工具故障都可能导致退出码 1。不能把未测出结果的输入算作通过。
+请对同一份只读副本执行两步检查，交付前复核文件摘要。两次读取之间更换文件会使结论失效。若 FFprobe 无法确认格式，程序报告 measurement_failed，此时损坏文件和工具故障都可能导致退出码 1。不能把未测出结果的输入算作通过。
 
 ## 离线复现 11 个受控案例
 
-使用 Python 3.10 及以上、带 libx264 的 FFmpeg、FFprobe、Node 和两个已构建的 0.4.0 入口。保持 examples/hd30/ 可写。从项目根目录执行下列命令，参数指向已缓存的 [CC0 画面来源](https://commons.wikimedia.org/wiki/File:Verne-Sch%C3%A4fermeiers_M%C3%BChle.webm)。运行器会按 bench/loops/manifest.json 所列固定 SHA-256 核对来源，不联网取新文件。
+在临时副本按[归档说明](../../EVIDENCE.md#exercise-a-new-binary)还原独立 Python 对照程序，准备带 libx264 的 FFmpeg、FFprobe、Node 和当前两个 CLI。以下实验用归档的容器判定和当前两个 CLI 交叉核对。运行 `node scripts/mp4-test.mjs` 可另测新版 MoonBit 容器工具。保持 examples/hd30/ 可写。从项目根目录执行下列命令，参数指向已缓存的 [CC0 画面来源](https://commons.wikimedia.org/wiki/File:Verne-Sch%C3%A4fermeiers_M%C3%BChle.webm)。运行器会按 bench/loops/manifest.json 所列固定 SHA-256 核对来源，不联网取新文件。
 
 ~~~sh
 python -I -B -X utf8 examples/hd30/public_controls.py c43188451.webm

@@ -1,0 +1,206 @@
+name: validation
+on:
+  push:
+    branches: [main, feature/zero-python-0.5.1]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  recordings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6517a5feee1d19ae74f0c0eced2df6831df0f4b3
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reuse only the 29 manifest-pinned public recordings
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/cc0-loops
+          key: framegate-loops-${{ hashFiles('bench/loops/manifest.json') }}
+      - name: Fetch missing originals once and verify source hashes
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          python -m pip install --only-binary=:all: numpy==2.5.3
+          python -I -B -X utf8 bench/loops/prepare.py "$RUNNER_TEMP/cc0-loops" "$RUNNER_TEMP/first-pass" --fetch
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cc0-loops
+          path: ${{ runner.temp }}/cc0-loops/*.webm
+          retention-days: 1
+          if-no-files-found: error
+  check:
+    needs: recordings
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # setup-moonbit publishes the macOS toolchain for Apple Silicon.
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-15
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/toolchain
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: moon version --all
+      - run: moon build --target js --deny-warn
+      - run: moon run tools/build/cli --target native --release --deny-warn
+      - name: Record the actual candidate build before loading historical tools
+        run: |
+          node -e "const file='dist/framegate'+(process.platform==='win32'?'.exe':''); const hash=require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync(file)).digest('hex'); console.log('FRAMEGATE_BUILD '+JSON.stringify({sha:process.env.GITHUB_SHA,tool:'tools/build/cli',binary_sha256:hash}))"
+      - uses: actions/checkout@v4
+        with:
+          ref: 055219023d41943d99c0d796bb930be1c4bc6d61
+          path: .protocol
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6517a5feee1d19ae74f0c0eced2df6831df0f4b3
+          path: .pinned
+          persist-credentials: false
+      - name: Load the frozen test harness beside the current build
+        shell: bash
+        run: bash scripts/restore-validation.sh .pinned .protocol
+      - name: Recompute published CLI trials and Windows memory medians
+        run: python bench/verify_e2e.py bench/e2e-windows.json --only tiny batch scan strict cc kv stock --rounds 21 --kv-count 2 --stock-count 1 --memory bench/e2e-memory-windows.json
+      - name: Verify bundled silent clips and expected visual outcomes
+        run: python -I -B -X utf8 examples/browser/verify.py
+      - name: Inclusive thresholds, v1 history, v2 decisions and cross-reader failures
+        run: python -I -B -X utf8 scripts/seam-test.py
+      - name: Require real file and directory symlinks in native discovery
+        shell: bash
+        run: |
+          exe=dist/framegate
+          if [ "$RUNNER_OS" = "Windows" ]; then exe=dist/framegate.exe; fi
+          python -X utf8 scripts/native-links.py "$exe"
+      - name: Native creator workflow, hostile inputs and JS cross-replay
+        shell: bash
+        run: |
+          exe=dist/framegate
+          if [ "$RUNNER_OS" = "Windows" ]; then exe=dist/framegate.exe; fi
+          python -X utf8 scripts/native-creator.py "$exe"
+          python -X utf8 scripts/native-parity.py "$exe"
+      - name: Check field coverage and rejection of malformed receipts
+        run: python -B -X utf8 scripts/real_contract_test.py
+      - name: Inspect CC0 originals and controlled 1080p deliveries
+        shell: bash
+        run: |
+          exe=dist/framegate
+          if [ "$RUNNER_OS" = "Windows" ]; then exe=dist/framegate.exe; fi
+          python -B -X utf8 scripts/real_batch.py "$exe" "$RUNNER_TEMP/field-results" --cache "$RUNNER_TEMP/cc0" --fetch
+          node scripts/replay-contract.mjs "$exe" "$RUNNER_TEMP/field-results/originals"
+      - name: Archive public results and cross-replay evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: field-${{ matrix.os }}-${{ github.sha }}
+          path: ${{ runner.temp }}/field-results/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/download-artifact@v8
+        with:
+          name: cc0-loops
+          path: ${{ runner.temp }}/loop-media
+      - name: Independently decode 29 originals on this host and test both CLI writers
+        shell: bash
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.5.3
+          python -I -B -X utf8 bench/loops/prepare.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements"
+          python -I -B -X utf8 bench/loops/cli.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/measurements" "$RUNNER_TEMP/observed"
+      - name: Verify 11 HD30 controls including a renamed MOV and audio beyond video
+        shell: bash
+        run: |
+          python -I -B -X utf8 examples/hd30/public_controls.py "$RUNNER_TEMP/loop-media/c43188451.webm" > "$RUNNER_TEMP/hd30.json"
+          node -e "const fs=require('node:fs'); require('node:assert/strict').deepEqual(JSON.parse(fs.readFileSync(process.argv[1])),require('./examples/hd30/controls-run.json'))" "$RUNNER_TEMP/hd30.json"
+          echo 'HD30 11 controls, 22 checks, 44 replays matched'
+      - name: Compare the experimental seam measurements with a frozen 640 reference
+        shell: bash
+        run: |
+          moon build review/probe --target js --release --deny-warn
+          python -I -B -X utf8 bench/scale/measure.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" --group D29
+          python -I -B -X utf8 bench/scale/measure.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" --program _build/js/release/build/review/probe/probe.js --oracle "$RUNNER_TEMP/measurements/oracle.json" --output "$RUNNER_TEMP/scale-review.json"
+      - name: Check guard CLI, threshold neighbours and all 29 strict audits
+        shell: bash
+        run: |
+          ext=""
+          if [[ "$RUNNER_OS" == Windows ]]; then ext=".exe"; fi
+          python -I -B -X utf8 bench/guard/controls.py > "$RUNNER_TEMP/guard-controls.json"
+          python -I -B -X utf8 bench/motion/controls.py > "$RUNNER_TEMP/guard-motion.json"
+          python -I -B -X utf8 bench/motion/ablate.py "$RUNNER_TEMP/guard-motion.json"
+          python -I -B -X utf8 bench/motion/challenge.py --candidate "dist/framegate$ext" > "$RUNNER_TEMP/guard-activity.json"
+          python -I -B -X utf8 bench/motion/clock.py --candidate "dist/framegate$ext" > "$RUNNER_TEMP/guard-clock.json"
+          python -I -B -X utf8 bench/guard/field.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/reference640.json" "$RUNNER_TEMP/scale-review.json" "dist/framegate$ext" "$RUNNER_TEMP/guard-field.json" --oracle "$RUNNER_TEMP/measurements/oracle.json" --check-probe
+          python -I -B -X utf8 bench/motion/recordings.py "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/guard-field.json" "$RUNNER_TEMP/guard-routing.json"
+      - uses: actions/checkout@v4
+        with:
+          ref: 5bb68d0c72c39c2ddc86f497a3f2344765175ed6
+          path: guard-baseline
+          persist-credentials: false
+      - name: Measure repeated native batches on this runner
+        shell: bash
+        run: |
+          python .pinned/scripts/build-native.py
+          python -I -B -X utf8 scripts/compare-release.py .pinned/dist/framegate dist/framegate "$RUNNER_TEMP/loop-media" > "$RUNNER_TEMP/guard-release.json"
+          python -I -B -X utf8 scripts/compare-release.py --verify "$RUNNER_TEMP/guard-release.json"
+          python guard-baseline/scripts/build-native.py
+          ext=""
+          if [[ "$RUNNER_OS" == Windows ]]; then ext=".exe"; fi
+          python -I -B -X utf8 bench/guard/onepass.py "guard-baseline/dist/framegate$ext" "dist/framegate$ext" > "$RUNNER_TEMP/guard-onepass.json"
+          python -I -B -X utf8 bench/guard/batch.py guard-baseline "$RUNNER_TEMP/loop-media" "$RUNNER_TEMP/guard-batch.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: scale-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/reference640.json
+            ${{ runner.temp }}/scale-review.json
+            ${{ runner.temp }}/guard-*.json
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: observations-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/measurements/*.json
+            ${{ runner.temp }}/observed/results.jsonl
+            ${{ runner.temp }}/observed/check.json
+            ${{ runner.temp }}/observed/receipt.json
+          retention-days: 14
+          if-no-files-found: error
+
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6517a5feee1d19ae74f0c0eced2df6831df0f4b3
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 78d58289475cc5a4ae2da446fa4d2cf7419cf7de
+          path: .paired-baseline
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify archived data with its own source fingerprints
+        run: |
+          git diff --exit-code --no-index -- bench/paired .paired-baseline/bench/paired
+          python -m pip install --only-binary=:all: numpy==2.5.3
+          python -I -B -X utf8 .paired-baseline/bench/paired/check_results.py
+          python -I -B -X utf8 bench/loops/test_review.py
+          python -I -B -X utf8 bench/loops/verify.py
+          python -I -B -X utf8 bench/grid/verify.py
+          python -I -B -X utf8 bench/paired-alloc/verify.py
+          python -I -B -X utf8 bench/verify_grid_pair.py
+          python -I -B -X utf8 bench/motion/verify.py --strict-source

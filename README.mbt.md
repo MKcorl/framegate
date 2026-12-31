@@ -8,10 +8,10 @@ Check short videos, AI animation and looping artwork before delivery. FrameGate 
 
 ## Native CLI
 
-Use moonc ≥ 1.0.0-rc3 with core/async, Python 3.12 for the build helper and a C compiler. On Windows use an x64 MSVC developer prompt with the Windows SDK and replace `./dist/framegate` with `.\dist\framegate.exe`. At runtime the CLI needs FFmpeg with libx264 and ffprobe on PATH. It runs without Python or Node.
+Use moonc ≥ 1.0.0-rc3 with core/async and a C compiler. On Windows use an x64 MSVC developer prompt with the Windows SDK and replace `./dist/framegate` with `.\dist\framegate.exe`. At runtime the CLI needs FFmpeg with libx264 and ffprobe on PATH. The native build and CLI need neither Python nor Node. The product checks use Node for interoperability. Only the [separate research workflow](EVIDENCE.md) needs Python and NumPy.
 
 ```sh
-python scripts/build-native.py
+moon run tools/build/cli --target native --release --deny-warn
 ./dist/framegate --demo
 ./dist/framegate --guard-motion examples/browser/profile.json examples/browser/loop.mp4 > guard.jsonl
 ./dist/framegate --summarize-guard guard.jsonl
@@ -53,7 +53,7 @@ The first command builds the core, encodes three clips, checks one pass and two 
 
 The library includes `analyze_gray(raw, width, height)`. It returns the same witness and temporal statistics as the two separate calls in one traversal. See [differential tests](fused_test.mbt) for tie handling, invalid buffers and supported tile geometry.
 
-To test the library offline, run `python -I -B -X utf8 scripts/check-consumer.py` from this checkout. It tests an extracted package in an independent workspace. See the [consumer tests](scripts/consumer/api_test.mbt.in) for `audit_motion`, `analyze_gray` and version-aware replay.
+To test the library offline with Node 22.3+ available for the JS target, run `moon run tools/consume/cli --target native --release --deny-warn -- local` from this checkout. It tests an extracted package in an independent workspace. See the [consumer tests](scripts/consumer/api_test.mbt.in) for `audit_motion`, `analyze_gray` and version-aware replay.
 
 For the stable library, run `moon add MKcorl/framegate@0.5.0`. Add `"MKcorl/framegate" @fg,` and `"MKcorl/framegate/review" @review,` inside the import block of moon.pkg. Put these tests in a file ending in `_test.mbt` and run `moon test`. Neither example needs FFmpeg.
 
@@ -88,7 +88,9 @@ test "motion confirmation" {
 
 Use `audit(probe, frames, profile)` for typed contracts or `audit_json(text)` for a bounded JSON request. Copy a preset with record update syntax to customize it. `scan_gray` selects the first, highest-change interior and last frames. `temporal_stats` measures adjacent activity and regional contrast. `summarize_jsonl` counts passed, rejected and unavailable inputs separately. See [the exported interface](pkg.generated.mbti) and [black-box cases](framegate_test.mbt).
 
-The library runs on Native, JS, Wasm and Wasm-GC. The Node collector uses the JS target. The scanner benchmarks and full CLI timings measure different workloads. To create a local JS runtime ZIP from source, set MOON_HOME to the toolchain root containing lib/core, then run `python scripts/portable.py FrameGate.zip` with a fresh filename.
+The library runs on Native, JS, Wasm and Wasm-GC. The Node collector uses the JS target. The scanner benchmarks and full CLI timings measure different workloads. To create a local JS runtime ZIP from source, set MOON_HOME to the toolchain root containing lib/core, then run `moon run tools/build/cli --target native --release --deny-warn -- portable FrameGate.zip` with a fresh filename.
+
+The build and package tools use the experimental `moonbitlang/core/archive/zip` API in the tested toolchain. Run package tests only on trusted sources, as these compile and execute code. The [product workflow](.github/workflows/stable_check.yml) also checks fresh installations of 0.4.0 and 0.5.0.
 
 The candidate also exports `"MKcorl/framegate/delivery" @delivery,`. Start with `@delivery.GuardSummary::empty()` and apply `add_line` once per JSONL record. Stop on `None`. Use the local consumer check above until this version ships. Only after publication will `moon add MKcorl/framegate@0.5.1` install the new API.
 
@@ -154,7 +156,9 @@ Optional evidence export saves only the profile, trimmed probe, bounded grayscal
 |---|---|
 | `cmd/native/` | Runs the batch workflow, invokes FFprobe and FFmpeg, passes measurements directly to the MoonBit library, and replays evidence. |
 | `review/`, `delivery/` | Confirm fine-scale motion, check time and activity, and count reported dispositions without decoding. |
-| `tools/browser/` | Assemble the offline browser demo from local MoonBit output and pinned media. |
+| `tools/build/`, `tools/consume/` | Stage a native release, assemble a portable JS ZIP and exercise the packaged library in a separate project. |
+| `tools/browser/`, `tools/samples/` | Assemble the offline demo and generate the fixture pixels. FFmpeg encodes the clips. |
+| `tools/mp4/` | Combine file header and FFprobe checks for the [HD30 example](examples/hd30/README.md). |
 | `scripts/preflight.mjs` | Invokes FFprobe and FFmpeg by argv, collects metadata and optional samples or a full motion scan, and passes a bounded JSON contract to the compiled MoonBit CLI. |
 | `framegate.mbt` | Parses inputs, validates profile and stream metadata, performs the motion and seam computation, and returns a deterministic structured report. This is the substantive core, reusable without Node or FFmpeg. |
 | `cmd/main/main.mbt` | Reads one JSON document from stdin and emits one report to stdout. |

@@ -8,12 +8,12 @@
 
 ## 从源码运行 0.5.1 候选
 
-正式版仍是 [0.5.0](https://github.com/MKcorl/framegate/tree/v0.5.0)。本分支新增离线复核汇总，用 MoonBit 构建[单文件网页](../web/README.md)。原有判定和回放规则保持不变。
+正式版仍是 [0.5.0](https://github.com/MKcorl/framegate/tree/v0.5.0)。本分支新增离线复核汇总，由 MoonBit 完成原生构建、包校验和[单文件网页](../web/README.md)生成。原有判定和回放规则保持不变。
 
-在仓库根目录，使用 **moonc ≥ 1.0.0-rc3**、C 编译器、Python 3.12 和包含 libx264 的 FFmpeg、ffprobe。Windows 请使用 x64 MSVC 开发环境，把下列程序名换成 `.\dist\framegate.exe`。原生程序构建后无需 Python 或 Node。
+在仓库根目录，使用 **moonc ≥ 1.0.0-rc3**、C 编译器和包含 libx264 的 FFmpeg、ffprobe。Windows 请使用 x64 MSVC 开发环境，把下列程序名换成 `.\dist\framegate.exe`。原生构建和运行都无需 Python 或 Node。
 
 ```sh
-python scripts/build-native.py
+moon run tools/build/cli --target native --release --deny-warn
 ./dist/framegate --demo
 ./dist/framegate --guard-motion examples/browser/profile.json examples/browser/loop.mp4 > guard.jsonl
 ./dist/framegate --summarize-guard guard.jsonl
@@ -27,6 +27,6 @@ python scripts/build-native.py
 
 - 要保存可回放证据，请用[普通批处理](../NATIVE.md)的 `--evidence` 和 `--replay`。
 - `--guard-seam` 和 `--guard-motion` 分别复核接缝和运动。只按顶层 `action` 交接。只有 `allow` 可自动放行。汇总不重新解码，也无法识别遗漏的行。
-- 用 `moon add MKcorl/framegate@0.5.0` 安装正式库。候选版在源码根目录运行 `python -I -B -X utf8 scripts/check-consumer.py`，测试独立消费项目和两个文档示例。
+- 用 `moon add MKcorl/framegate@0.5.0` 安装正式库。候选版在源码根目录运行 `moon run tools/consume/cli --target native --release --deny-warn -- local`，测试独立消费项目和两个文档示例。JS 目标的测试需要 Node 22.3+。固定归档的研究对照单独使用 Python 和 NumPy。
 
 [实拍、消融与跨语言基准复算](../EVIDENCE.md) · [正式包三平台安装记录](https://github.com/MKcorl/framegate/actions/runs/52937510941) · [四后端 CI](workflows/stable_check.yml) · [验证局限](../VALIDATION.md) · [Apache-2.0](../LICENSE)

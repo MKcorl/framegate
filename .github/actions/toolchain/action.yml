@@ -1,0 +1,29 @@
+name: FrameGate toolchain
+description: Set up MoonBit, Node, FFmpeg and the Windows native compiler.
+runs:
+  using: composite
+  steps:
+    - uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Set up the MSVC x64 environment
+      if: runner.os == 'Windows'
+      shell: cmd
+      run: |
+        for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "VSROOT=%%i"
+        if not defined VSROOT exit /b 1
+        call "%VSROOT%\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64 || exit /b 1
+        node -e "const fs=require('node:fs'),env=process.env,keys=['INCLUDE','LIB','LIBPATH','VCINSTALLDIR','WindowsSdkDir','WindowsSDKVersion','VCToolsInstallDir','VSCMD_ARG_TGT_ARCH']; for(const k of keys)if(!env[k])throw Error(k); fs.appendFileSync(env.GITHUB_ENV,['MOON_CC=cl.exe',...keys.map(k=>k+'='+env[k]),''].join('\n')); for(const exe of ['cl.exe','rc.exe'])fs.appendFileSync(env.GITHUB_PATH,require('node:path').dirname(require('node:child_process').execFileSync('where.exe',[exe],'utf8').split(/\r?\n/)[0])+'\n')"
+    - name: Install FFmpeg (Ubuntu)
+      if: runner.os == 'Linux'
+      shell: bash
+      run: sudo apt-get update && sudo apt-get install -y ffmpeg
+    - name: Install FFmpeg (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: choco install ffmpeg -y --no-progress
+    - name: Install FFmpeg (macOS)
+      if: runner.os == 'macOS'
+      shell: bash
+      run: brew list ffmpeg >/dev/null 2>&1 || brew install ffmpeg

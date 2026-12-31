@@ -67,18 +67,18 @@ moon test review --target js --release --deny-warn
 moon build review/probe --target js --release --deny-warn
 ```
 
-探针接受一个 JSON 数字参数，标准输入为顺序拼接的 144,000 字节，读完后关闭输入。有效时输出一行 JSON，退出 0。长度或限值无效时输出 `null`，退出 2。用 Python 3 在内存中生成四张测试平面可验证入口。
+探针接受一个 JSON 数字参数，标准输入为顺序拼接的 144,000 字节，读完后关闭输入。有效时输出一行 JSON，退出 0。长度或限值无效时输出 `null`，退出 2。用 Node 在内存中生成四张测试平面可验证入口。将以下内容保存为本地 .mjs 脚本，在仓库根目录运行。
 
-```python
-import json
-import subprocess
-
-probe = "_build/js/release/build/review/probe/probe.js"
-data = bytes(86400) + bytes([255]) * 57600
-row = json.loads(subprocess.check_output(["node", probe, "0.015"], input=data))
-assert row["at160"]["sad"] == 0
-assert row["at320"]["sad"] == 14688000
-assert row["direction"] == "above320_only" and row["disagree"]
+```js
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+const probe = '_build/js/release/build/review/probe/probe.js'
+const input = Buffer.alloc(144000).fill(255, 86400)
+const row = JSON.parse(execFileSync(process.execPath, [probe, '0.015'], { input }))
+assert.equal(row.at160.sad, 0)
+assert.equal(row.at320.sad, 14688000)
+assert.equal(row.direction, 'above320_only')
+assert.equal(row.disagree, true)
 ```
 
 这组极端值只校验接口和整数边界，未模拟同一原片的实际缩放关系。要检查运动复核分支，按[原生构建步骤](../NATIVE.md)准备好可执行文件、Python 3.10+ 和支持 FFV1 的 FFmpeg、ffprobe，先按[说明](../EVIDENCE.md)在临时副本恢复验证材料，再运行以下命令。脚本临时生成受控短片，比较普通严格扫描、接缝复核及运动复核的输出和退出码。

@@ -56,16 +56,15 @@
 
 ## 从源码构建
 
-构建需要带 core/async 的 [MoonBit 工具链](https://www.moonbitlang.com/download/)、C 编译器与 Python 3.10+。Windows 安装 Visual Studio C++ 生成工具和 Windows SDK，在 **x64 Native Tools Command Prompt** 运行。Linux 和 macOS 可用 `python3`。构建工具只用标准库，成功后把 release 产物放到 dist。运行时无需 MoonBit、Node 或 Python。
+构建需要带 core/async 的 [MoonBit 工具链](https://www.moonbitlang.com/download/)和 C 编译器。Windows 安装 Visual Studio C++ 生成工具和 Windows SDK，在 **x64 Native Tools Command Prompt** 运行。构建工具只用标准库，成功后把 release 产物放到 dist。运行时无需 MoonBit、Node 或 Python。
 
 ```sh
 moon version --all
 moon check --target native --deny-warn
 moon test . --target native
 moon test review --target native
-python scripts/build-native.py
+moon run tools/build/cli --target native --release --deny-warn
 ./dist/framegate --demo
-python scripts/native-creator.py ./dist/framegate
 moon test cmd/native --target native
 ```
 
@@ -73,7 +72,8 @@ Windows 在命令中使用 `dist\framegate.exe`。安装 Node.js 22.3+ 后，还
 
 ```sh
 moon build --target js
-python scripts/native-parity.py ./dist/framegate
+node scripts/native-creator.mjs ./dist/framegate
+node scripts/native-parity.mjs ./dist/framegate
 ```
 
 [原生入口](cmd/native/main.mbt) 负责批次和报告，[进程适配器](cmd/native/process.mbt) 使用 MoonBit 标准库传递独立参数，关闭交互输入，限制输出并处理超时。[测量层](cmd/native/measure.mbt) 用 ffprobe 读取轨道和包时间戳，用 FFmpeg 解码和缩放。两种入口复用 [合同和规则](framegate.mbt)、[选帧](scan.mbt)、[时间统计](temporal.mbt) 与 [报告](summary.mbt)。[计时方法和原始数据](https://github.com/MKcorl/framegate/blob/6517a5feee1d19ae74f0c0eced2df6831df0f4b3/bench/e2e.md) 单列进程启动与解码的影响。外部工具不随程序分发。

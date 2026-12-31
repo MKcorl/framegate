@@ -1,4 +1,33 @@
 ///|
+test "hold only previous passes and never turn a rejection into a pass" {
+  for a in [55079, 55080, 55081] {
+    for b in [220319, 220320, 220321] {
+      let r = sample(a, b, 0.015)
+      let d = Some(r.at160.delta)
+      assert_true(r.handoff(false, d, 0.015) == Reject)
+      let result = r.handoff(true, d, 0.015)
+      if a > 55080 {
+        assert_true(result == Unassessed)
+      } else if b > 220320 {
+        assert_true(result == Review)
+      } else {
+        assert_true(result == Allow)
+      }
+    }
+  }
+}
+
+///|
+test "an absent, unrelated or disabled measurement cannot authorize handoff" {
+  let r = sample(55080, 220320, 0.015)
+  for d in [None, Some(0.014), Some(@double.not_a_number)] {
+    assert_true(r.handoff(true, d, 0.015) == Unassessed)
+  }
+  assert_true(r.handoff(true, Some(0.015), 0.016) == Unassessed)
+  assert_true(sample(0, 0, 0.0).handoff(true, Some(0.0), 0.0) == Unassessed)
+}
+
+///|
 /// Sum against an all-zero plane is exactly the requested integer.
 fn plane(pixels : Int32, total : Int32) -> Bytes {
   Bytes::makei(pixels, fn(i) {

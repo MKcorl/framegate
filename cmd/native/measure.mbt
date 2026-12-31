@@ -232,6 +232,7 @@ struct Capture {
   probe : Json
   frames : Json
   scan : Json
+  review : @review.SeamReview?
 }
 
 ///|
@@ -240,6 +241,7 @@ async fn collect(
   motion : Bool,
   full : Bool,
   strict : Bool,
+  guard_limit~ : Double = 0.0,
 ) -> Capture {
   guard @fs.kind(file) == Regular else { fail("Expected a regular file") }
   let count = (motion || strict) && !(motion && full)
@@ -247,7 +249,7 @@ async fn collect(
   let raw = probe_json(
     [..flags, "-show_streams", "-show_format", "-print_format", "json", file],
   )
-  if strict {
+  if strict && guard_limit == 0.0 {
     ignore(
       run(
         "ffmpeg",
@@ -275,6 +277,22 @@ async fn collect(
     ([], @json.null)
   }
   let scanned = get(scan, "count")
+  let review = if guard_limit > 0.0 {
+    guard strict &&
+      motion &&
+      full &&
+      index >= 0 &&
+      get(tracks[index], "index") == Json(index) &&
+      scanned is Number(n, ..) &&
+      safe_integer(n) &&
+      n >= 3 &&
+      n <= 2330 else {
+      fail("Guard requires a unique video track and a complete scan")
+    }
+    Some(strict_endpoints(file, index, n.to_int(), frames, guard_limit))
+  } else {
+    None
+  }
   let streams = []
   for i, t in tracks {
     streams.push(
@@ -295,5 +313,5 @@ async fn collect(
   if number(scanned).unwrap_or(0.0) >= 4 {
     probe["second_delta"] = get(scan, "second_delta")
   }
-  { probe: Json::object(probe), frames, scan, }
+  { probe: Json::object(probe), frames, scan, review, }
 }

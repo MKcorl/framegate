@@ -1,6 +1,6 @@
 # 严格全帧扫描和双尺度接缝复核 · Strict decoding study
 
-本实验从 [5bb68d0](https://github.com/MKcorl/framegate/tree/5bb68d0c72c39c2ddc86f497a3f2344765175ed6) 分出，沿用其标量 MoonBit 内核和包依赖。复核逻辑、探针及逐像素回归来自[向量实验 1d32c7a](https://github.com/MKcorl/framegate/tree/1d32c7a372435aa2b31d5d6b12ba7e961b5244a9/bench/guard)。原实验中的 SIMD 仍有兼容性和端到端性能问题，未引入此分支。此处不发布包，不改变正式版或网页行为。
+本实验从 [5bb68d0](https://github.com/MKcorl/framegate/tree/5bb68d0c72c39c2ddc86f497a3f2344765175ed6) 分出，沿用其标量 MoonBit 内核和包依赖。复核逻辑、探针及逐像素回归来自[向量实验 1d32c7a](https://github.com/MKcorl/framegate/tree/1d32c7a372435aa2b31d5d6b12ba7e961b5244a9/bench/guard)。原实验中的 SIMD 仍有兼容性和端到端性能问题，未引入此分支。这里记录[最初研究分支](https://github.com/MKcorl/framegate/tree/a5213cd4222f265c46d5ad8a456d2ffc631ed4c9)及其[三平台实测](https://github.com/MKcorl/framegate/actions/runs/52915802570)。0.5.0 沿用普通严格扫描改动，另加[运动复核](../motion/CONFIRMATION.md)。网页仍使用抽样。
 
 ## 本地复现
 
